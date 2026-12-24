@@ -10,8 +10,10 @@ struct WeekScreen: View {
             VStack(alignment: .leading, spacing: 0) {
                 TopBar(title: "This week") { CloseButton { model.page = nil } }
                 // With push-ups alone the count leads. With several moves, only the minutes can be added up.
-                Text("\(totals.count == 1 ? totals[0].amount : minutes)").font(.lexend(92, .semibold, relativeTo: .largeTitle)).tracking(-4.5).padding(.top, 18)
-                Note(summary(totals, minutes))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("\(totals.count == 1 ? totals[0].amount : minutes)").font(.lexend(92, .semibold, relativeTo: .largeTitle)).tracking(-4.5).padding(.top, 18)
+                    Note(summary(totals, minutes))
+                }.accessibilityElement(children: .combine) // the sentence starts with the number
                 HStack(alignment: .bottom, spacing: 9) { ForEach(week) { column($0, most: best?.minutes ?? 0) } }.frame(height: 372, alignment: .bottom).padding(.top, 34)
                 if let best, best.minutes > 0 {
                     Text("Best day: \(dayName(best)), \(best.minutes) min").font(.lexend(17, .medium)).frame(maxWidth: .infinity).padding(.top, 34)

@@ -1,10 +1,10 @@
 # App Store page (draft, not submitted)
 
 - **Name (30 max):** Palms Down: Push-Up Unlock
-- **Subtitle (30 max):** Exercise to earn screen time
+- **Subtitle (30 max):** Workout to earn screen time
 - **Category:** Productivity. Second: Health & Fitness
-- **Keywords (100 max):** pushup,block,apps,blocker,workout,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
-- **Searches to aim for:** exercise to unlock apps, earn screen time. Check them again 4 weeks before launch
+- **Keywords (100 max):** pushup,block,apps,blocker,exercise,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
+- **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again 4 weeks before launch
 - **Subscription:** All Moves, $4.99 a month, no trial. ID `app.palmsdown.allmoves.monthly`. Turn on the billing grace period (16 days) in App Store Connect
 - **Terms:** https://jobcatcherapp.com/terms
 - **Privacy label:** Data Not Collected
@@ -55,7 +55,8 @@ The coming programs are already in this version and open by date on the first of
 **Countries and languages**
 
 - Launch: separate US, UK, Australia and Canada pages, each with its own search words from that country's App Store.
-- First real update: Spanish (Mexico), Portuguese (Brazil), Japanese. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
+- Spanish (Mexico), Portuguese (Brazil) and Japanese are translated but left out of version 1. They go live in the first update after 4 weeks of English results, if the English page gets downloads. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
+- Captions: 1 Push-ups first, then your apps. 2 The camera counts for you. 3 One push-up is one minute. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
 - Apple's picture order: the first one shows an app being locked, with about five words.
 - Send Apple a feature nomination at least 3 weeks before launch.
 

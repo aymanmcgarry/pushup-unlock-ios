@@ -7,6 +7,7 @@ mkdir -p results
 build() { xcodebuild "$@" -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build CODE_SIGNING_ALLOWED=NO; }
 build build-for-testing -destination "generic/platform=iOS Simulator" > results/build.log 2>&1
 if ! grep -q "TEST BUILD SUCCEEDED" results/build.log; then grep -E "error:" results/build.log | sort -u | head -40; exit 1; fi
+python3 tools/words.py --built build || failed=1 # is every sentence translated, and is every language inside?
 for plan in "$@"; do
   IFS='|' read -r phone version tests <<< "$plan"
   name=$(echo "$phone-$version" | tr -c 'A-Za-z0-9\n' '-')

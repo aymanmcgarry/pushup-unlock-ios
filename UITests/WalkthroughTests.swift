@@ -102,6 +102,16 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// Every sentence twice as long. Shows where a longer language won't fit, and which words can't be translated yet.
+    private func pictures(in language: String, _ region: String) async throws {
+        for screen in Self.screens where ![4, 11].contains(screen) {
+            try await open(screen, ["-AppleLanguages", "(\(language))", "-AppleLocale", region])
+            keep(String(format: "\(language)-%02d", screen))
+        }
+    }
+    func testPicturesInSpanish() async throws { try await pictures(in: "es-MX", "es_MX") }
+    func testPicturesInPortuguese() async throws { try await pictures(in: "pt-BR", "pt_BR") }
+    func testPicturesInJapanese() async throws { try await pictures(in: "ja", "ja_JP") }
+
     func testPicturesWithDoubleLengthWords() async throws {
         for screen in Self.screens where ![4, 11].contains(screen) {
             try await open(screen, ["-NSDoubleLocalizedStrings", "YES"])

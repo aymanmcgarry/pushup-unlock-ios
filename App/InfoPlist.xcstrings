@@ -1,0 +1,35 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera counts your exercise. For example, in a push-up it sees your elbows bend and straighten and adds one. Nothing is recorded or sent."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cámara cuenta tus ejercicios. Por ejemplo, en una lagartija ve cómo doblas y estiras los codos y suma una. No se graba ni se envía nada."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmera conta seus exercícios. Por exemplo, em uma flexão ela vê seus cotovelos dobrarem e esticarem e soma uma. Nada é gravado nem enviado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カメラが運動の回数を数えます。たとえば腕立て伏せでは、ひじの曲げ伸ばしを見て1回と数えます。録画や送信は一切しません。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

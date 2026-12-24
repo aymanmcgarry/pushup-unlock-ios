@@ -14,6 +14,9 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
   configs:
+    # Spanish, Portuguese and Japanese stay out of version 1. Delete the Release line to switch them on,
+    # after the steps in docs/store-listing-languages.md.
+    Release: { EXCLUDED_SOURCE_FILE_NAMES: "Localizable.xcstrings InfoPlist.xcstrings" }
     # Test purchases are broken in the iOS 26.3 to 26.5 simulators, so tests run on 26.2.
     # The released app needs 26.5, where the lock's button can open the app.
     Debug: { IPHONEOS_DEPLOYMENT_TARGET: "26.2" }
@@ -50,7 +53,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64, front-facing-camera]
         UIAppFonts: [Lexend-Regular.ttf, Lexend-Medium.ttf, Lexend-SemiBold.ttf]
-        NSCameraUsageDescription: "The camera counts your push-ups. For example, it sees your elbows bend and straighten and adds one. Nothing is recorded or sent."
+        NSCameraUsageDescription: "The camera counts your exercise. For example, in a push-up it sees your elbows bend and straighten and adds one. Nothing is recorded or sent."
   Monitor:
     type: app-extension
     platform: iOS

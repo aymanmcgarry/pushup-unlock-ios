@@ -1,0 +1,64 @@
+"""Checks the Spanish, Portuguese and Japanese translations.
+
+python3 tools/words.py                  every sentence in the code has a translation, with the same blanks to fill in
+python3 tools/words.py --built build    the same, using the compiler's own list, and every language is inside the app
+"""
+import ast, glob, json, re, sys
+
+NUMBERS = re.compile(r"^(\$0\.count|.*\.count|.*Count|.*minutes|.*sets|.*setSize|amount|count|size|done|day|days|minutes|number|move\.amount|index \+ 1|week \+ 1|.*mostSingleApps|.*\.index \+ 1|session\.left|.*\.amount|choice)$")
+SKIP = re.compile(r"accessibilityIdentifier|systemImage|Image\(|URL\(|arguments|forKey|ofType|named|resource|custom\(|identifier:|keep\(|= \"|^\s*///|^\s*//|case regular|Program\(\"")
+
+def literals(line):
+    out, i = [], 0
+    while (i := line.find('"', i)) >= 0:
+        j, depth, text, args = i + 1, 0, "", []
+        while line[j] != '"' or depth:
+            if line.startswith("\\(", j) and not depth: depth, start = 1, j + 2; j += 2; continue
+            if depth:
+                depth += {"(": 1, ")": -1}.get(line[j], 0)
+                if not depth: args.append(line[start:j]); text += "%lld" if NUMBERS.match(args[-1]) else "%@"
+            elif line.startswith("\\n", j): text += "\n"; j += 1
+            else: text += line[j]
+            j += 1
+        out.append((text, args)); i = j + 1
+    return out
+
+LANGUAGES = ["es-MX", "pt-BR", "ja"]
+CATALOG = json.load(open("Shared/Localizable.xcstrings"))["strings"]
+# Same in every language, or never read by people.
+NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|buy|camera|demo|follow|lock|mark|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%@|lock-icon|https://\S+|[a-z]+(\.[a-z0-9]+)+)$")
+
+def blanks(text):
+    found = re.findall(r"%(?:(\d)\$)?(lld|@)", text)
+    return sorted((int(place) if place else n, kind) for n, (place, kind) in enumerate(found, 1))
+
+def in_code():
+    for f in glob.glob("App/**/*.swift", recursive=True) + glob.glob("Core/Sources/*.swift") + glob.glob("Extensions/**/*.swift", recursive=True):
+        if "Pretend" in f: continue
+        for line in open(f):
+            for text, _ in literals(line) if not line.lstrip().startswith("//") else []:
+                if re.search("[A-Za-z]{2}", text.replace("%lld", "")) and not NOT_SENTENCES.match(text): yield text
+
+def in_build(folder):
+    for f in glob.glob(folder + "/**/PalmsDown.build/**/*.stringsdata", recursive=True):
+        if "Tests.build" in f or "Pretend" in f: continue
+        for table in json.load(open(f)).get("tables", {}).values():
+            for entry in table: yield entry["key"]
+
+if __name__ == "__main__":
+    problems = []
+    built = sys.argv[2] if "--built" in sys.argv else None
+    used = {t for t in (in_build(built) if built else in_code()) if re.search("[A-Za-z]", re.sub("%(lld|@)", "", t)) and not NOT_SENTENCES.match(t)}
+    if len(used) < 150: problems.append(f"only {len(used)} sentences found, so this check is not looking in the right place")
+    problems += [f"not translated: {t!r}" for t in sorted(used - CATALOG.keys())]
+    problems += [f"no longer used: {t!r}" for t in sorted(CATALOG.keys() - used)]
+    for text, entry in CATALOG.items():
+        for language in LANGUAGES:
+            said = entry["localizations"].get(language, {}).get("stringUnit", {}).get("value", "")
+            if not said or blanks(said) != blanks(text): problems.append(f"{language} is missing or has other blanks: {text!r}")
+    if built:
+        app = glob.glob(built + "/Build/Products/Debug-iphonesimulator/PalmsDown.app")[0]
+        for place in [app, *glob.glob(app + "/PlugIns/Monitor.appex"), *glob.glob(app + "/PlugIns/Shield*.appex")]:
+            problems += [f"{language} is not inside {place}" for language in LANGUAGES if not glob.glob(f"{place}/{language}.lproj/Localizable.strings*")]
+    print("\n".join("TRANSLATION " + p for p in problems) or f"TRANSLATIONS COMPLETE: {len(used)} sentences in {len(LANGUAGES)} languages")
+    sys.exit(bool(problems))
