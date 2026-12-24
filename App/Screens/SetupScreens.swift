@@ -27,7 +27,7 @@ struct PlacingScreen: View {
             Note("Put it on the floor, screen facing you, about three steps away. The camera counts for you.").padding(.top, 16)
             PlacingPicture().padding(.horizontal, -26).padding(.top, 60)
         } buttons: {
-            Button("Turn on the camera") { model.startSet(.test) }.buttonStyle(MainButton())
+            Button("Continue") { model.startSet(.test) }.buttonStyle(MainButton())
             Button("Test it later") { Task { await model.chooseApps() } }.buttonStyle(QuietButton())
         }
     }
@@ -67,7 +67,7 @@ struct CounterWorksScreen: View {
             Title("It counted all three", size: 42)
             Note("You’ll never be stuck. Now pick the apps to lock.").padding(.top, 16)
         } buttons: {
-            Button("Choose apps") { Task { await model.chooseApps() } }.buttonStyle(MainButton())
+            Button("Continue") { Task { await model.chooseApps() } }.buttonStyle(MainButton())
         }
     }
 }

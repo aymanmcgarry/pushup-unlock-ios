@@ -50,7 +50,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64, front-facing-camera]
         UIAppFonts: [Lexend-Regular.ttf, Lexend-Medium.ttf, Lexend-SemiBold.ttf]
-        NSCameraUsageDescription: The camera counts your push-ups on this iPhone. Nothing is recorded or sent.
+        NSCameraUsageDescription: "The camera counts your push-ups. For example, it sees your elbows bend and straighten and adds one. Nothing is recorded or sent."
   Monitor:
     type: app-extension
     platform: iOS

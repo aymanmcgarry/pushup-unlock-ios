@@ -56,3 +56,10 @@ The coming programs are already in this version and open by date on the first of
 - First real update: Spanish (Mexico), Portuguese (Brazil), Japanese. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
 - Apple's picture order: the first one shows an app being locked, with about five words.
 - Send Apple a feature nomination at least 3 weeks before launch.
+
+**Reviewer packet**
+
+- Answers to Apple's spam questions are drafted outside this repository. Check them against the final version first.
+- `testers.md` answers "What beta testing did you conduct?". Never fill it with anything that didn't happen.
+- The five other moves and the programs are marked as paid in the description and with a lock in the app.
+- Check on an iPad too, even though this is an iPhone app.

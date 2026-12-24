@@ -31,8 +31,9 @@ final class WalkthroughTests: XCTestCase {
     func testFirstOpenToOpenAppsToPaidMove() {
         app.launch()
         tap("Start")
-        tap("Turn on the camera")
-        tap("Choose apps", wait: 20)
+        tap("Continue")
+        XCTAssertTrue(app.staticTexts["It counted all three"].waitForExistence(timeout: 20))
+        tap("Continue")
         tap("5")
         tap("Lock my apps")
         XCTAssertTrue(app.staticTexts["Your 6 apps are locked"].waitForExistence(timeout: 5))
