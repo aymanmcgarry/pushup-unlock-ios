@@ -173,4 +173,32 @@ final class CounterTests: XCTestCase {
         XCTAssertTrue(counter.touch(at: 2))
         XCTAssertEqual(counter.count, 2)
     }
+
+    /// Bodies as Apple's finder really saw them in tools/bodies, with its mistakes. Written by tools/replay.swift.
+    func testCountsWhatAppleSawFromEveryAngle() throws {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../tools/seen-poses.json")
+        let views = try JSONDecoder().decode([String: [Pose]].self, from: Data(contentsOf: file))
+        XCTAssertEqual(views.count, 8)
+        for (view, poses) in views {
+            for fps in [15.0, 8.0] {
+                var counter = SetCounter(move: .pushUps, goal: 60), time = 0.0
+                func see(_ index: Int) { var pose = poses[index]; pose.time = time; counter.see(pose); time += 1 / fps }
+                for _ in 0..<8 { see(0) }
+                for _ in 0..<10 { for index in Array(poses.indices) + poses.indices.dropFirst().dropLast().reversed() { see(index) } }
+                for _ in 0..<8 { see(0) }
+                XCTAssertEqual(counter.count, 10, "\(view) at \(fps) pictures a second")
+            }
+        }
+    }
+
+    func testLiftingOneHandCountsNothing() {
+        var counter = SetCounter(move: .pushUps, goal: 20)
+        _ = run(&counter, times: 10) { depth, time in
+            var pose = Body.pushUp(0, at: time)
+            pose.joints[.leftWrist]!.y += 0.25 * depth
+            pose.joints[.leftElbow]!.x -= 0.1 * depth
+            return pose
+        }
+        XCTAssertEqual(counter.count, 0)
+    }
 }

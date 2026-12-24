@@ -14,7 +14,7 @@ struct MoveReader {
     let move: Move
     /// The largest standing or straight-armed height seen lately, used as this person's own measure.
     private var tallest = 0.0
-    private var restingHands: [Joint: Point] = [:]
+    private var restingHands: [Point] = []
 
     init(_ move: Move) { self.move = move }
 
@@ -46,12 +46,11 @@ struct MoveReader {
         guard height > 0 else { return -1 }
         // A slow fade lets the measure follow someone who moves farther from the phone.
         tallest = max(height, tallest * 0.998)
-        if bend > 135, height > tallest * 0.85 {
-            for hand in [Joint.leftWrist, .rightWrist] { restingHands[hand] = pose[hand] ?? restingHands[hand] }
-        }
+        let seen = [pose[.leftWrist], pose[.rightWrist]].compactMap { $0 }
+        if bend > 135, height > tallest * 0.85, seen.count >= restingHands.count { restingHands = seen }
         guard !restingHands.isEmpty, tallest > 0.03 else { return 0 }
-        // Each hand is compared with itself, because one often drops out of sight.
-        let moved = restingHands.compactMap { hand, place in pose[hand].map(place.distance(to:)) }.min() ?? 0
+        // Every hand in sight must be near a resting place. Apple's finder sometimes swaps left and right, or loses one.
+        let moved = seen.compactMap { hand in restingHands.map(hand.distance(to:)).min() }.max() ?? 0
         guard moved < (tallest - height) * 0.5 + tallest * 0.12 else { return -1 }
         return min(scale(bend, from: 160, to: 100), scale(height / tallest, from: 0.95, to: 0.68))
     }
