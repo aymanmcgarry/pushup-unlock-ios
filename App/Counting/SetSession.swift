@@ -83,7 +83,7 @@ final class SetSession {
         let didCount = counter.see(pose)
         if !hasSeenSomeone, counter.hasSeenSomeone {
             hasSeenSomeone = true
-            voice?.say("Ready")
+            voice?.say(String(localized: "Ready"))
         }
         let lost = counter.isLost && (hasSeenSomeone || pose.time - start > Self.timeToGetReady)
         if lost != isLost {

@@ -96,7 +96,8 @@ extension LockHours {
     /// "8h 30m", in the phone's language.
     var lengthText: String {
         let format = DateComponentsFormatter()
-        format.unitsStyle = .abbreviated
+        // In Chinese the short form of "8 hours" reads as "8 o'clock".
+        format.unitsStyle = Locale.current.language.languageCode == .chinese ? .short : .abbreviated
         format.allowedUnits = [.hour, .minute]
         return format.string(from: TimeInterval((isOn ? length : Self.day) * 60)) ?? ""
     }

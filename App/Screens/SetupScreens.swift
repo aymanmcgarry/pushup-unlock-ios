@@ -79,7 +79,7 @@ struct SetSizeScreen: View {
         let size = model.settings.setSize
         Page {
             Title("How many to open your apps?", size: 38).padding(.top, 10)
-            NumberRing(number: size, unit: "push-ups", lit: size, pieces: size, width: 266 * fit).frame(maxWidth: .infinity).padding(.vertical, 26 * fit)
+            NumberRing(number: size, unit: String(localized: "push-ups"), lit: size, pieces: size, width: 266 * fit).frame(maxWidth: .infinity).padding(.vertical, 26 * fit)
             Text("That opens them for \(size) minutes").font(.lexend(18, .medium)).frame(maxWidth: .infinity)
             HStack(spacing: 10) {
                 ForEach(Settings.setSizes, id: \.self) { choice in

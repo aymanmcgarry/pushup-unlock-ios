@@ -44,7 +44,8 @@ struct WeekScreen: View {
         return VStack(spacing: 5) {
             Text("\(bar.minutes)").font(.custom("Lexend-SemiBold", fixedSize: 18)).padding(.bottom, 4).minimumScaleFactor(0.6).lineLimit(1)
             ForEach((0..<blocks).reversed(), id: \.self) { RoundedRectangle(cornerRadius: 4).fill(Style.ring[min(9, $0)]).frame(height: 20) }
-            Text(bar.label).font(.custom(bar.isToday ? "Lexend-SemiBold" : "Lexend-Regular", fixedSize: 13)).foregroundStyle(bar.isToday ? .white : Style.soft).fixedSize().padding(.top, 6)
+            Text(bar.label).font(.custom(bar.isToday ? "Lexend-SemiBold" : "Lexend-Regular", fixedSize: 13)).foregroundStyle(bar.isToday ? .white : Style.soft).lineLimit(1).minimumScaleFactor(0.7)
+                .frame(width: 60).frame(width: 0).padding(.top, 6) // long words for today must not make the column wider
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore).accessibilityLabel("\(bar.label), \(bar.minutes) minutes")

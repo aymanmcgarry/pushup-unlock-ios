@@ -21,13 +21,11 @@ struct PayScreen: View {
                 CloseButton { dismiss() }
             }.padding(.trailing, -8)
             Ring(lit: 10, thickness: 0.11).overlay { price }.frame(width: 226 * fit).frame(maxWidth: .infinity).padding(.top, 6)
-            HStack(spacing: 0) {
-                ForEach(locked) { move in
-                    VStack(spacing: 6) {
-                        Image("figure-\(move.rawValue)").resizable().renderingMode(.template).scaledToFit().foregroundStyle(move.color).frame(width: 50 * fit, height: 44 * fit)
-                        Text(move == .jumpingJacks ? String(localized: "Jacks") : move.title).font(.lexend(14, .medium)).lineLimit(1).minimumScaleFactor(0.8)
-                    }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
-                }
+            ViewThatFits(in: .horizontal) {
+                moves(size: 14)
+                moves(size: 12.5)
+                moves(size: 11)
+                moves(size: 11, mayShrink: true)
             }.padding(.top, 22 * fit).padding(.horizontal, -10)
             Title("Arms tired? Let your legs open your apps.", size: 31).padding(.top, 22 * fit)
             Note("Five more moves, and a 4-week program that picks the move for you. An app update brings a new program every month. Locking and push-ups stay free.").padding(.top, 10)
@@ -36,11 +34,11 @@ struct PayScreen: View {
             Text("Renews automatically every month until you cancel").multilineTextAlignment(.center).font(.lexend(14)).foregroundStyle(Style.soft).padding(.top, 6)
             HStack {
                 Button { dismiss() } label: { small("Not now") }
-                Spacer()
+                Spacer(minLength: 6)
                 Button { Task { await restore() } } label: { small("Restore") }
-                Spacer()
+                Spacer(minLength: 6)
                 Link(destination: AppInfo.termsURL) { small("Terms") }
-                Spacer()
+                Spacer(minLength: 6)
                 Button { showsPrivacy = true } label: { small("Privacy") }
             }.font(.lexend(14, .medium)).foregroundStyle(Style.soft).frame(minHeight: 44)
         }
@@ -49,8 +47,21 @@ struct PayScreen: View {
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
     }
 
+    /// The five locked moves. All their names have one size, small enough for the longest language.
+    private func moves(size: CGFloat, mayShrink: Bool = false) -> some View {
+        HStack(spacing: 0) {
+            ForEach(locked) { move in
+                if move != locked.first { Spacer(minLength: 6) }
+                VStack(spacing: 6) {
+                    Image("figure-\(move.rawValue)").resizable().renderingMode(.template).scaledToFit().foregroundStyle(move.color).frame(width: 50 * fit, height: 44 * fit)
+                    Text(move == .jumpingJacks ? String(localized: "Jacks") : move.title).font(.lexend(size, .medium)).lineLimit(1).minimumScaleFactor(mayShrink ? 0.5 : 1).fixedSize(horizontal: !mayShrink, vertical: false)
+                }.accessibilityElement(children: .combine)
+            }
+        }
+    }
+
     /// Small words with a finger-sized place to tap.
-    private func small(_ words: LocalizedStringKey) -> some View { Text(words).frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
+    private func small(_ words: LocalizedStringKey) -> some View { Text(words).lineLimit(1).minimumScaleFactor(0.6).frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
 
     /// Apple gives the price, in the person's own currency.
     @ViewBuilder private var price: some View {

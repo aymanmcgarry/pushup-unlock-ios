@@ -60,6 +60,9 @@ if __name__ == "__main__":
     used = {t for t in (in_build(built) if built else in_code()) if re.search("[A-Za-z]", re.sub("%(lld|@)", "", t)) and not NOT_SENTENCES.match(t)}
     if len(used) < 150: problems.append(f"only {len(used)} sentences found, so this check is not looking in the right place")
     problems += [f"not translated: {t!r}" for t in sorted(used - CATALOG.keys())]
+    # A sentence handed over as plain text stays English in every language.
+    for f in glob.glob("App/**/*.swift", recursive=True):
+        problems += [f"stays English: {line.strip()}" for line in open(f) if re.search(r'(\bsay\(|unit: )"[A-Za-z]', line)]
     problems += [f"no longer used: {t!r}" for t in sorted(CATALOG.keys() - used)]
     for text, entry in CATALOG.items():
         for language in LANGUAGES:

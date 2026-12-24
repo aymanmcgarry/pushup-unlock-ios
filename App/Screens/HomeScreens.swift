@@ -13,7 +13,7 @@ struct HomeScreen: View {
                 TopBar(title: "\(AppInfo.name)") {
                     if model.hasLocks { Label(status, systemImage: model.isLocked ? "lock" : "lock.open").font(.lexend(16, .medium)) }
                 }
-                NumberRing(number: minutes, unit: minutes == 1 ? String(localized: "minute") : String(localized: "minutes"), lit: min(minutes, size), pieces: size, width: 304 * fit).frame(maxWidth: .infinity).padding(.top, 28 * fit)
+                NumberRing(number: minutes, unit: minutes == 1 ? String(localized: "minute") : String(localized: "minutes"), lit: min(minutes, size), pieces: size, width: (model.lostAccess ? 262 : 304) * fit).frame(maxWidth: .infinity).padding(.top, 28 * fit)
                 VStack(spacing: 18) {
                     Title(headline, size: 30).multilineTextAlignment(.center)
                     if model.hasLocks { LockedIcons() }

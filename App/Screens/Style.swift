@@ -72,7 +72,7 @@ struct MainButton: ButtonStyle {
 
 struct QuietButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.lexend(17, .medium)).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 48)
+        configuration.label.font(.lexend(17, .medium)).foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: .infinity, minHeight: 48)
             .contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
