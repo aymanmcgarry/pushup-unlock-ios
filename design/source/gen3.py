@@ -1,0 +1,65 @@
+"""All 23 steps of Lock In in the chosen look (3, Rings). Writes screens.json, which shot.js photographs."""
+from gen import *
+LIME='#B6FF3C';SOFT='#B9B6CC';PANEL='#1A1828';EDGE='#4a4668';NAME='Lock In'
+S=lambda x:scr(x,BK,'#fff',F3)
+pp=lambda t,s=17,st='':p(t,s,f'color:{SOFT};font-weight:400;'+st)
+box=lambda y,x,st='':ab(f'left:26px;right:26px;top:{y}px;{st}',x)
+C0='text-align:center'
+def big(t,cy,s=128): return ab(f'left:0;right:0;top:{cy-s/2:.0f}px;text-align:center;font-weight:600;font-size:{s}px;line-height:1;letter-spacing:-.06em;text-indent:-.06em',t)
+def btm(a,b=None,b_=42): return ab(f'left:26px;right:26px;bottom:{b_}px;display:flex;flex-direction:column;gap:4px',b3(a)+(b3(b,'transparent','#fff','height:48px;font-size:17px;font-weight:500') if b else ''))
+def bar(t,x=''): return ab('left:26px;right:26px;top:66px;height:44px;display:flex;align-items:center;gap:12px',f'<b style="font-weight:600;font-size:22px;letter-spacing:-.03em;flex:1">{t}</b>{x}')
+X=cir('x','#26243A','#fff')
+apps=lambda s=44:f'<div style="display:flex;gap:10px;justify-content:center">'+''.join(app(i,s,f'box-shadow:0 0 0 1px {EDGE}' if i==0 else '') for i in range(6))+'</div>'
+def mini(cx,cy,r,w,col,n=10,on=10): # one-color ring of separate pieces
+    d=''
+    for i in range(n):
+        g=360/n;a=-90+i*g+g*.09;b=a+g*.82;q=lambda t:(cx+r*math.cos(math.radians(t)),cy+r*math.sin(math.radians(t)));u,v=q(a),q(b);d+=f'<path d="M{u[0]:.1f} {u[1]:.1f}A{r} {r} 0 0 1 {v[0]:.1f} {v[1]:.1f}" stroke="{col if i<on else "#26243A"}" stroke-width="{w}" fill="none"/>'
+    return d
+MV=[('Push-ups',LIME,'s_pu_s','10',.98),('Squats','#19E3C0','s_squat_s','10',.52),('Lunges','#1FC4F5','s_lunge_s','10',.6),('Jumping jacks','#7A6BFF','s_jackm_f','20',.5),('Sit-ups','#EE45D8','s_situp_s','10',.74),('Plank','#FF4B9A','s_plank_s','40 sec',.98)]
+def badge(i,sz):
+    t,c,f,n,k=MV[i];r=sz/2;m=sz*.62
+    return f'<span style="position:relative;width:{sz}px;height:{sz}px;flex:none;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 {sz} {sz}" width="{sz}" height="{sz}" style="position:absolute;inset:0">{mini(r,r,r-sz*.055,sz*.1,c)}</svg><img src="img/{f}.webp" style="max-width:{m*k**.35:.0f}px;max-height:{m*.92:.0f}px;display:block"></span>'
+def opening(): return S(bar(f'<span style="display:flex;align-items:center;gap:11px">{logo("C",40,f"box-shadow:0 0 0 1px {EDGE}")}{NAME}</span>')+ring(10,195,318,142,40)+img('s_pu_s','left:104px;top:270px;width:182px')+box(520,h3('Push-ups open your apps',42)+pp('1 push-up is 1 minute. Locking apps is free, with no account.',17,'margin-top:14px'))+btm('Start'))
+def place():
+    g=f'<svg viewBox="0 0 390 260" style="position:absolute;left:0;top:360px;width:390px"><rect x="0" y="222" width="390" height="38" fill="#26243A"/><rect x="354" y="0" width="36" height="222" fill="#26243A"/><g transform="translate(334 220) rotate(14)"><rect x="-12" y="-92" width="14" height="92" rx="5" fill="{LIME}"/></g><path d="M302 168 L70 62 M302 190 L40 204" stroke="{LIME}" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/></svg>'
+    return S(g+img('s_pu_s','left:30px;top:466px;width:236px')+box(84,h3('Lean your phone on a wall',42)+pp('Put it on the floor, screen facing you, about three steps away. The camera counts for you.',18,'margin-top:16px'))+btm('Turn on the camera','Test it later',38))
+def camr(n,tot,sub,card=''):
+    return S('<div style="position:absolute;inset:0;background:url(img/cam1.jpg) center/cover;filter:saturate(.75) brightness(.62)"></div>'+ab('left:0;right:0;top:0;height:400px;background:linear-gradient(rgba(11,10,20,.86),rgba(11,10,20,0))')+ab('left:0;right:0;bottom:0;height:150px;background:linear-gradient(rgba(11,10,20,0),rgba(11,10,20,.8))')+ring(n,195,230,112,30,'rgba(255,255,255,.26)',tot)+big(str(n),230,122)+card+ab('left:26px;right:26px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:20px',f'<span>{sub}</span>{cir("x","rgba(11,10,20,.75)","#fff")}'))
+def works(): return S(ring(3,195,268,130,38,tot=3)+ic('check',110,2.4,'#fff','position:absolute;left:140px;top:213px')+box(470,h3('It counted all three',42)+pp('The camera works, so you will never be stuck. Now pick the apps to lock.',18,'margin-top:16px'))+btm('Choose apps'))
+def setsize(n=10):
+    o=''.join(f'<div style="flex:1;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:24px;{"background:#fff;color:"+BK if x==n else "background:#26243A"}">{x}</div>' for x in(5,10,15,20))
+    return S(box(80,h3('How many to open your apps?',38))+ring(n,195,338,116,34,tot=n)+big(str(n),322,104)+ab(f'left:0;right:0;top:376px;{C0};font-size:16px;color:{SOFT}','push-ups')+box(500,'That opens them for 10 minutes',f'{C0};font-weight:500;font-size:18px')+box(548,o,'display:flex;gap:10px')+box(640,pp('Knee push-ups count too.',16,C0))+btm('Lock my apps'))
+def homes(n,ti,bt,note='',unit='minutes'):
+    st=f'<span style="display:flex;align-items:center;gap:7px;font-weight:500;font-size:16px">{ic("lock" if n==0 else "unlock",20,2.2)}{"6 locked" if n==0 else "6 open"}</span>'
+    tb=ab('left:24px;right:24px;bottom:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px',''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:500;font-size:14px">{ic(i,25,2)}{t}</div>' for i,t in [('moves','Moves'),('chart','Week'),('gear','Settings')]))
+    return S(bar(NAME,st)+ring(n,195,292,132,40)+big(str(n),276,122)+ab(f'left:0;right:0;top:338px;{C0};font-weight:400;font-size:17px;color:{SOFT}',unit)+box(482,h3(ti,30,C0))+box(534,apps())+(box(600,pp(note,16,C0)) if note else '')+btm(bt,None,114)+tb)
+def done(): return S(ring(10,195,280,142,42)+big('10',264,122)+ab(f'left:0;right:0;top:328px;{C0};font-size:17px;color:{SOFT}','minutes')+box(484,h3('Your apps are open',40)+pp('Go back to what you were opening. Time only runs down while you use a locked app.',18,'margin-top:14px'))+btm('Done','Do 10 more, get 10 more',36))
+def sh(t,s,a,b): return shield(t,s,a,b,BK,'#fff',LIME,BK,logo('C',92,f'box-shadow:0 0 0 2px {EDGE}'),F3)
+def moves(paid=False):
+    r=''
+    for i,(t,c,f,n,k) in enumerate(MV):
+        sel=(i==1 if paid else i==0);lk=i and not paid
+        r+=f'<div style="height:104px;border-radius:26px;display:flex;align-items:center;gap:16px;padding:0 18px 0 12px;{"background:#26243A" if sel else ""}">{badge(i,82)}<div style="flex:1"><div style="font-weight:600;font-size:21px;letter-spacing:-.02em">{t}</div><div style="font-size:16px;color:{SOFT};margin-top:3px">{n} for 10 min</div></div>'+(f'<span style="width:32px;height:32px;border-radius:50%;background:{LIME};color:{BK};display:flex;align-items:center;justify-content:center">{ic("check",18,3)}</span>' if sel else f'<span style="width:32px;display:flex;justify-content:center;color:{SOFT}">{ic("lock",21,2)}</span>' if lk else '')+'</div>'
+    return S(bar('Pick your move',X)+ab('left:14px;right:14px;top:122px;display:flex;flex-direction:column;gap:4px',r)+ab(f'left:26px;right:26px;top:780px;{C0};font-size:15px;color:{SOFT}','All six moves are yours.' if paid else 'Push-ups are free, always.'))
+def pay():
+    g=''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:9px">{badge(i,106)}<span style="font-weight:500;font-size:16px;white-space:nowrap">{["Push-ups","Squats","Lunges","Jacks","Sit-ups","Plank"][i]}</span>{f"<span style=%sfont-weight:600;font-size:14px;color:{LIME};margin-top:-7px%s>Yours, free</span>"%(chr(34),chr(34)) if i==0 else ""}</div>' for i in range(6))
+    return S(ab('right:18px;top:62px',X)+ab('left:18px;right:18px;top:128px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 8px',g)+box(482,h3('Five more ways to open your apps',38)+pp('Switch moves when your arms are done.',17,'margin-top:12px'))+ab('left:26px;right:26px;bottom:104px',b3('Unlock five moves for $14.99','#fff'))+ab(f'left:0;right:0;bottom:72px;{C0};font-size:14px;color:{SOFT}','Paid once, yours to keep')+foot(SOFT,'26px',32))
+def week():
+    v=[20,35,10,40,30,55,10];d='Fri Sat Sun Mon Tue Wed Today'.split();o=''
+    for i,x in enumerate(v):
+        k=x//5
+        o+=f'<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:372px"><b style="font-weight:600;font-size:18px;margin-bottom:4px">{x}</b>'+''.join(f'<i style="width:100%;height:20px;border-radius:4px;background:{ring_cols[min(j,9)]}"></i>' for j in reversed(range(k)))+f'<span style="font-size:13px;margin-top:6px;color:{"#fff" if i==6 else SOFT};font-weight:{600 if i==6 else 400}">{d[i]}</span></div>'
+    return S(bar('This week',X)+box(140,f'<div style="font-weight:600;font-size:92px;line-height:1;letter-spacing:-.05em">200</div><div style="font-size:18px;margin-top:8px;color:{SOFT}">push-ups, 200 minutes earned</div>')+ab('left:26px;right:26px;top:330px;display:flex;gap:9px',o)+box(742,'Best day: Wednesday, 55',f'{C0};font-weight:500;font-size:17px'))
+def settings():
+    def row(t,v,s=''): return f'<div style="display:flex;align-items:center;gap:12px;min-height:66px;border-bottom:1px solid #2d2a42;font-weight:500;font-size:18px"><div style="flex:1">{t}'+(f'<div style="font-weight:400;font-size:15px;margin:2px 0 10px;line-height:1.3;color:{SOFT}">{s}</div>' if s else '')+f'</div>{v}</div>'
+    tg=lambda on:f'<span style="width:54px;height:32px;border-radius:16px;background:{LIME if on else "#3a3750"};display:flex;justify-content:{"flex-end" if on else "flex-start"};padding:3px"><i style="width:26px;height:26px;border-radius:50%;background:{BK if on else "#fff"}"></i></span>'
+    v=lambda t:f'<span style="font-weight:400;color:{SOFT}">{t}</span>';a=ic('right',20,2.2,SOFT)
+    return S(bar('Settings',X)+box(122,row('Locked apps',v('6'),'Changing these costs one set')+row('Set size',v('10'))+row('Warn me at 1 minute',tg(0))+row('Count without the camera',tg(0),'Tap the screen with your nose')+row('Read the count aloud',tg(1))+row('Pause all locks',a,'Also costs one set')+row('Restore purchase',a)+row('Privacy and terms',a))+ab(f'left:26px;right:26px;bottom:38px;font-size:14px;line-height:1.4;color:{SOFT};{C0}','Stop if anything hurts. Keep Phone, Maps and work apps unlocked.'))
+def tap(): return S(big('4',178,150)+ring(4,195,456,136,36)+ab('left:105px;top:366px;width:180px;height:180px;border-radius:50%;background:#fff')+ab(f'left:0;right:0;top:442px;{C0};font-weight:600;font-size:23px;color:{BK}','Nose here')+box(660,pp('Lay the phone flat under your face. Each touch is one push-up. No camera needed.',18,C0)))
+def lost(): return camr(4,10,'6 more to open',box(392,h3('I can’t see your elbows',28)+p('Move back a step, or turn on a light. Your 4 push-ups are saved.',17,'margin-top:8px;font-weight:400'),f'background:#fff;color:{BK};border-radius:28px;padding:22px'))
+def refused(): return S(ring(0,195,262,130,38)+ic('lock',96,1.8,'#fff','position:absolute;left:147px;top:212px')+box(466,h3('Apps can’t lock yet',40)+pp(f'{NAME} needs Screen Time access, and it is turned off. Turn it on in iPhone Settings, then come back here.',18,'margin-top:14px'))+btm('Open Settings','Just count push-ups',36))
+def flow3(): return [opening(),place(),alert(place(),f'“{NAME}” Would Like to Access the Camera','The camera counts your push-ups on this iPhone. Nothing is recorded or sent.',["Don’t Allow","Allow"]),camr(2,3,'1 more to test it'),works(),alert(works(),f'“{NAME}” Would Like to Access Screen Time',f'Providing “{NAME}” access to Screen Time may allow it to see your activity data, restrict content, and limit the usage of apps and websites.',["Don’t Allow","Continue"]),picker(),setsize(),homes(0,'Your 6 apps are locked','Do 10 push-ups'),
+ sh('This app is locked','Do 10 push-ups to open it<br>for 10 minutes.','Do 10 push-ups','Skip once today'),camr(7,10,'3 more to open'),done(),homes(8,'Your 6 apps are open','Do 10 more','Time stops when you put the phone down.'),sh('Time’s up','Do 10 push-ups for<br>10 more minutes.','Do 10 push-ups','Close'),homes(5,'Skip used','Do 10 more','Your next skip is tomorrow.'),
+ moves(),pay(),moves(True),week(),settings(),tap(),lost(),refused()]
+if __name__=='__main__':
+    json.dump({f'step{j+1:02d}':x for j,x in enumerate(flow3())},open('screens.json','w'));json.dump({'C':logo('C',1024,'border-radius:0')},open('logos.json','w'))

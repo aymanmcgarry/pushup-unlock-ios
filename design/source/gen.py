@@ -57,7 +57,7 @@ def place():
     return S1(fill(604)+phone+img('a_pu','left:22px;top:476px;width:246px')+top('')+ab('left:24px;top:84px;right:24px',h('Lean your phone on a wall',50)+p('Put it on the floor, screen facing you, about three steps away. The camera counts for you.',18,'margin-top:18px'))+bot(b1('Turn on the camera'),b1('Test it later',3,'height:48px;font-size:17px'),b=38,g=4)+ab('left:0;right:0;top:640px;text-align:center','')+'',R)
 def works(): return S1(fill(0)+ab('left:24px;top:84px;right:24px',h('It counted all three',56)+p('The camera works, so you will never be stuck. Now pick the apps to lock.',18,'margin-top:18px'))+img('a_pufq','left:10px;top:330px;width:370px')+bot(b1('Choose apps'),b=44))
 def picker():
-    G=[('Social',[1,2],True),('Entertainment',[0],True),('Games',[3],True),('News & Reading',[4],False),('Shopping',[5],True),('Productivity',[],False),('Travel',[],False)]
+    G=[('Social',[1,2],True),('Entertainment',[0],True),('Games',[3],True),('News & Reading',[4],True),('Shopping',[5],True),('Productivity',[],False),('Travel',[],False)]
     r=''
     for n,a,on in G:
         r+=f'<div style="display:flex;align-items:center;gap:14px;height:54px;padding:0 16px;border-bottom:1px solid #e4e4ea"><span style="width:24px;height:24px;border-radius:50%;box-sizing:border-box;{"background:#0A84FF" if on else "border:2px solid #c4c4cc"};display:flex;align-items:center;justify-content:center">{ic("check",15,3.4,"#fff") if on else ""}</span><span style="flex:1;font-size:17px">{n}</span>{"".join(app(i,28) for i in a)}{ic("right",17,2.4,"#b5b5bd")}</div>'

@@ -1,13 +1,14 @@
-# Push-ups to unlock apps (working name: Drop Ten)
+# Lock In
 
 An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1 minute.
 
-**Status:** design and plan only. No app code until the owner approves the look, logo, price and plan.
+**Status:** design and plan only. The name Lock In and look 3 (Rings) are chosen. No app code until the owner approves the price and plan.
 
 - Plan: https://claude.ai/artifact/QWDzRwBjZuKirHqJwxifyh
-- Looks, logos and all 23 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
+- All 23 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
 
 ## Rules
+- Rings are always ten or so separate pieces (one per push-up). Never draw nested solid rings: Apple forbids copying its Activity rings.
 - Locking apps is always free. Only extra exercises are paid (App Store rule 4.10 forbids charging for Screen Time tools).
 - No server, account, tracking, ads or outside packages. Camera frames are never saved or sent.
 - iOS 26.5 or later, because the lock screen button opens the app with `ShieldActionResponse.openParentalControlsApp`.
@@ -22,4 +23,4 @@ Family Controls distribution access must be requested for the app and for each e
 
 ## Design files
 `design/screens` has the images and `design/source` the scripts that draw them (their paths point at a temporary folder). The athletes are posed from the MakeHuman CC0 body.
-The two photos in the camera screens are for mockups only, CC BY 2.0: Christopher Jimenez (flickr.com/photos/goawayreadsomebooks/8557862627) and Jonas Nordström (flickr.com/photos/windyjonas/14611286328), cropped and recolored. Never ship them in the app.
+`gen3.py` draws the chosen look. The photo in the camera screens is for mockups only, CC BY 2.0: Christopher Jimenez (flickr.com/photos/goawayreadsomebooks/8557862627), cropped and darkened. `cam2.jpg`, used by an earlier look, is by Jonas Nordström (flickr.com/photos/windyjonas/14611286328), CC BY 2.0. Never ship them in the app.
