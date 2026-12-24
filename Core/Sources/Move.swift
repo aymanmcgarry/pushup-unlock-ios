@@ -20,6 +20,9 @@ enum Move: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    /// The name in the middle of a sentence. German keeps the capital letter.
+    var titleInside: String { Bundle.main.preferredLocalizations.first?.hasPrefix("de") == true ? title : title.lowercased() }
+
     /// How much of this move earns one minute: repetitions, or seconds for the plank.
     var amountPerMinute: Int {
         switch self {

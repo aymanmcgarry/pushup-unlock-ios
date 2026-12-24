@@ -27,6 +27,42 @@
             "state": "translated",
             "value": "カメラが運動の回数を数えます。たとえば腕立て伏せでは、ひじの曲げ伸ばしを見て1回と数えます。録画や送信は一切しません。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera zählt deine Übungen. Bei einem Liegestütz sieht sie zum Beispiel, wie sich deine Ellbogen beugen und strecken, und zählt eins dazu. Nichts wird aufgezeichnet oder gesendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La caméra compte tes exercices. Par exemple, pour une pompe, elle voit tes coudes se plier puis se tendre et en ajoute une. Rien n’est enregistré ni envoyé."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cámara cuenta tus ejercicios. Por ejemplo, en una flexión ve cómo doblas y estiras los codos y suma una. No se graba ni se envía nada."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fotocamera conta i tuoi esercizi. Per esempio, in una flessione vede i gomiti piegarsi e distendersi e ne aggiunge una. Nulla viene registrato né inviato."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라가 운동 횟수를 셉니다. 예를 들어 푸쉬업에서는 팔꿈치를 굽혔다 펴는 것을 보고 1회로 셉니다. 녹화하거나 전송하지 않습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相機會計算你的運動次數。例如做伏地挺身時，相機看到手肘彎曲再伸直，就加一下。不會錄影，也不會傳送任何內容。"
+          }
         }
       }
     }

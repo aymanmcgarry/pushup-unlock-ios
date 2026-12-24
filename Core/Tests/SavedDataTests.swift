@@ -5,7 +5,7 @@ import XCTest
 /// If a test here fails because the shape changed, don't edit the sample: raise SavedDataVersion.now, teach SavedData.read the old shape and add a new sample.
 final class SavedDataTests: XCTestCase {
     private enum Version1 {
-        static let settings = #"{"value":{"countsApps":true,"countsWithoutCamera":false,"hasSeenPrice":true,"isPaused":false,"isSetUp":true,"lockedCount":6,"move":"squats","programID":"2027-02","readsAloud":false,"runs":{"2027-02":{"index":3,"lastDay":"2027-02-04","sets":1}},"setSize":15,"warnsAtOneMinute":true,"wasAskedToRate":true},"version":1}"#
+        static let settings = #"{"value":{"countsApps":true,"countsWithoutCamera":false,"hasSeenPrice":true,"isPaused":false,"isSetUp":true,"lockedCount":6,"move":"squats","programID":"legs-first","readsAloud":false,"runs":{"legs-first":{"index":3,"lastDay":"2027-02-04","sets":1}},"setSize":15,"warnsAtOneMinute":true,"wasAskedToRate":true},"version":1}"#
         static let bank = #"{"value":{"granted":10,"isSkip":false,"needsTimer":false,"round":1,"startedAt":800000000,"used":4},"version":1}"#
         static let history = #"{"value":{"days":{"2027-02-03":{"done":{"plank":40,"pushUps":20},"minutes":30}}},"version":1}"#
         static let halfSet = #"{"value":{"at":800000000,"count":7,"move":"pushUps"},"version":1}"#
@@ -22,8 +22,8 @@ final class SavedDataTests: XCTestCase {
     func testVersion1OpensWithNothingLost() throws {
         let settings = try read(Version1.settings, as: Settings.self), bank = try read(Version1.bank, as: TimeBank.self), history = try read(Version1.history, as: History.self)
         XCTAssertEqual([settings.setSize, settings.lockedCount], [15, 6])
-        XCTAssertEqual(settings.program?.id, "2027-02")
-        XCTAssertEqual(settings.runs["2027-02"]?.position(on: "2027-02-05", in: Program.all[0]).index, 4)
+        XCTAssertEqual(settings.program?.id, "legs-first")
+        XCTAssertEqual(settings.runs["legs-first"]?.position(on: "2027-02-05", in: Program.all[0]).index, 4)
         XCTAssertEqual(bank.minutesLeft, 6)
         XCTAssertEqual(history.days["2027-02-03"]?.done, [.pushUps: 20, .plank: 40])
         XCTAssertEqual(try read(Version1.halfSet, as: HalfSet.self).count, 7)

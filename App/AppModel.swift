@@ -259,7 +259,7 @@ final class AppModel {
     func programLine(now: Date = .now) -> String? {
         guard let program = settings.program else { return nil }
         let (index, sets) = settings.run(of: program).position(on: Day.key(now), in: program), session = program.sessions[index]
-        let day = index + 1, days = program.sessions.count, move = session.move.title.lowercased(), done = min(sets, session.sets)
+        let day = index + 1, days = program.sessions.count, move = session.move.titleInside, done = min(sets, session.sets)
         return session.sets == 1 ? String(localized: "Day \(day) of \(days): \(move), \(done) of 1 set") : String(localized: "Day \(day) of \(days): \(move), \(done) of \(session.sets) sets")
     }
 

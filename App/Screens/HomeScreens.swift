@@ -94,7 +94,7 @@ struct DoneScreen: View {
     var body: some View {
         let minutes = model.bank.minutesLeft, size = model.settings.setSize, opened = model.bank.isOpen && !model.timerFailed
         Page {
-            NumberRing(number: opened ? minutes : size, unit: opened ? String(localized: "minutes") : model.settings.moveInUse.isHeld ? String(localized: "done") : model.settings.moveInUse.title.lowercased(), lit: size, pieces: size, width: 326 * fit)
+            NumberRing(number: opened ? minutes : size, unit: opened ? String(localized: "minutes") : model.settings.moveInUse.isHeld ? String(localized: "done") : model.settings.moveInUse.titleInside, lit: size, pieces: size, width: 326 * fit)
                 .frame(maxWidth: .infinity).padding(.top, 54 * fit).padding(.bottom, 40 * fit)
             if let done = model.lastSession { Text(done).font(.lexend(18, .medium)).foregroundStyle(Style.lime).padding(.bottom, 8) }
             Title(opened ? "Your apps are open" : model.timerFailed ? "Your minutes are saved" : "Set counted")

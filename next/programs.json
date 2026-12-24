@@ -1,0 +1,247 @@
+[
+  {
+    "id": "hold-steady",
+    "weeks": [
+      "K1 U1 K1 P1 K1 U1 S1",
+      "K2 U1 K1 P1 K2 U1 S1",
+      "K2 U2 K2 P1 K2 U1 L1",
+      "K3 U2 K2 P2 K3 U2 L1"
+    ],
+    "name": "Hold Steady",
+    "line": "Planks most days. Sit-ups and push-ups between.",
+    "translations": {
+      "es-MX": [
+        "Mantente firme",
+        "Plancha casi todos los días, con abdominales y lagartijas intercaladas."
+      ],
+      "pt-BR": [
+        "Postura firme",
+        "Prancha quase todo dia, com abdominais e flexões nos intervalos."
+      ],
+      "ja": [
+        "じっとキープ",
+        "ほぼ毎日プランク。合間に腹筋と腕立て伏せ。"
+      ],
+      "de": [
+        "Ruhig halten",
+        "Fast jeden Tag Plank, dazwischen Sit-ups und Liegestütze."
+      ],
+      "fr": [
+        "Tenir bon",
+        "Du gainage presque tous les jours, avec des abdos et des pompes entre les deux."
+      ],
+      "it": [
+        "Tieni duro",
+        "Plank quasi tutti i giorni, alternato ad addominali e flessioni."
+      ],
+      "ko": [
+        "흔들림 없이",
+        "거의 매일 플랭크, 사이사이에 윗몸일으키기와 푸쉬업."
+      ],
+      "zh-Hant": [
+        "穩穩撐住",
+        "幾乎每天都做棒式，中間穿插仰臥起坐和伏地挺身。"
+      ],
+      "es-ES": [
+        "Mantente firme",
+        "Plancha casi todos los días, con abdominales y flexiones intercaladas."
+      ]
+    }
+  },
+  {
+    "id": "quick-feet",
+    "weeks": [
+      "J1 S1 J1 L1 J1 S1 K1",
+      "J1 S1 J2 L1 J1 S2 K1",
+      "J2 S1 J2 L2 J2 S1 K1",
+      "J3 S2 J2 L2 J3 S2 K1"
+    ],
+    "name": "Quick Feet",
+    "line": "Jumping jacks to wake up, legs to finish.",
+    "translations": {
+      "es-MX": [
+        "Pies rápidos",
+        "Saltos de tijera para despertar, piernas para terminar."
+      ],
+      "pt-BR": [
+        "Pés rápidos",
+        "Polichinelos para acordar, pernas para terminar."
+      ],
+      "ja": [
+        "軽快ステップ",
+        "ジャンピングジャックで始めて、脚で締めくくります。"
+      ],
+      "de": [
+        "Schnelle Füße",
+        "Hampelmänner zum Wachwerden, Beine zum Schluss."
+      ],
+      "fr": [
+        "Pieds rapides",
+        "Des jumping jacks pour se réveiller, les jambes pour finir."
+      ],
+      "it": [
+        "Piedi veloci",
+        "Jumping jack per svegliarsi, gambe per finire."
+      ],
+      "ko": [
+        "빠른 발",
+        "점핑잭으로 깨우고 다리로 마무리해요."
+      ],
+      "zh-Hant": [
+        "輕快腳步",
+        "用開合跳暖身，用腿部動作收尾。"
+      ],
+      "es-ES": [
+        "Pies rápidos",
+        "Saltos de tijera para despertar, piernas para terminar."
+      ]
+    }
+  },
+  {
+    "id": "floor-work",
+    "weeks": [
+      "U1 P1 K1 U1 P1 K1 U1",
+      "U1 P2 K1 U2 P1 K1 U1",
+      "U2 P2 K1 U2 P2 K2 U1",
+      "U3 P2 K2 U2 P3 K2 U1"
+    ],
+    "name": "Floor Work",
+    "line": "Everything here happens on the floor.",
+    "translations": {
+      "es-MX": [
+        "En el piso",
+        "Aquí todo se hace en el piso."
+      ],
+      "pt-BR": [
+        "No chão",
+        "Aqui tudo é feito no chão."
+      ],
+      "ja": [
+        "床トレ",
+        "すべて床の上で行います。"
+      ],
+      "de": [
+        "Bodenarbeit",
+        "Hier passiert alles auf dem Boden."
+      ],
+      "fr": [
+        "Au sol",
+        "Ici, tout se passe au sol."
+      ],
+      "it": [
+        "A terra",
+        "Qui si fa tutto a terra."
+      ],
+      "ko": [
+        "바닥 운동",
+        "모두 바닥에서 하는 운동이에요."
+      ],
+      "zh-Hant": [
+        "地板訓練",
+        "所有動作都在地板上完成。"
+      ],
+      "es-ES": [
+        "En el suelo",
+        "Aquí todo se hace en el suelo."
+      ]
+    }
+  },
+  {
+    "id": "all-six",
+    "weeks": [
+      "P1 S1 L1 J1 U1 K1 P1",
+      "S2 L1 J1 U1 K2 P1 S1",
+      "L2 J2 U1 K2 P2 S1 L1",
+      "J2 U2 K2 P3 S2 L2 J1"
+    ],
+    "name": "All Six",
+    "line": "All six moves, every single week.",
+    "translations": {
+      "es-MX": [
+        "Los seis",
+        "Los seis ejercicios, todas las semanas."
+      ],
+      "pt-BR": [
+        "Todos os seis",
+        "Os seis exercícios, toda semana."
+      ],
+      "ja": [
+        "全6種目",
+        "毎週、6種目すべてを行います。"
+      ],
+      "de": [
+        "Alle sechs",
+        "Alle sechs Übungen, jede Woche."
+      ],
+      "fr": [
+        "Les six",
+        "Les six exercices, chaque semaine."
+      ],
+      "it": [
+        "Tutti e sei",
+        "Tutti e sei gli esercizi, ogni settimana."
+      ],
+      "ko": [
+        "여섯 가지 모두",
+        "매주 여섯 가지 운동을 모두 해요."
+      ],
+      "zh-Hant": [
+        "六種全練",
+        "每週練到全部六種動作。"
+      ],
+      "es-ES": [
+        "Los seis",
+        "Los seis ejercicios, todas las semanas."
+      ]
+    }
+  },
+  {
+    "id": "long-days",
+    "weeks": [
+      "S2 S1 U2 U1 L2 L1 K1",
+      "S3 S1 U3 U1 L3 L1 K1",
+      "S3 S2 U3 U2 L3 L2 K2",
+      "S4 S2 U4 U2 L4 L2 K2"
+    ],
+    "name": "Long Days",
+    "line": "Fewer moves, more sets of each.",
+    "translations": {
+      "es-MX": [
+        "Días largos",
+        "Menos ejercicios, más series de cada uno."
+      ],
+      "pt-BR": [
+        "Dias longos",
+        "Menos exercícios, mais séries de cada."
+      ],
+      "ja": [
+        "じっくりデー",
+        "種目を絞って、セット数を増やします。"
+      ],
+      "de": [
+        "Lange Tage",
+        "Weniger Übungen, dafür mehr Sätze."
+      ],
+      "fr": [
+        "Longues journées",
+        "Moins d’exercices, plus de séries pour chacun."
+      ],
+      "it": [
+        "Giorni lunghi",
+        "Meno esercizi, più serie per ognuno."
+      ],
+      "ko": [
+        "긴 하루",
+        "종목은 줄이고 세트는 늘려요."
+      ],
+      "zh-Hant": [
+        "加量日",
+        "動作更少，每種多做幾組。"
+      ],
+      "es-ES": [
+        "Días largos",
+        "Menos ejercicios, más series de cada uno."
+      ]
+    }
+  }
+]

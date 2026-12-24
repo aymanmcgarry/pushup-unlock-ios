@@ -1,18 +1,16 @@
 # The monthly programs
 
-People who pay get a new 4-week program on the first of every month. They are in `Core/Sources/Program.swift`.
+People who pay get a new 4-week program every month, in a real update of the app. Nothing is locked by date, and the app never lists what is coming.
 
-| Opens | Program | Mostly |
-|---|---|---|
-| Feb 2027 | Legs First | Squats and lunges |
-| Mar 2027 | Hold Steady | Plank |
-| Apr 2027 | Quick Feet | Jumping jacks |
-| May 2027 | Floor Work | Sit-ups, push-ups, plank |
-| Jun 2027 | All Six | A different move every day |
-| Jul 2027 | Long Days | More sets of one move |
+- In the app: Legs First, there from day one, so nobody pays and finds nothing.
+- Waiting in `next/programs.json`, already in all ten languages: Hold Steady, Quick Feet, Floor Work, All Six, Long Days.
 
-- The first one is open from day one, so nobody pays and finds nothing.
-- Each version must hold the next six months. If launch moves, move the dates so that the first is the launch month.
-- **Never let it run dry:** ship six more before July 2027.
+## Every month
+1. `python3 tools/programs.py --add` moves the next one into the app and its translations into the catalog.
+2. Raise the version in `project.yml`, name the new program in the "What's new" text, and run Check.
+3. Submit the update.
+
+- **Never let it run dry:** `python3 tools/programs.py` fails when fewer than two are waiting. Check runs it.
+- Never change the ID of a released program: progress is saved under it.
 - Never promise a health or fitness result in a name or description.
 - Each needs four weeks of seven days, one to four sets a day, and paid moves on at least 15 days. The tests check this.

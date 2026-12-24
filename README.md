@@ -23,9 +23,10 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 - `Extensions/` `Monitor` locks the apps when the minutes are used, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
 - `project.yml` makes the Xcode project (`xcodegen generate`).
 - Mac checks: Actions > Check > Run workflow, by hand only. It builds the customer version, looks for test leftovers, then runs the tests on six simulated devices, listed in the workflow. Logs and pictures land on `check-results-macos-26` and `check-results-xcode-27`.
+- `next/` programs waiting for a monthly update (`docs/programs.md`). `tools/words.py` checks the nine translations, `tools/programs.py` the waiting programs.
 - `docs/promises.md` lists everything the app promises and the test that proves it.
 - `Counter` (same place) plays drawn push-ups in `tools/bodies` through Apple's body finder. Its log lands on `counter-results`; copy its `seen-poses.json` into `tools/` when the finder or the drawings change.
-- Debug builds take `-pretend` (stand-in camera and Screen Time) and `-pretend -demo 13` (opens one of the 23 designed screens).
+- Debug builds take `-pretend` (stand-in camera and Screen Time) and `-pretend -demo 13` (opens one of the 27 designed screens).
 - Apple allows 50 apps picked one by one. Whole categories don't count toward that.
 
 ## Prove first, on a real iPhone

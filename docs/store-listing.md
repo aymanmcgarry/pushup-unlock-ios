@@ -1,7 +1,9 @@
 # App Store page (draft, not submitted)
 
-- **Name (30 max):** Palms Down: Push-Up Unlock
+- **Name (30 max):** Push-Up Unlock: Palms Down
 - **Subtitle (30 max):** Workout to earn screen time
+- **Name under the icon:** Palms Down
+- **What sets it apart, for Apple's spam check:** the camera counts six different moves on the phone itself, minutes only run while a locked app is used, and locking is free. Icon, pictures and description must show it
 - **Category:** Productivity. Second: Health & Fitness
 - **Keywords (100 max):** pushup,block,apps,blocker,exercise,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
 - **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again 4 weeks before launch
@@ -32,7 +34,7 @@ FREE
 
 ALL MOVES, $4.99 A MONTH
 - Squats, lunges, jumping jacks, sit-ups and plank, for days when your arms are done
-- A new 4-week program every month that picks the move for each day
+- A 4-week program that picks the move for each day, and a new one with an app update every month
 Renews every month until you cancel in iPhone Settings. If you stop, push-ups still open your apps.
 
 PRIVATE
@@ -43,29 +45,29 @@ Needs iOS 26.5 or later.
 Privacy: https://jobcatcherapp.com/privacy/palms-down
 Terms: https://jobcatcherapp.com/terms
 
-**Before submitting:** the owner's go-ahead, Apple's Family Controls approval, a passed `iphone-test.md`, a trademark check on the name, at least six coming programs from the launch month on (see `programs.md`), and a reviewer packet (recording on a real iPhone, test steps, services used, proof of rights).
+**Before submitting:** the owner's go-ahead, Apple's Family Controls approval, a passed `iphone-test.md`, a trademark check on the name, at least two programs waiting in `next/` (see `programs.md`), and a reviewer packet (recording on a real iPhone, test steps, services used, proof of rights).
 The page leads with screen time, push-ups second. Pictures use Apple's own iPhone frames, screen time pictures first. The release build is made with Xcode Cloud, and the signing key never goes in this public repository.
 If the usage timer fails its test, remove "Time only runs down while you use a locked app."
 
 **Notes for the reviewer**
 
-Locking apps, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a new 4-week program every month. Nothing from Screen Time is sold.
+Locking apps, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a 4-week program that picks the move for each day. Nothing from Screen Time is sold.
 The plan also shows itself once, when the app is opened after the first earned minutes were used. The X closes it, and nothing is held back.
-To see it any time: Moves, then Squats opens the plan. Moves, then 4-week programs shows every program, including the ones that open later and their dates.
-The coming programs are already in this version and open by date on the first of each month. Nothing is downloaded and nothing else changes by date. Later versions add more.
+To see it any time: Moves, then Squats opens the plan. Moves, then 4-week programs shows the programs in this version. Each monthly update of the app adds one. Nothing is downloaded, hidden or opened by date.
+The recording shows the plan appearing by itself after the first earned minutes.
 
 **Countries and languages**
 
 - Launch: separate US, UK, Australia and Canada pages, each with its own search words from that country's App Store.
-- Spanish (Mexico), Portuguese (Brazil) and Japanese are translated but left out of version 1. They go live in the first update after 4 weeks of English results, if the English page gets downloads. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
-- Captions: 1 Push-ups first, then your apps. 2 The camera counts for you. 3 One push-up is one minute. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
+- Nine more languages are translated but left out of version 1. Four go live in the first update after 4 weeks of English results, if the English page gets downloads, and five in the next. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
+- Captions, in bold with the key word larger or underlined: 1 Push-ups first, then your apps. 2 The camera counts for you. 3 One push-up is one minute. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
 - Apple's picture order: the first one shows an app being locked, with about five words.
 - Send Apple a feature nomination at least 3 weeks before launch.
 
 **Reviewer packet**
 
 - Answers to Apple's spam questions are drafted outside this repository. Check them against the final version first.
-- `testers.md` answers "What beta testing did you conduct?" with our own testing. Never claim outside testers we didn't have.
+- `testers.md`, kept in the project files and not here, answers "What beta testing did you conduct?" with our own testing. Never claim outside testers we didn't have.
 - In App Store Connect the plan needs all its details, a picture of the paid screen, and its box ticked on this version's page.
 - Submit the exact build that passed on a real iPhone and iPad. After "Add for Review", press "Submit for Review" and check that it says "Waiting for Review".
 - The five other moves and the programs are marked as paid in the description and with a lock in the app.

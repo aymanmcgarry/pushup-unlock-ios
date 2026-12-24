@@ -1,33 +1,7 @@
-import StoreKitTest
 import XCTest
 
 /// Walks through the app like a person, and takes a picture of every designed screen.
-final class WalkthroughTests: XCTestCase {
-    private var app: XCUIApplication!
-    private var store: SKTestSession!
-
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "PalmsDown")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
-        app = XCUIApplication()
-        app.launchArguments = ["-pretend"]
-    }
-
-    private func keep(_ name: String) {
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        shot.name = name
-        shot.lifetime = .keepAlways
-        add(shot)
-    }
-
-    private func tap(_ name: String, wait: TimeInterval = 10) {
-        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: wait), "no button called \(name)")
-        app.buttons[name].firstMatch.tap()
-    }
-
+final class WalkthroughTests: PretendAppCase {
     func testFirstOpenToOpenAppsToPaidMove() {
         app.launch()
         let opened = Date.now
@@ -47,14 +21,14 @@ final class WalkthroughTests: XCTestCase {
 
         tap("Moves")
         tap("move-squats")
-        XCTAssertTrue(app.buttons["Open all moves for $4.99 a month"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 10))
         tap("buy")
         XCTAssertTrue(app.staticTexts["All six moves are open."].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["move-squats"].isSelected)
         keep("bought")
 
         tap("programs")
-        tap("program-2027-02")
+        tap("program-legs-first")
         tap("follow")
         XCTAssertTrue(app.staticTexts["Day 1 of 28: squats, 0 of 1 set"].waitForExistence(timeout: 5))
         keep("following")
@@ -70,18 +44,6 @@ final class WalkthroughTests: XCTestCase {
         app.activate()
         try await Task.sleep(for: .seconds(2))
         XCTAssertFalse(app.buttons["buy"].exists, "once ever")
-    }
-
-    /// Screens 3, 6, 7, 10 and 14 are drawn by Apple, so they can only be seen on a real iPhone.
-    private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 27]
-
-    private func open(_ screen: Int, _ extra: [String] = []) async throws {
-        app.launchArguments = ["-pretend", "-demo", "\(screen)"] + extra
-        app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
-        let wait: Double = switch screen { case 4: 4.5; case 11: 8.5; case 22: 8.5; case 17: 3; default: 1.2 }
-        try await Task.sleep(for: .seconds(wait))
-        if screen == 21 { for _ in 0..<4 { app.buttons["Nose here"].tap(); try await Task.sleep(for: .seconds(0.5)) } }
     }
 
     func testPicturesOfEveryScreen() async throws {
@@ -103,17 +65,6 @@ final class WalkthroughTests: XCTestCase {
             keep(String(format: "large-%02d", screen))
         }
     }
-
-    /// The screens in the languages that are switched off for now.
-    private func pictures(in language: String, _ region: String) async throws {
-        for screen in Self.screens where ![4, 11].contains(screen) {
-            try await open(screen, ["-AppleLanguages", "(\(language))", "-AppleLocale", region])
-            keep(String(format: "\(language)-%02d", screen))
-        }
-    }
-    func testPicturesInSpanish() async throws { try await pictures(in: "es-MX", "es_MX") }
-    func testPicturesInPortuguese() async throws { try await pictures(in: "pt-BR", "pt_BR") }
-    func testPicturesInJapanese() async throws { try await pictures(in: "ja", "ja_JP") }
 
     /// Every sentence twice as long. Shows where a longer language won't fit, and which words can't be translated yet.
     func testPicturesWithDoubleLengthWords() async throws {

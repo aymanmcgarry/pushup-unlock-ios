@@ -9,7 +9,7 @@ on:
         options: [macos-26, xcode-27, both]
         default: macos-26
       plans:
-        description: "Normally one phone and only the tests needed. Empty runs the full list, for a build that is about to be submitted. Example: iPhone 17|26-2|PalmsDownTests/PurchaseTests. Separate several with commas"
+        description: "Normally one phone and only the tests needed. Empty runs the full list, for a build that is about to be submitted. Example: iPhone 17|26-2|PalmsDownTests/PurchaseTests. Separate several with commas. The word languages takes pictures in every translation"
         default: ""
 concurrency: { group: check, cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branches
@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
-        run: (which xcodegen || brew install xcodegen --quiet) && xcodegen generate
+        run: python3 tools/words.py && python3 tools/programs.py && (which xcodegen || brew install xcodegen --quiet) && xcodegen generate
       - name: Build it as customers get it, and look for leftovers from testing
         run: |
           xcodebuild -version
@@ -46,8 +46,9 @@ jobs:
         if: success() || failure()
         env: { PLANS: "${{ inputs.plans }}", MAC: "${{ matrix.mac }}" }
         run: |
-          if [ -n "$PLANS" ]; then IFS=',' read -ra list <<< "$PLANS"
-          elif [ "$MAC" = macos-26 ]; then list=("iPhone 17|26-2|" "iPhone SE (3rd generation)|26-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen PalmsDownUITests/WalkthroughTests/testPicturesWithTheLargestText PalmsDownUITests/WalkthroughTests/testPicturesWithDoubleLengthWords PalmsDownUITests/WalkthroughTests/testFirstOpenToOpenAppsToPaidMove")
+          if [ "$PLANS" = languages ]; then list=("iPhone 17|26-2|PalmsDownUITests/LanguageTests")
+          elif [ -n "$PLANS" ]; then IFS=',' read -ra list <<< "$PLANS"
+          elif [ "$MAC" = macos-26 ]; then list=("iPhone 17|26-2|PalmsDownTests PalmsDownUITests/WalkthroughTests" "iPhone SE (3rd generation)|26-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen PalmsDownUITests/WalkthroughTests/testPicturesWithTheLargestText PalmsDownUITests/WalkthroughTests/testPicturesWithDoubleLengthWords PalmsDownUITests/WalkthroughTests/testFirstOpenToOpenAppsToPaidMove")
           else ui=PalmsDownUITests/WalkthroughTests; list=("iPhone 17|27-2|PalmsDownTests/FlowTests $ui" "iPhone 18 Pro Max|27-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen" "iPad (A16)|27-2|PalmsDownUITests/WalkthroughTests/testFirstOpenToOpenAppsToPaidMove PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen" "iPhone Duo|27-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen"); fi
           bash tools/check.sh "${list[@]}"
       - name: Save the results on their own branch

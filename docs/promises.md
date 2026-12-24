@@ -34,7 +34,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | A failed card is explained, and nothing closes during Apple's grace period | `testFailedCardClosesTheMovesAndSaysWhy`, `testFailedCardKeepsTheMovesOpenInApplesGracePeriod` |
 | When the plan ends, push-ups still open the apps and progress stays | `testWhenThePlanEndsPushUpsStillOpenTheApps` |
 | An ended plan can be started again | `testEndedPlanCanBeStartedAgain` |
-| A new 4-week program every month, six ready | `testSixMonthsAreReadyAndEachIsFourFullWeeks`, `testANewOneOpensOnTheFirstOfTheMonth` |
+| A 4-week program from day one, and a new one with an update each month | `testEachProgramIsFourFullWeeksAndNew`, and `tools/programs.py` fails when fewer than two are waiting |
 | The program chooses the move and waits when you miss a day | `testFollowingAProgramChoosesTheMoveAndEverySetCounts`, `testOneSessionADayAndMissedDaysWait` |
 | Paying opens five moves at once and chooses the one you tapped | `testFirstOpenToOpenAppsToPaidMove` |
 | Ask to Buy, interrupted, cancelled and failed payments are safe | The other tests in `PurchaseTests` |

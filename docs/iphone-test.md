@@ -23,5 +23,5 @@ Needs iOS 26.5 or later. These can't be tested in a simulator, so nothing here i
 | 17 | After 6 of 10 push-ups: take a phone call, then another time close the app | Go on from 6 on return |
 | 18 | Earn 10 minutes, turn off Screen Time access, open a locked app, turn access back on, open Palms Down | Say "Your locks are off", then keep the minutes and lock again when they are used |
 
-Goal with at least five people: 95 of 100 real push-ups counted, and no more than 2 false ones.
+Goal: 95 of 100 real push-ups counted, and no more than 2 false ones. `testers.md` in the project files says who tried it.
 If 4 fails, change to clock time and change the words "Time stops when you put the phone down."

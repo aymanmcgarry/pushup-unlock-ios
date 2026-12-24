@@ -1,7 +1,8 @@
-"""Checks the Spanish, Portuguese and Japanese translations.
+"""Checks the translations.
 
 python3 tools/words.py                  every sentence in the code has a translation, with the same blanks to fill in
 python3 tools/words.py --built build    the same, using the compiler's own list, and every language is inside the app
+python3 tools/words.py --only de,ja     takes every other language out, for a release branch
 """
 import ast, glob, json, re, sys
 
@@ -24,10 +25,10 @@ def literals(line):
         out.append((text, args)); i = j + 1
     return out
 
-LANGUAGES = ["es-MX", "pt-BR", "ja"]
 CATALOG = json.load(open("Shared/Localizable.xcstrings"))["strings"]
+LANGUAGES = sorted({language for entry in CATALOG.values() for language in entry["localizations"]})
 # Same in every language, or never read by people.
-NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|buy|camera|demo|follow|lock|mark|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%@|lock-icon|https://\S+|\S+@jobcatcherapp\.com|mailto|subject|CFBundle\w+|Palms Down\.csv|u\{FEFF\}|%@ %@ \(%@\), iOS %@|[a-z]+(\.[a-z0-9]+)+)$")
+NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|de|legs-first|hold-steady|quick-feet|floor-work|all-six|long-days|buy|camera|demo|follow|lock|mark|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%@|lock-icon|https://\S+|\S+@jobcatcherapp\.com|mailto|subject|CFBundle\w+|Palms Down\.csv|u\{FEFF\}|%@ %@ \(%@\), iOS %@|[a-z]+(\.[a-z0-9]+)+)$")
 
 def blanks(text):
     found = re.findall(r"%(?:(\d)\$)?(lld|@)", text)
@@ -47,6 +48,13 @@ def in_build(folder):
             for entry in table: yield entry["key"]
 
 if __name__ == "__main__":
+    if "--only" in sys.argv:
+        keep = {"en", *sys.argv[2].split(",")}
+        for path in ["Shared/Localizable.xcstrings", "App/InfoPlist.xcstrings"]:
+            catalog = json.load(open(path))
+            for entry in catalog["strings"].values(): entry["localizations"] = {k: v for k, v in entry["localizations"].items() if k in keep}
+            json.dump(catalog, open(path, "w"), ensure_ascii=False, indent=2)
+        sys.exit()
     problems = []
     built = sys.argv[2] if "--built" in sys.argv else None
     used = {t for t in (in_build(built) if built else in_code()) if re.search("[A-Za-z]", re.sub("%(lld|@)", "", t)) and not NOT_SENTENCES.match(t)}

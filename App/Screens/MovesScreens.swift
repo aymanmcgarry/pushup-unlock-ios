@@ -25,13 +25,13 @@ struct MovesScreen: View {
     }
 
     private var programs: some View {
-        let program = model.settings.program ?? Program.open(on: Day.key(.now))[0]
+        let program = model.settings.program ?? Program.newestFirst[0]
         return Button { model.page = .programs } label: {
             HStack(spacing: 16) {
                 ProgramRing(program: program, run: model.settings.run(of: program)).frame(width: 82, height: 82)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(model.settings.program?.name ?? String(localized: "4-week programs")).font(.lexend(21, .semibold)).tracking(-0.4)
-                    Text(model.programLine() ?? String(localized: "A new one every month")).font(.lexend(16)).foregroundStyle(Style.soft)
+                    Text(model.programLine() ?? String(localized: "They pick the move for each day")).font(.lexend(16)).foregroundStyle(Style.soft)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft).frame(width: 32)

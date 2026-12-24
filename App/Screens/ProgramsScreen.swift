@@ -16,22 +16,18 @@ struct ProgramRing: View {
     }
 }
 
-/// Every program: what is new, what is open, and what is coming.
+/// Every program in this version, newest first.
 struct ProgramsScreen: View {
     @Environment(AppModel.self) private var model
     @State private var shown: Program?
 
     var body: some View {
-        let today = Day.key(.now), open = Program.open(on: today), coming = Program.coming(on: today)
+        let today = Day.key(.now)
         ScrollView {
             VStack(alignment: .leading, spacing: 4) {
                 TopBar(title: "4-week programs") { CloseButton { model.page = nil } }.padding(.horizontal, 12).padding(.bottom, 8)
-                ForEach(open) { program in
+                ForEach(Program.newestFirst) { program in
                     Button { shown = program } label: { row(program, state(program, today)) }.buttonStyle(.plain).accessibilityIdentifier("program-\(program.id)")
-                }
-                if !coming.isEmpty {
-                    Text("Coming").font(.lexend(19, .semibold)).accessibilityAddTraits(.isHeader).padding(.leading, 12).padding(.top, 22)
-                    ForEach(coming) { row($0, String(localized: "Opens \($0.month) 1"), isOpen: false) }
                 }
             }.padding(.horizontal, 14).padding(.vertical, 8)
         }
@@ -40,7 +36,7 @@ struct ProgramsScreen: View {
             ProgramScreen(program: program).foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         #if DEBUG
-        .onAppear { if UserDefaults.standard.integer(forKey: "demo") == 25 { shown = open[0] } }
+        .onAppear { if UserDefaults.standard.integer(forKey: "demo") == 25 { shown = Program.newestFirst[0] } }
         #endif
     }
 
@@ -49,16 +45,16 @@ struct ProgramsScreen: View {
         if model.settings.program == program { return String(localized: "Following, day \(run.position(on: today, in: program).index + 1)") }
         if run.isComplete(in: program) { return String(localized: "Finished") }
         if done > 0 { return String(localized: "\(done) of \(program.sessions.count) days done") }
-        return program.isNew(on: today) ? String(localized: "New this month") : String(localized: "Open")
+        return program.isNewest ? String(localized: "New") : String(localized: "Open")
     }
 
-    private func row(_ program: Program, _ state: String, isOpen: Bool = true) -> some View {
+    private func row(_ program: Program, _ state: String) -> some View {
         HStack(spacing: 16) {
             ProgramRing(program: program, run: model.settings.runs[program.id]).frame(width: 82, height: 82)
             VStack(alignment: .leading, spacing: 3) {
                 Text(program.name).font(.lexend(21, .semibold)).tracking(-0.4)
                 Text(program.line).font(.lexend(16)).foregroundStyle(Style.soft).fixedSize(horizontal: false, vertical: true)
-                Text(state).font(.lexend(15, .medium)).foregroundStyle(isOpen ? Style.lime : Style.soft)
+                Text(state).font(.lexend(15, .medium)).foregroundStyle(Style.lime)
             }
             Spacer(minLength: 0)
         }

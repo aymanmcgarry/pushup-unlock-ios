@@ -93,7 +93,7 @@ private struct TouchCounting: View {
             .gesture(DragGesture(minimumDistance: 0)
                 .onChanged { _ in if !isTouching { isTouching = true; session.touch() } }
                 .onEnded { _ in isTouching = false })
-            .accessibilityElement(children: .ignore).accessibilityLabel("Nose here").accessibilityAddTraits(.isButton).accessibilityAction { session.touch() }
+            .accessibilityElement(children: .ignore).accessibilityLabel("Nose here").accessibilityIdentifier("nose").accessibilityAddTraits(.isButton).accessibilityAction { session.touch() }
             Note("Lay the phone flat under your face. Each touch is one push-up. No camera needed.").multilineTextAlignment(.center).padding(.top, 34)
             Spacer(minLength: 0)
         }.padding(.horizontal, 26).padding(.top, 8)
