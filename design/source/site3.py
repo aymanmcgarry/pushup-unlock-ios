@@ -15,7 +15,7 @@ header{{background:#0B0A14;overflow:hidden}}header .w{{display:grid;grid-templat
 section{{padding-block:64px 0!important}}.steps{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:32px 22px;margin-top:28px}}
 figure{{margin:0}}figure img{{display:block;width:100%;height:auto;border-radius:12%/5.6%;box-shadow:0 0 0 4px #34304f}}figcaption{{margin-top:14px;font-size:15px;line-height:1.4;color:#CFCDDE}}figcaption b{{display:block;font-weight:600;font-size:16px;color:#fff}}
 .lgs{{display:flex;gap:24px;margin-top:24px}}.lg{{width:150px}}.lg img{{width:100%;height:auto;border-radius:22.5%}}.lg p{{margin-top:10px;font-size:15px}}.sec>p{{margin-top:12px;color:#CFCDDE;max-width:42em}}
-footer{{padding:56px 0 64px;font-size:14px;color:#B9B6CC}}footer a{{color:inherit}}
+footer.w{{padding:56px 20px 64px;font-size:14px;color:#B9B6CC}}footer a{{color:inherit}}
 @media(max-width:820px){{header .w{{grid-template-columns:minmax(0,1fr);gap:0}}header p{{margin-bottom:32px}}.hp{{max-width:420px}}.steps{{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}}}
 </style></head><body><header><div class="w"><div class="t"><img src="i/logoC.webp" width="512" height="512" alt="Lock In icon"><h1>Lock In</h1><p>Your apps stay locked until you do push-ups. Each push-up lights one piece of the ring and earns one minute. This is look 3 on all 23 steps.</p></div><div class="hp"><img src="i/step11.webp" width="780" height="1688" alt="Counting push-ups"><img src="i/step13.webp" width="780" height="1688" alt="Minutes left"></div></div></header>
 {W}<section class="w sec"><h2>Other logos</h2><p>The app uses logo C, which was drawn with look 3. These three still fit if you prefer one.</p><div class="lgs">{G}</div></section>
