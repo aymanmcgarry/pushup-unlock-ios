@@ -2,10 +2,12 @@
 
 An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1 minute.
 
-**Status:** approved (look 3 Rings, logo C, $14.99 once) and being built. Not yet tried on a real iPhone.
+**Status:** approved (look 3 Rings, logo C, $14.99 once) and built. Tested in the iPhone simulator, not yet on a real iPhone.
 
 - Plan: https://claude.ai/artifact/QWDzRwBjZuKirHqJwxifyh
 - All 23 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
+
+- Next steps: [ask Apple for app-locking access](docs/apple-request.md), [first test on a real iPhone](docs/iphone-test.md), [App Store page draft](docs/store-listing.md)
 
 ## Rules
 - Rings are always ten or so separate pieces (one per push-up). Never draw nested solid rings: Apple forbids copying its Activity rings.
@@ -20,6 +22,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 - `Extensions/` `Monitor` locks the apps when the minutes are used, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
 - `project.yml` makes the Xcode project (`xcodegen generate`).
 - Mac checks: Actions > Check > Run workflow, by hand only. Logs and pictures land on the `check-results` branch.
+- `Counter` (same place) plays drawn push-ups in `tools/bodies` through Apple's body finder. Its log lands on `counter-results`; copy its `seen-poses.json` into `tools/` when the finder or the drawings change.
 - Debug builds take `-pretend` (stand-in camera and Screen Time) and `-pretend -demo 13` (opens one of the 23 designed screens).
 - Apple allows 50 apps picked one by one. Whole categories don't count toward that.
 
