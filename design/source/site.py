@@ -17,8 +17,9 @@ P=[('Set up, once',1,[('Open the app','One screen, no sign-up.'),('Place the pho
 ('Every day',10,[('Tap a locked app','Your lock screen shows instead. One skip a day opens it for 5 minutes.'),('Do the set','The button opens the camera straight away. It reads the count aloud.'),('Apps open','Do more now to add more minutes.'),('Check time left','The yellow drains as minutes go.'),('Time is up','The lock comes back by itself.'),('If you used the skip','Five minutes, once a day.')]),
 ('When a push-up doesn’t count',26,[('It says why','Shown and said out loud, so you can fix the next one. None of the 10 closest apps we compared states this.')]),
 ('Paying, only if you want to',16,[('Pick a move','Push-ups are free. Tapping a locked move opens the paid screen.'),('Paid screen','$4.99 a month. It opens from a locked move, and once by itself after your first minutes are used.'),('All moves open','Back on the same list, ready to use.')]),
+('Lock hours, free',27,[('Set times','Around the clock, or chosen days and hours. In Settings.'),('Outside the hours','Everything is open. Minutes you earned wait for the next lock.')]),
 ('Every month, a new program',24,[('Programs','Shown after the first monthly update. The app starts with Legs First, and each update adds one.'),('One program','Four weeks that pick the move for each day. It waits if you miss one.')]),
-('Extras',19,[('This week','Free for everyone.'),('Settings','Changing locked apps or pausing costs one set, so you can’t cheat in a weak moment. Scroll down for privacy and terms.')]),
+('Extras',19,[('This week','Free for everyone.'),('Settings','Changing locked apps, lock hours or pausing costs one set, so you can’t cheat in a weak moment. Scroll down for privacy and terms.')]),
 ('When something goes wrong',21,[('Camera refused','Lay the phone flat and touch it with your nose.'),('Can’t see you','Your count is kept.'),('Screen Time refused','It still counts push-ups.')])]
 ph=lambda n,t,s='':f'<figure><img src="i/{n}.webp" width="780" height="1688" loading="lazy" alt="{t} screen">'+f'<figcaption><b>{t}</b>{s}</figcaption></figure>'
 H=''
