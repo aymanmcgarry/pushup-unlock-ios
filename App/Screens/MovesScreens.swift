@@ -56,6 +56,7 @@ struct PayScreen: View {
     let onOwned: () -> Void
     @Environment(Purchases.self) private var purchases
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.fit) private var fit
     @State private var message: String?
     @State private var isBusy = false
     @State private var showsPrivacy = false
@@ -66,7 +67,7 @@ struct PayScreen: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), alignment: .center, spacing: 22) {
                 ForEach(Move.allCases) { move in
                     VStack(spacing: 6) {
-                        MoveBadge(move: move, width: 106)
+                        MoveBadge(move: move, width: 106 * fit)
                         Text(move == .jumpingJacks ? "Jacks" : move.title).font(.lexend(16, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                         Text("Yours, free").font(.lexend(14, .semibold)).foregroundStyle(Style.lime).opacity(move.isFree ? 1 : 0).accessibilityHidden(!move.isFree).frame(height: move.isFree || move.id == "squats" || move.id == "lunges" ? nil : 0)
                     }.accessibilityElement(children: .combine)

@@ -16,6 +16,11 @@ enum Style {
     }
 }
 
+extension EnvironmentValues {
+    /// Shrinks the big rings on short iPhones so the words under them stay in sight. 1 on current sizes, about 0.7 on an iPhone SE.
+    @Entry var fit: CGFloat = 1
+}
+
 extension Move {
     var color: Color {
         switch self {

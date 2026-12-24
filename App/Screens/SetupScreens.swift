@@ -2,14 +2,15 @@ import SwiftUI
 
 struct OpeningScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.fit) private var fit
     var body: some View {
         Page {
             HStack(spacing: 11) {
                 Image("mark").resizable().frame(width: 40, height: 40).overlay { RoundedRectangle(cornerRadius: 9).stroke(Style.edge, lineWidth: 1) }
                 Text(AppInfo.name).font(.lexend(22, .semibold, relativeTo: .title2)).tracking(-0.6)
             }.accessibilityElement(children: .combine)
-            Ring(lit: 10, thickness: 0.123).overlay { Image("figure-pushUps").resizable().scaledToFit().padding(72) }
-                .frame(maxWidth: 324).frame(maxWidth: .infinity).padding(.vertical, 34)
+            Ring(lit: 10, thickness: 0.123).overlay { Image("figure-pushUps").resizable().scaledToFit().padding(72 * fit) }
+                .frame(maxWidth: 324 * fit).frame(maxWidth: .infinity).padding(.vertical, 34 * fit)
             Title("Push-ups open your apps", size: 42)
             Note("1 push-up is 1 minute. Locking apps is free, with no account.").padding(.top, 14)
         } buttons: {
@@ -58,10 +59,11 @@ private struct PlacingPicture: View {
 
 struct CounterWorksScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.fit) private var fit
     var body: some View {
         Page {
-            Ring(lit: 3, pieces: 3).overlay { Image(systemName: "checkmark").font(.system(size: 76, weight: .semibold)) }
-                .frame(width: 298).frame(maxWidth: .infinity).padding(.vertical, 50)
+            Ring(lit: 3, pieces: 3).overlay { Image(systemName: "checkmark").font(.system(size: 76 * fit, weight: .semibold)) }
+                .frame(width: 298 * fit).frame(maxWidth: .infinity).padding(.vertical, 50 * fit)
             Title("It counted all three", size: 42)
             Note("You’ll never be stuck. Now pick the apps to lock.").padding(.top, 16)
         } buttons: {
@@ -72,11 +74,12 @@ struct CounterWorksScreen: View {
 
 struct SetSizeScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.fit) private var fit
     var body: some View {
         let size = model.settings.setSize
         Page {
             Title("How many to open your apps?", size: 38).padding(.top, 10)
-            NumberRing(number: size, unit: "push-ups", lit: size, pieces: size, width: 266).frame(maxWidth: .infinity).padding(.vertical, 26)
+            NumberRing(number: size, unit: "push-ups", lit: size, pieces: size, width: 266 * fit).frame(maxWidth: .infinity).padding(.vertical, 26 * fit)
             Text("That opens them for \(size) minutes").font(.lexend(18, .medium)).frame(maxWidth: .infinity)
             HStack(spacing: 10) {
                 ForEach(Settings.setSizes, id: \.self) { choice in
@@ -95,11 +98,12 @@ struct SetSizeScreen: View {
 
 struct RefusedScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.fit) private var fit
     @Environment(\.openURL) private var openURL
     var body: some View {
         Page {
-            Ring(lit: 0).overlay { Image(systemName: "lock").font(.system(size: 76, weight: .medium)) }
-                .frame(width: 298).frame(maxWidth: .infinity).padding(.vertical, 46)
+            Ring(lit: 0).overlay { Image(systemName: "lock").font(.system(size: 76 * fit, weight: .medium)) }
+                .frame(width: 298 * fit).frame(maxWidth: .infinity).padding(.vertical, 46 * fit)
             Title("Apps can’t lock yet")
             Note("\(AppInfo.name) needs Screen Time access, and it is turned off. Turn it on in iPhone Settings, then come back here.").padding(.top, 14)
         } buttons: {

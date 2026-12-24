@@ -1,11 +1,12 @@
-import FamilyControls
 import Combine
+import FamilyControls
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(Purchases.self) private var purchases
     @Environment(\.scenePhase) private var phase
+    @State private var fit: CGFloat = 1
 
     var body: some View {
         @Bindable var model = model
@@ -22,6 +23,7 @@ struct RootView: View {
             case .refused: RefusedScreen()
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fit = min(1, max(0.6, ($0 - 350) / 430)) }
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .fullScreenCover(item: $model.page) { page in
@@ -38,6 +40,7 @@ struct RootView: View {
         .onChange(of: model.isPicking) { _, isOpen in if !isOpen { model.finishedPicking() } }
         .alert(AppInfo.name, isPresented: Binding { model.alert != nil } set: { if !$0 { model.alert = nil } }) { Button("OK") {} } message: { Text(model.alert ?? "") }
         .onReceive(AuthorizationCenter.shared.$authorizationStatus.receive(on: DispatchQueue.main)) { _ in model.permissionChanged() }
+        .environment(\.fit, fit)
         .onChange(of: phase, initial: true) { _, now in if now == .active { model.returned() } }
         .onChange(of: purchases.isPaid) { _, isPaid in model.ownershipChanged(isPaid: isPaid) }
         .onChange(of: purchases.isChecking) { _, isChecking in if !isChecking { model.ownershipChanged(isPaid: purchases.isPaid) } }
