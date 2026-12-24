@@ -31,7 +31,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Paid people stay paid without internet | `testStoreOutOfReachKeepsPaidPeoplePaid` |
 | A refund keeps your data and puts you back on push-ups | `testRefundPutsPeopleBackOnPushUps` |
 | The lock never sells anything | `testTheLockNeverSells` |
-| No account, ads, tracking or server | `testTheOnlyWebAddressesAreApples`, and the customer build prints every web address inside it |
+| No account, ads, tracking or server | `testWebPagesAreOurOwn`, and the customer build prints every web address inside it |
 | Pictures are never saved or sent | Reading the code: only `PoseCamera` sees them, and it keeps joints, not pictures |
 
 ## Free and paid

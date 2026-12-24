@@ -30,7 +30,7 @@ struct SettingsScreen: View {
                     button("Pause all locks", "Also costs one set") { model.startGuarded(.pause) } side: { arrow }
                 }
                 button("Restore purchase") { Task { message = await purchases.restore() ? "Your five moves are open." : "No earlier purchase was found for this Apple Account." } } side: { arrow }
-                if let email = AppInfo.supportEmail, let url = URL(string: "mailto:\(email)") { row("Contact") { Link(email, destination: url).tint(Style.soft) } }
+                Link(destination: AppInfo.helpURL) { row("Help and contact") { arrow } }.buttonStyle(.plain)
                 button("Privacy and terms") { showsPrivacy = true } side: { arrow }
                 Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 40)
@@ -85,7 +85,10 @@ struct PrivacyScreen: View {
                         Note(text)
                     }
                 }
-                Link("Terms of use (Apple’s standard terms)", destination: AppInfo.termsURL).font(.lexend(17, .medium)).tint(Style.lime).frame(minHeight: 44)
+                VStack(alignment: .leading, spacing: 0) {
+                    Link("Privacy policy", destination: AppInfo.privacyURL).frame(minHeight: 44)
+                    Link("Terms of use", destination: AppInfo.termsURL).frame(minHeight: 44)
+                }.font(.lexend(17, .medium)).tint(Style.lime)
                 Text("Lettering: Lexend, © 2018 The Lexend Project Authors, SIL Open Font License 1.1.").font(.lexend(14)).foregroundStyle(Style.soft)
             }.padding(26)
         }.background(Style.dark)

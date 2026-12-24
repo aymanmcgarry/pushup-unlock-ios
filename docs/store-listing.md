@@ -6,6 +6,9 @@
 - **Keywords (100 max):** blocker,limit,focus,phone,scroll,detox,distraction,habit,pushup,counter,workout,squat,plank
 - **In-app purchase:** Five more moves, $14.99, paid once
 - **Privacy label:** Data Not Collected
+- **Privacy page:** https://jobcatcherapp.com/privacy/palms-down
+- **Help page:** https://jobcatcherapp.com/support/palms-down
+- **Contact:** inquiries@jobcatcherapp.com
 
 **Description**
 
@@ -31,6 +34,6 @@ Counting happens on your iPhone. Pictures are never saved or sent, and we never 
 
 Needs iOS 26.5 or later.
 
-**Before submitting:** the owner's go-ahead, Apple's Family Controls approval, a passed `iphone-test.md`, a trademark check on the name, a support address, a public privacy page, and a reviewer packet (recording on a real iPhone, test steps, services used, proof of rights).
+**Before submitting:** the owner's go-ahead, Apple's Family Controls approval, a passed `iphone-test.md`, a trademark check on the name, and a reviewer packet (recording on a real iPhone, test steps, services used, proof of rights).
 The page leads with screen time, push-ups second. Pictures use Apple's own iPhone frames, screen time pictures first. The release build is made with Xcode Cloud, and the signing key never goes in this public repository.
 If the usage timer fails its test, remove "Time only runs down while you use a locked app."

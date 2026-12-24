@@ -1,9 +1,9 @@
 import Foundation
 
-/// Facts about the app that are filled in before it goes on the App Store.
+/// The app's name and its pages on the web.
 enum AppInfo {
     static let name = "Palms Down"
-    static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    /// The Contact row stays hidden until there is an address to write to.
-    static let supportEmail: String? = nil
+    static let privacyURL = URL(string: "https://jobcatcherapp.com/privacy/palms-down")!
+    static let helpURL = URL(string: "https://jobcatcherapp.com/support/palms-down")!
+    static let termsURL = URL(string: "https://jobcatcherapp.com/terms")!
 }

@@ -169,8 +169,8 @@ final class FlowTests: XCTestCase {
         session.end()
     }
 
-    func testTheOnlyWebAddressesAreApples() {
-        XCTAssertEqual(AppInfo.termsURL.host(), "www.apple.com")
+    func testWebPagesAreOurOwn() {
+        for page in [AppInfo.privacyURL, AppInfo.helpURL, AppInfo.termsURL] { XCTAssertEqual([page.scheme, page.host()], ["https", "jobcatcherapp.com"]) }
     }
 }
 
