@@ -29,6 +29,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Counting follows the clock on a slow or warm phone | `testPlankFollowsTheClockOnASlowPhone`, `testCountsWhatAppleSawFromEveryAngle` at 8 pictures a second, Phone 15 and 16 |
 | Your history can be exported and deleted, free, also after the plan ends | `testHistoryAsATable`, `testHistoryCanBeDeletedAndMinutesStay` |
 | An update opens everything an older version saved | `testVersion1OpensWithNothingLost`, `testAMissingOrUnknownPieceNeverErasesTheRest`, `testTheShapeOfSavedDataHasNotChanged` |
+| Days in a row, and today never breaks it before it is over | `testDaysInARow` |
 | Your week at a glance | `testWeekEndsToday`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |
 | $4.99 a month, no trial, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
 | It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds` |

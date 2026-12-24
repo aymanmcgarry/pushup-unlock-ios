@@ -30,6 +30,17 @@ struct History: Codable, Equatable {
         return Move.allCases.compactMap { move in totals[move].map { (move, $0) } }.sorted { $0.amount > $1.amount }
     }
 
+    /// Days in a row with at least one set. Today only adds to it, so the number doesn't fall to zero every midnight.
+    func daysInARow(endingOn today: Date, calendar: Calendar = .current) -> Int {
+        func hasASet(_ back: Int) -> Bool {
+            guard let date = calendar.date(byAdding: .day, value: -back, to: today) else { return false }
+            return (days[Day.key(date, calendar: calendar)]?.minutes ?? 0) > 0
+        }
+        var back = 1
+        while hasASet(back) { back += 1 }
+        return back - 1 + (hasASet(0) ? 1 : 0)
+    }
+
     var isEmpty: Bool { days.isEmpty }
 
     /// Every day as a table that Numbers, Excel and Google Sheets open.

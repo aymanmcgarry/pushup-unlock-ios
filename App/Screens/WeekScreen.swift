@@ -6,6 +6,7 @@ struct WeekScreen: View {
     var body: some View {
         let week = model.history.week(endingOn: .now), totals = model.history.weekTotals(endingOn: .now)
         let minutes = week.reduce(0) { $0 + $1.minutes }, best = week.max { $0.minutes < $1.minutes }
+        let inARow = model.history.daysInARow(endingOn: .now)
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 TopBar(title: "This week") { CloseButton { model.page = nil } }
@@ -18,6 +19,7 @@ struct WeekScreen: View {
                 if let best, best.minutes > 0 {
                     Text("Best day: \(dayName(best)), \(best.minutes) min").font(.lexend(17, .medium)).frame(maxWidth: .infinity).padding(.top, 34)
                 }
+                if inARow > 1 { Text("Days in a row: \(inARow)").font(.lexend(17)).foregroundStyle(Style.soft).frame(maxWidth: .infinity).padding(.top, 6) }
             }.padding(.horizontal, 26).padding(.vertical, 8)
         }.scrollBounceBehavior(.basedOnSize)
     }

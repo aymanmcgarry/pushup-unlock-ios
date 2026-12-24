@@ -94,6 +94,17 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(Move.lunges.phrase(1), "1 lunge")
     }
 
+    func testDaysInARow() {
+        func history(_ back: [Int]) -> History {
+            var history = History()
+            for day in back { history.add(.pushUps, amount: 10, minutes: 10, on: Day.key(noon.addingTimeInterval(Double(-day) * 86_400), calendar: utc)) }
+            return history
+        }
+        func count(_ back: [Int]) -> Int { history(back).daysInARow(endingOn: noon, calendar: utc) }
+        XCTAssertEqual([count([]), count([0]), count([1]), count([0, 1, 2]), count([1, 2]), count([0, 2, 3]), count([2, 3])], [0, 1, 1, 3, 2, 1, 0])
+        XCTAssertEqual(count(Array(0..<400)), 400)
+    }
+
     func testWeekEndsToday() {
         var history = History()
         history.add(.pushUps, amount: 10, minutes: 10, on: Day.key(noon, calendar: utc))

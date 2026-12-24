@@ -31,7 +31,7 @@ FREE
 - Set how long each unlock lasts: 5, 10, 15 or 20 minutes
 - One 5-minute skip a day
 - Push-ups, knee push-ups included
-- Your week at a glance, and your history as a file whenever you want it
+- Your week at a glance, your days in a row, and your history as a file whenever you want it
 - No account and no ads
 
 ALL MOVES, $4.99 A MONTH
