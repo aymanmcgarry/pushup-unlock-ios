@@ -1,3 +1,4 @@
+import AVFoundation
 import StoreKit
 import StoreKitTest
 import XCTest
@@ -113,20 +114,102 @@ final class FlowTests: XCTestCase {
         model.ownershipChanged(isPaid: false)
         XCTAssertEqual(model.settings.move, .pushUps)
     }
+
+    func testClosingTheAppKeepsMinutesSettingsAndHistory() {
+        let model = model { $0.setSize = 15; $0.warnsAtOneMinute = true }
+        model.finishSet(.earn, move: .pushUps, amount: 15)
+        let reopened = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        XCTAssertEqual(reopened.stage, .home)
+        XCTAssertEqual(reopened.bank.minutesLeft, 15)
+        XCTAssertEqual(reopened.settings, model.settings)
+        XCTAssertEqual(reopened.history, model.history)
+        XCTAssertFalse(reopened.isLocked)
+    }
+
+    func testLeavingSetupHalfwayGoesOnFromThere() {
+        let model = model { $0.isSetUp = false; $0.lockedCount = 4 }
+        XCTAssertEqual(model.stage, .setSize)
+        model.lockApps()
+        XCTAssertTrue(model.isLocked)
+    }
+
+    func testDamagedSaveDoesNotCrashAndKeepsTheRest() {
+        let name = "damaged", defaults = UserDefaults(suiteName: "damaged-\(UUID().uuidString)")!
+        store = SharedStore(defaults)
+        var settings = Settings()
+        settings.isSetUp = true
+        settings.lockedCount = 2
+        store.settings = settings
+        defaults.set(Data(name.utf8), forKey: "bank")
+        defaults.set(Data("{\"days\":".utf8), forKey: "history")
+        let model = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        XCTAssertTrue(model.isLocked)
+        XCTAssertEqual(model.settings.lockedCount, 2)
+    }
+
+    func testAccessTakenAwayAndGivenBack() {
+        let model = model()
+        phone.isAllowed = false
+        model.returned()
+        XCTAssertFalse(model.hasLocks)
+        phone.isAllowed = true
+        model.permissionChanged()
+        XCTAssertTrue(model.isLocked)
+    }
+
+    func testRefusedCameraFallsBackToTouchAndPushUps() async {
+        let session = SetSession(move: .squats, goal: 20, pushUpGoal: 10, eyes: RefusedCamera(), readsAloud: false) { _, _ in }
+        await session.start()
+        XCTAssertEqual(session.mode, .touch)
+        XCTAssertEqual(session.move, .pushUps)
+        XCTAssertEqual(session.goal, 10)
+        session.touch()
+        session.touch()
+        XCTAssertEqual(session.counter.count, 1, "a double tap counts once")
+        session.end()
+    }
+
+    func testTheOnlyWebAddressesAreApples() {
+        XCTAssertEqual(AppInfo.termsURL.host(), "www.apple.com")
+    }
 }
 
 @MainActor
+private final class RefusedCamera: PoseSource {
+    var onPose: ((Pose) -> Void)?
+    let preview: AVCaptureSession? = nil
+    func start() async -> Bool { false }
+    func stop() {}
+}
+
+/// Every way a purchase can go, with Apple's test store.
+@MainActor
 final class PurchaseTests: XCTestCase {
-    func testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack() async throws {
-        let store = try SKTestSession(configurationFileNamed: "PalmsDown")
+    private var store: SKTestSession!
+
+    override func setUp() async throws {
+        store = try SKTestSession(configurationFileNamed: "PalmsDown")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
+    }
+
+    private func openShop() async -> Purchases {
         let shop = Purchases()
         await shop.load()
         XCTAssertEqual(shop.shelf, .ready)
-        XCTAssertEqual(shop.moves?.price, 14.99)
         XCTAssertFalse(shop.isPaid)
+        return shop
+    }
+
+    /// Apple's news arrives a moment later, without anyone asking for it.
+    private func wait(until isRight: () -> Bool) async {
+        for _ in 0..<40 where !isRight() { try? await Task.sleep(for: .milliseconds(250)) }
+    }
+
+    func testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack() async throws {
+        let shop = await openShop()
+        XCTAssertEqual(shop.moves?.price, 14.99)
         let result = await shop.buy()
         XCTAssertEqual(result, .bought)
         XCTAssertTrue(shop.isPaid)
@@ -136,5 +219,72 @@ final class PurchaseTests: XCTestCase {
             await shop.refresh()
         }
         XCTAssertFalse(shop.isPaid)
+    }
+
+    func testAskToBuyWaitsAndOpensWhenApproved() async throws {
+        store.askToBuyEnabled = true
+        let shop = await openShop()
+        let result = await shop.buy()
+        XCTAssertEqual(result, .waiting)
+        XCTAssertFalse(shop.isPaid)
+        try store.approveAskToBuyTransaction(identifier: try XCTUnwrap(store.allTransactions().first).identifier)
+        await wait { shop.isPaid }
+        XCTAssertTrue(shop.isPaid, "approval must open the moves by itself")
+    }
+
+    func testAskToBuyRefusedChangesNothing() async throws {
+        store.askToBuyEnabled = true
+        let shop = await openShop()
+        _ = await shop.buy()
+        try store.declineAskToBuyTransaction(identifier: try XCTUnwrap(store.allTransactions().first).identifier)
+        try await Task.sleep(for: .seconds(1))
+        await shop.refresh()
+        XCTAssertFalse(shop.isPaid)
+    }
+
+    func testInterruptedPurchaseFinishesLaterAndIsPaidOnce() async throws {
+        store.interruptedPurchasesEnabled = true
+        let shop = await openShop()
+        let result = await shop.buy()
+        XCTAssertNotEqual(result, .bought)
+        XCTAssertFalse(shop.isPaid)
+        store.interruptedPurchasesEnabled = false
+        try store.resolveIssueForTransaction(identifier: try XCTUnwrap(store.allTransactions().first).identifier)
+        await wait { shop.isPaid }
+        XCTAssertTrue(shop.isPaid)
+        XCTAssertEqual(store.allTransactions().filter { $0.state == .purchased }.count, 1)
+    }
+
+    func testCancelledAndFailedPaymentsChangeNothing() async throws {
+        let shop = await openShop()
+        try await store.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
+        let cancelled = await shop.buy()
+        XCTAssertEqual(cancelled, .cancelled)
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        guard case .failed = await shop.buy() else { return XCTFail("a failed payment must say so") }
+        XCTAssertFalse(shop.isPaid)
+        try await store.setSimulatedError(nil, forAPI: .purchase)
+        let result = await shop.buy()
+        XCTAssertEqual(result, .bought, "trying again must work")
+    }
+
+    func testStoreOutOfReachKeepsPaidPeoplePaid() async throws {
+        let first = await openShop()
+        _ = await first.buy()
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        let shop = Purchases()
+        await shop.load()
+        XCTAssertEqual(shop.shelf, .failed)
+        XCTAssertTrue(shop.isPaid)
+    }
+
+    func testRestoreFindsAnOldPurchaseAndSaysWhenThereIsNone() async {
+        let shop = await openShop()
+        let nothing = await shop.restore()
+        XCTAssertFalse(nothing)
+        _ = await shop.buy()
+        let reinstalled = Purchases()
+        let found = await reinstalled.restore()
+        XCTAssertTrue(found)
     }
 }

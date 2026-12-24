@@ -114,4 +114,53 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(try reader.decode(History.self, from: coder.encode(history)), history)
         XCTAssertEqual(try reader.decode(Settings.self, from: coder.encode(Settings())), Settings())
     }
+
+    func testMinutesCarryOverMidnightAndTheSkipComesBack() {
+        var bank = TimeBank()
+        let late = later(11 * 60 + 55), today = Day.key(late, calendar: utc), tomorrow = Day.key(late.addingTimeInterval(600), calendar: utc)
+        XCTAssertNotEqual(today, tomorrow)
+        bank.skip(on: today, now: late)
+        _ = bank.timerReached(minute: 2, round: bank.round, now: late.addingTimeInterval(600))
+        XCTAssertEqual(bank.minutesLeft, 3)
+        _ = bank.timerReached(minute: 5, round: bank.round, now: late.addingTimeInterval(900))
+        XCTAssertFalse(bank.canSkip(on: today))
+        XCTAssertTrue(bank.canSkip(on: tomorrow))
+    }
+
+    func testTheWeekSurvivesAnotherCalendarAndClockChanges() {
+        var buddhist = Calendar(identifier: .buddhist)
+        buddhist.timeZone = utc.timeZone
+        XCTAssertEqual(Day.key(noon, calendar: buddhist), Day.key(noon, calendar: utc))
+        var newYork = utc
+        newYork.timeZone = TimeZone(identifier: "America/New_York")!
+        for morning in ["2026-03-08", "2026-11-01", "2027-01-01", "2028-02-29"] {
+            let parts = morning.split(separator: "-").map { Int($0)! }
+            let date = newYork.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 23, minute: 30))!
+            XCTAssertEqual(Set(History().week(endingOn: date, calendar: newYork).map(\.id)).count, 7, morning)
+            XCTAssertEqual(History().week(endingOn: date, calendar: newYork).last?.id, morning)
+        }
+    }
+
+    func testTenYearsOfHistoryStaysQuick() throws {
+        var history = History()
+        for back in 0..<3650 { for move in Move.allCases { history.add(move, amount: 100, minutes: 100, on: Day.key(later(Double(-back) * 1440), calendar: utc)) } }
+        let start = Date.now
+        let copy = try JSONDecoder().decode(History.self, from: JSONEncoder().encode(history))
+        XCTAssertEqual(copy.week(endingOn: noon, calendar: utc).map(\.minutes), Array(repeating: 600, count: 7))
+        XCTAssertLessThan(Date.now.timeIntervalSince(start), 2)
+    }
+
+    func testTheLockNeverSells() {
+        for move in Move.allCases {
+            for size in Settings.setSizes {
+                var settings = Settings()
+                settings.move = move
+                settings.setSize = size
+                let face = LockFace(settings: settings, bank: TimeBank(), now: noon, calendar: utc)
+                let words = [face.title, face.text, face.button, face.secondButton].joined(separator: " ").lowercased()
+                for word in ["$", "buy", "unlock five", "upgrade", "14.99"] { XCTAssertFalse(words.contains(word), words) }
+                XCTAssertTrue(words.contains("\(size) minutes"))
+            }
+        }
+    }
 }

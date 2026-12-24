@@ -42,7 +42,8 @@ final class AppModel {
         history = store.history
         picked = store.selection
         isAllowed = screenTime.isAllowed
-        stage = store.settings.isSetUp ? .home : .opening
+        // Someone who left after choosing apps goes on from there.
+        stage = store.settings.isSetUp ? .home : store.settings.lockedCount > 0 ? .setSize : .opening
     }
 
     static func start() -> AppModel {

@@ -86,9 +86,11 @@ struct TimeBank: Codable, Equatable {
 }
 
 enum Day {
-    /// "2026-12-24" in the phone's own time zone.
+    /// "2026-12-24" in the phone's own time zone. Always the same kind of year, so switching the phone's calendar loses nothing.
     static func key(_ date: Date, calendar: Calendar = .current) -> String {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        var days = Calendar(identifier: .gregorian)
+        days.timeZone = calendar.timeZone
+        let parts = days.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 }

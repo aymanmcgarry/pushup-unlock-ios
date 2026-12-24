@@ -40,7 +40,7 @@ targets:
         CFBundleDisplayName: Palms Down
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        LSApplicationCategoryType: public.app-category.productivity
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: { UIColorName: LaunchDark }

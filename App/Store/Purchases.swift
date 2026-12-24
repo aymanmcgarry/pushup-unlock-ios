@@ -59,7 +59,7 @@ final class Purchases {
             case .pending: return .waiting
             @unknown default: return .cancelled
             }
-        } catch { return .failed("The purchase didn’t go through. Try again in a moment.") }
+        } catch StoreKitError.userCancelled { return .cancelled } catch { return .failed("The purchase didn’t go through. Try again in a moment.") }
     }
 
     /// Returns true when the purchase was found.

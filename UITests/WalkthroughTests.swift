@@ -51,19 +51,61 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// Screens 3, 6, 7, 10 and 14 are drawn by Apple, so they can only be seen on a real iPhone.
+    private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23]
+
+    private func open(_ screen: Int, _ extra: [String] = []) async throws {
+        app.launchArguments = ["-pretend", "-demo", "\(screen)"] + extra
+        app.launch()
+        let wait: Double = switch screen { case 4: 4.5; case 11: 8.5; case 22: 8.5; case 17: 3; default: 1.2 }
+        try await Task.sleep(for: .seconds(wait))
+        if screen == 21 { for _ in 0..<4 { app.buttons["Nose here"].tap(); try await Task.sleep(for: .seconds(0.5)) } }
+    }
+
     func testPicturesOfEveryScreen() async throws {
-        for screen in [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23] {
-            app.launchArguments = ["-pretend", "-demo", "\(screen)"]
-            app.launch()
-            let wait: Double = switch screen { case 4: 4.5; case 11: 8.5; case 22: 8.5; case 17: 3; default: 1.2 }
-            try await Task.sleep(for: .seconds(wait))
-            if screen == 21 { for _ in 0..<4 { app.buttons["Nose here"].tap(); try await Task.sleep(for: .seconds(0.5)) } }
+        for screen in Self.screens {
+            try await open(screen)
             keep(String(format: "screen-%02d", screen))
         }
         try await store.buyProduct(identifier: "app.palmsdown.moves")
-        app.launchArguments = ["-pretend", "-demo", "18"]
-        app.launch()
-        try await Task.sleep(for: .seconds(2))
+        try await open(18)
+        try await Task.sleep(for: .seconds(1))
         keep("screen-18")
+    }
+
+    func testPicturesWithTheLargestText() async throws {
+        for screen in Self.screens where ![4, 11].contains(screen) {
+            try await open(screen, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            keep(String(format: "large-%02d", screen))
+        }
+    }
+
+    /// Apple's own check for weak contrast, small buttons, cut-off words and buttons without a name.
+    func testAccessibilityOfEveryScreen() async throws {
+        var problems: [String] = []
+        for screen in Self.screens {
+            try await open(screen)
+            try app.performAccessibilityAudit { issue in
+                problems.append("screen \(screen): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
+                return true
+            }
+        }
+        print(problems.map { "AUDIT " + $0.replacingOccurrences(of: "\n", with: " ") }.joined(separator: "\n"))
+        XCTAssertEqual(problems.count, 0, "the list is above, each line starts with AUDIT")
+    }
+
+    /// Taps all over the app for a while. It must not crash or get stuck.
+    func testTappingAroundAtRandom() {
+        var dice = SystemRandomNumberGenerator()
+        app.launchArguments = ["-pretend", "-demo", "9"]
+        app.launch()
+        let end = Date.now.addingTimeInterval(90)
+        while Date.now < end {
+            // Links to Apple's terms leave the app.
+            if app.state != .runningForeground { app.activate() }
+            app.coordinate(withNormalizedOffset: CGVector(dx: .random(in: 0.05...0.95, using: &dice), dy: .random(in: 0.08...0.95, using: &dice))).tap()
+        }
+        app.activate()
+        XCTAssertEqual(app.state, .runningForeground)
+        XCTAssertGreaterThan(app.buttons.count, 0)
     }
 }

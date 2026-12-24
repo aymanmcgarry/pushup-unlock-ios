@@ -1,0 +1,21 @@
+#!/bin/bash
+# Runs the tests on one simulated phone after another. Used by .github/workflows/check.yml
+# Each argument: "kind of phone|iOS version|tests, separated by spaces (empty runs all)"
+set -uo pipefail
+failed=0
+mkdir -p results
+build() { xcodebuild "$@" -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build CODE_SIGNING_ALLOWED=NO; }
+build build-for-testing -destination "generic/platform=iOS Simulator" > results/build.log 2>&1
+if ! grep -q "TEST BUILD SUCCEEDED" results/build.log; then grep -E "error:" results/build.log | sort -u | head -40; exit 1; fi
+for plan in "$@"; do
+  IFS='|' read -r phone version tests <<< "$plan"
+  name=$(echo "$phone-$version" | tr -c 'A-Za-z0-9\n' '-')
+  sim=$(xcrun simctl create "$name" "$phone" "com.apple.CoreSimulator.SimRuntime.iOS-$version") || { echo "NO PHONE $name"; failed=1; continue; }
+  only=(); for t in $tests; do only+=("-only-testing:$t"); done
+  xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination "id=$sim" ${only[@]+"${only[@]}"} \
+    -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || failed=1
+  echo "== $name"; grep -E "error:|^AUDIT|Test Case.*(passed|failed)|^\*\*" "results/$name.log" | sort -u | cut -c1-300
+  xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name" > /dev/null 2>&1
+  xcrun simctl shutdown "$sim" 2>/dev/null; xcrun simctl delete "$sim"
+done
+exit $failed
