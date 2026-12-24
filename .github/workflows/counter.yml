@@ -13,6 +13,6 @@ jobs:
       - name: Save the log on the counter-results branch
         if: always()
         run: |
-          mkdir "$RUNNER_TEMP/r" && cp counter.log "$RUNNER_TEMP/r/" && cd "$RUNNER_TEMP/r" && git init -q -b counter-results && git add -A
+          mkdir "$RUNNER_TEMP/r" && cp counter.log seen-poses.json "$RUNNER_TEMP/r/" && cd "$RUNNER_TEMP/r" && git init -q -b counter-results && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" counter-results

@@ -17,6 +17,9 @@ struct TimeBank: Codable, Equatable {
 
     var minutesLeft: Int { max(0, granted - used) }
     var isOpen: Bool { minutesLeft > 0 }
+    /// Set when the phone refused to start its timer. The apps must stay locked until it runs.
+    var needsTimer = false
+    var isRunning: Bool { isOpen && !needsTimer }
 
     static let skipMinutes = 5
 

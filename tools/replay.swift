@@ -8,7 +8,7 @@ import ImageIO
 struct Replay {
     static func main() throws {
         let folder = URL(fileURLWithPath: "tools/bodies"), frames = 9, repetitions = 10
-        var failures = 0
+        var failures = 0, saved: [String: [Pose]] = [:]
         for person in ["m", "f"] {
             for view in ["front", "turned", "far", "side"] {
                 var poses: [Pose] = []
@@ -25,6 +25,7 @@ struct Replay {
                     let height = pose.center(.leftShoulder, .rightShoulder).flatMap { s in pose.center(.leftWrist, .rightWrist).map { s.y - $0.y } }
                     print(person, view, frame, "elbows", bends.joined(separator: "/"), "height", height.map { String(format: "%.3f", $0) } ?? "-", "reads", reader.read(pose))
                 }
+                saved["\(person)-\(view)"] = poses
                 var counter = SetCounter(move: .pushUps, goal: 100), time = 0.0
                 func see(_ index: Int) { var pose = poses[index]; pose.time = time; counter.see(pose); time += 1 / 15 }
                 for _ in 0..<8 { see(0) }
@@ -34,6 +35,9 @@ struct Replay {
                 print("RESULT", person, view, "counted \(counter.count) of \(repetitions)")
             }
         }
+        let writer = JSONEncoder()
+        writer.outputFormatting = .sortedKeys
+        try writer.encode(saved).write(to: URL(fileURLWithPath: "seen-poses.json"))
         print(failures == 0 ? "ALL RIGHT" : "\(failures) VIEWS MISCOUNTED")
         exit(failures == 0 ? 0 : 1)
     }

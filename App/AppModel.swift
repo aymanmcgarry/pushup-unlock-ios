@@ -24,7 +24,7 @@ final class AppModel {
     private(set) var history: History
     private(set) var isAllowed: Bool
     /// The phone refused to start the timer, so the apps stay locked until it works.
-    private(set) var timerFailed = false
+    var timerFailed: Bool { bank.isOpen && bank.needsTimer }
 
     @ObservationIgnored let screenTime: ScreenTime
     @ObservationIgnored let makeEyes: () -> PoseSource
@@ -53,7 +53,7 @@ final class AppModel {
     }
 
     var hasLocks: Bool { isAllowed && settings.lockedCount > 0 }
-    var isLocked: Bool { hasLocks && !settings.isPaused && !bank.isOpen }
+    var isLocked: Bool { hasLocks && !settings.isPaused && !bank.isRunning }
 
     func change(_ edit: (inout Settings) -> Void) {
         edit(&settings)
@@ -76,6 +76,9 @@ final class AppModel {
         page = nil
         startSet(.earn)
     }
+
+    /// The phone may only report the permission a moment after the app opens.
+    func permissionChanged() { isAllowed = screenTime.isAllowed }
 
     // MARK: Setting up
 
@@ -162,12 +165,13 @@ final class AppModel {
         store.bank = bank
         do {
             try screenTime.startTimer()
-            screenTime.refreshLocks()
-            timerFailed = false
+            bank.needsTimer = false
         } catch {
-            timerFailed = true
+            bank.needsTimer = true
             alert = "Your iPhone couldn’t start the timer, so the apps are still locked. Your minutes are saved. Tap “Open my apps” to try again."
         }
+        store.bank = bank
+        screenTime.refreshLocks()
     }
 
     /// For when the timer didn't start the first time.

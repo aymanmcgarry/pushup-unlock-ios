@@ -14,7 +14,7 @@ struct MoveReader {
     let move: Move
     /// The largest standing or straight-armed height seen lately, used as this person's own measure.
     private var tallest = 0.0
-    private var restingHands: Point?
+    private var restingHands: [Joint: Point] = [:]
 
     init(_ move: Move) { self.move = move }
 
@@ -39,16 +39,20 @@ struct MoveReader {
     /// The last two are what tell a push-up from someone waving or bending their arms, which reads as -1.
     private mutating func pushUp(_ pose: Pose) -> Double? {
         let elbows = [pose.angle(.leftShoulder, .leftElbow, .leftWrist), pose.angle(.rightShoulder, .rightElbow, .rightWrist)].compactMap { $0 }
-        guard !elbows.isEmpty, let shoulders = pose.center(.leftShoulder, .rightShoulder),
+        // Seen at an angle, the far arm looks straight, so the more bent one decides.
+        guard let bend = elbows.min(), let shoulders = pose.center(.leftShoulder, .rightShoulder),
               let hands = pose.center(.leftWrist, .rightWrist) else { return nil }
         let height = shoulders.y - hands.y
         guard height > 0 else { return -1 }
-        let bend = elbows.reduce(0, +) / Double(elbows.count)
         // A slow fade lets the measure follow someone who moves farther from the phone.
         tallest = max(height, tallest * 0.998)
-        if bend > 145, height > tallest * 0.85 { restingHands = hands }
-        guard let restingHands, tallest > 0.03 else { return 0 }
-        guard restingHands.distance(to: hands) < (tallest - height) * 0.5 + tallest * 0.12 else { return -1 }
+        if bend > 135, height > tallest * 0.85 {
+            for hand in [Joint.leftWrist, .rightWrist] { restingHands[hand] = pose[hand] ?? restingHands[hand] }
+        }
+        guard !restingHands.isEmpty, tallest > 0.03 else { return 0 }
+        // Each hand is compared with itself, because one often drops out of sight.
+        let moved = restingHands.compactMap { hand, place in pose[hand].map(place.distance(to:)) }.min() ?? 0
+        guard moved < (tallest - height) * 0.5 + tallest * 0.12 else { return -1 }
         return min(scale(bend, from: 160, to: 100), scale(height / tallest, from: 0.95, to: 0.68))
     }
 

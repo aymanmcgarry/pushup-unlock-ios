@@ -15,7 +15,7 @@ enum Locks {
     /// Makes the locks match what is saved.
     static func refresh(_ store: SharedStore = .main) {
         let settings = store.settings
-        guard settings.isSetUp, !settings.isPaused, !store.bank.isOpen else { return open() }
+        guard settings.isSetUp, !settings.isPaused, !store.bank.isRunning else { return open() }
         let selection = store.selection
         shields.shield.applications = selection.applicationTokens.isEmpty ? nil : selection.applicationTokens
         shields.shield.webDomains = selection.webDomainTokens.isEmpty ? nil : selection.webDomainTokens

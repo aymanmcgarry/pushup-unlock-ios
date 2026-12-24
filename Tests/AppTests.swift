@@ -81,14 +81,17 @@ final class FlowTests: XCTestCase {
     func testMinutesAreKeptWhenTheTimerWontStart() {
         let model = model()
         phone.failsToStart = true
-        let refreshes = phone.refreshes
         model.finishSet(.earn, move: .pushUps, amount: 10)
         XCTAssertTrue(model.timerFailed)
         XCTAssertNotNil(model.alert)
-        XCTAssertEqual(phone.refreshes, refreshes, "the locks must not open without a timer")
+        model.change { $0.readsAloud = false }
+        XCTAssertTrue(store.bank.needsTimer, "the locks must not open without a timer")
+        XCTAssertFalse(store.bank.isRunning)
+        XCTAssertTrue(model.isLocked)
         phone.failsToStart = false
         model.retryTimer()
         XCTAssertFalse(model.timerFailed)
+        XCTAssertTrue(store.bank.isRunning)
         XCTAssertEqual(model.bank.minutesLeft, 10)
     }
 
