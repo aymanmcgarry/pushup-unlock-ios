@@ -7,7 +7,7 @@ struct MovesScreen: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 4) {
+            VStack(spacing: 2) {
                 TopBar(title: "Pick your move") { CloseButton { model.page = nil } }.padding(.horizontal, 12).padding(.bottom, 8)
                 programs
                 ForEach(Move.allCases) { row($0) }
@@ -36,7 +36,7 @@ struct MovesScreen: View {
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft).frame(width: 32)
             }
-            .padding(.leading, 12).padding(.trailing, 18).frame(minHeight: 104)
+            .padding(.leading, 12).padding(.trailing, 18).frame(minHeight: 96)
             .background(model.settings.program == nil ? .clear : Style.panel, in: .rect(cornerRadius: 26)).contentShape(.rect)
         }.buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityIdentifier("programs")
     }
@@ -58,7 +58,7 @@ struct MovesScreen: View {
                     Image(systemName: "lock").font(.system(size: 18)).foregroundStyle(Style.soft).frame(width: 32)
                 }
             }
-            .padding(.leading, 12).padding(.trailing, 18).frame(minHeight: 104).background(isChosen ? Style.panel : .clear, in: .rect(cornerRadius: 26)).contentShape(.rect)
+            .padding(.leading, 12).padding(.trailing, 18).frame(minHeight: 96).background(isChosen ? Style.panel : .clear, in: .rect(cornerRadius: 26)).contentShape(.rect)
         }
         .buttonStyle(.plain)
         .disabled(model.settings.countsWithoutCamera && !move.isFree)

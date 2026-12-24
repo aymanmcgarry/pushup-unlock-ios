@@ -62,6 +62,7 @@ final class WalkthroughTests: XCTestCase {
     private func open(_ screen: Int, _ extra: [String] = []) async throws {
         app.launchArguments = ["-pretend", "-demo", "\(screen)"] + extra
         app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
         let wait: Double = switch screen { case 4: 4.5; case 11: 8.5; case 22: 8.5; case 17: 3; default: 1.2 }
         try await Task.sleep(for: .seconds(wait))
         if screen == 21 { for _ in 0..<4 { app.buttons["Nose here"].tap(); try await Task.sleep(for: .seconds(0.5)) } }

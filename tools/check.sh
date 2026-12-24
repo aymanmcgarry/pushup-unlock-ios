@@ -11,6 +11,7 @@ for plan in "$@"; do
   IFS='|' read -r phone version tests <<< "$plan"
   name=$(echo "$phone-$version" | tr -c 'A-Za-z0-9\n' '-')
   sim=$(xcrun simctl create "$name" "$phone" "com.apple.CoreSimulator.SimRuntime.iOS-$version") || { echo "NO PHONE $name"; failed=1; continue; }
+  xcrun simctl bootstatus "$sim" -b > /dev/null 2>&1 # wait until the phone has really started
   only=(); for t in $tests; do only+=("-only-testing:$t"); done
   xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination "id=$sim" ${only[@]+"${only[@]}"} \
     -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || failed=1
