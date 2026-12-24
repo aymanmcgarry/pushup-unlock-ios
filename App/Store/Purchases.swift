@@ -20,18 +20,24 @@ final class Purchases {
     /// True until Apple has told us once what this person owns.
     private(set) var isChecking = true
 
-    @ObservationIgnored private var updates: Task<Void, Never>?
+    @ObservationIgnored private var updates: [Task<Void, Never>] = []
 
     init() {
-        updates = Task { [weak self] in
-            for await result in Transaction.updates {
-                if case .verified(let transaction) = result { await transaction.finish() }
-                await self?.refresh()
-            }
-        }
+        updates = [
+            Task { [weak self] in
+                for await result in Transaction.updates {
+                    if case .verified(let transaction) = result { await transaction.finish() }
+                    await self?.refresh()
+                }
+            },
+            // A second way to hear about a plan that starts, ends or is approved later, in case the first one is late.
+            Task { [weak self] in
+                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
+            },
+        ]
     }
 
-    deinit { updates?.cancel() }
+    deinit { updates.forEach { $0.cancel() } }
 
     func load() async {
         await refresh()

@@ -55,6 +55,7 @@ jobs:
       - name: Save the results on their own branch
         if: always()
         run: |
+          find results -size +90M -print -delete # GitHub refuses files over 100 MB, and then nothing would be saved
           cd results && git init -q -b results && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "results:check-results-${{ matrix.mac }}"
