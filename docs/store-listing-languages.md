@@ -20,7 +20,8 @@ The brand "Palms Down" stays the same everywhere. Only the words after it, which
 - **Subtitle (30 max):** Gana tiempo con lagartijas
 - **Keywords (100 max):** pantalla,aplicaciones,bloqueador,bloqueo,límite,flexiones,ejercicio,casa,sentadillas,contador
 - **Searches to aim for:** bloquear apps, bloqueo de aplicaciones, tiempo en pantalla, contador de lagartijas
-- **Plan name:** Todos los ejercicios
+- **Plan name (30 max):** Todos los ejercicios
+- **Plan description (45 max):** 5 ejercicios más y un programa nuevo al mes
 
 **Description**
 
@@ -64,7 +65,8 @@ Términos: https://jobcatcherapp.com/terms
 - **Subtitle (30 max):** Flexões que dão tempo de tela
 - **Keywords (100 max):** bloquear,aplicativos,bloqueador,limite,uso,celular,exercício,treino,casa,contador,foco,agachamento
 - **Searches to aim for:** bloqueio de app, bloquear aplicativos, tempo de tela, contador de flexões
-- **Plan name:** Todos os exercícios
+- **Plan name (30 max):** Todos os exercícios
+- **Plan description (45 max):** Mais 5 exercícios e um programa novo por mês
 
 **Description**
 
@@ -108,7 +110,8 @@ Termos: https://jobcatcherapp.com/terms
 - **Subtitle (30 max):** 運動してスクリーンタイムを獲得
 - **Keywords (100 max):** スマホロック,アプリロック,スマホ断ち,使用時間,デジタルデトックス,カウンター,筋トレ,宅トレ,自重トレーニング,スクワット,プランク,腹筋,習慣化,集中,sns
 - **Searches to aim for:** アプリ制限, 腕立て伏せカウンター, スクリーンタイム, スマホロック
-- **Plan name:** 全種目プラン
+- **Plan name (30 max):** 全種目プラン
+- **Plan description (45 max):** さらに5種目と、毎月新しい4週間プログラム
 
 **Description**
 

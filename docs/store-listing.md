@@ -6,6 +6,8 @@
 - **Keywords (100 max):** pushup,block,apps,blocker,exercise,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
 - **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again 4 weeks before launch
 - **Subscription:** All Moves, $4.99 a month, no trial. ID `app.palmsdown.allmoves.monthly`. Turn on the billing grace period (16 days) in App Store Connect
+- **Plan name (30 max):** All Moves
+- **Plan description (45 max):** 5 more moves and a new program every month
 - **Terms:** https://jobcatcherapp.com/terms
 - **Privacy label:** Data Not Collected
 - **Privacy page:** https://jobcatcherapp.com/privacy/palms-down
