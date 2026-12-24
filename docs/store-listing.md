@@ -4,7 +4,8 @@
 - **Subtitle (30 max):** Cut screen time, lock apps
 - **Category:** Productivity. Second: Health & Fitness
 - **Keywords (100 max):** blocker,limit,focus,phone,scroll,detox,distraction,habit,pushup,counter,workout,squat,plank
-- **In-app purchase:** Five more moves, $14.99, paid once
+- **Subscription:** All Moves, $4.99 a month, no trial. ID `app.palmsdown.allmoves.monthly`. Turn on the billing grace period (16 days) in App Store Connect
+- **Terms:** https://jobcatcherapp.com/terms
 - **Privacy label:** Data Not Collected
 - **Privacy page:** https://jobcatcherapp.com/privacy/palms-down
 - **Help page:** https://jobcatcherapp.com/support/palms-down
@@ -26,14 +27,25 @@ FREE
 - Your week at a glance
 - No account and no ads
 
-ONE PURCHASE, NO SUBSCRIPTION
-Squats, lunges, jumping jacks, sit-ups and plank, for days when your arms are done.
+ALL MOVES, $4.99 A MONTH
+- Squats, lunges, jumping jacks, sit-ups and plank, for days when your arms are done
+- A new 4-week program every month that picks the move for each day
+Renews every month until you cancel in iPhone Settings. If you stop, push-ups still open your apps.
 
 PRIVATE
 Counting happens on your iPhone. Pictures are never saved or sent, and we never know which apps you lock.
 
 Needs iOS 26.5 or later.
 
-**Before submitting:** the owner's go-ahead, Apple's Family Controls approval, a passed `iphone-test.md`, a trademark check on the name, and a reviewer packet (recording on a real iPhone, test steps, services used, proof of rights).
+Privacy: https://jobcatcherapp.com/privacy/palms-down
+Terms: https://jobcatcherapp.com/terms
+
+**Before submitting:** the owner's go-ahead, Apple's Family Controls approval, a passed `iphone-test.md`, a trademark check on the name, at least six coming programs from the launch month on (see `programs.md`), and a reviewer packet (recording on a real iPhone, test steps, services used, proof of rights).
 The page leads with screen time, push-ups second. Pictures use Apple's own iPhone frames, screen time pictures first. The release build is made with Xcode Cloud, and the signing key never goes in this public repository.
 If the usage timer fails its test, remove "Time only runs down while you use a locked app."
+
+**Notes for the reviewer**
+
+Locking apps, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a new 4-week program every month. Nothing from Screen Time is sold.
+To see it: Moves, then Squats opens the plan. Moves, then 4-week programs shows every program, including the ones that open later and their dates.
+The coming programs are already in this version and open by date on the first of each month. Nothing is downloaded and nothing else changes by date. Later versions add more.

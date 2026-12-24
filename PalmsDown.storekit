@@ -1,20 +1,43 @@
 {
-  "identifier" : "PALMSDWN",
-  "nonRenewingSubscriptions" : [],
-  "products" : [
+  "identifier": "PALMSDWN",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
     {
-      "displayPrice" : "14.99",
-      "familyShareable" : false,
-      "internalID" : "6710000001",
-      "localizations" : [
-        { "description" : "Squats, lunges, jacks, sit-ups and plank", "displayName" : "Five more moves", "locale" : "en_US" }
-      ],
-      "productID" : "app.palmsdown.moves",
-      "referenceName" : "Five more moves",
-      "type" : "NonConsumable"
+      "id": "21600001",
+      "localizations": [],
+      "name": "All Moves",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6710000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Five more moves and a new program every month",
+              "displayName": "All Moves",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "app.palmsdown.allmoves.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "All Moves monthly",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription"
+        }
+      ]
     }
   ],
-  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
-  "subscriptionGroups" : [],
-  "version" : { "major" : 3, "minor" : 0 }
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
 }

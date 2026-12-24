@@ -30,6 +30,7 @@ struct RootView: View {
             Group {
                 switch page {
                 case .moves: MovesScreen()
+                case .programs: ProgramsScreen()
                 case .week: WeekScreen()
                 case .settings: SettingsScreen()
                 }
@@ -41,7 +42,7 @@ struct RootView: View {
         .alert(AppInfo.name, isPresented: Binding { model.alert != nil } set: { if !$0 { model.alert = nil } }) { Button("OK") {} } message: { Text(model.alert ?? "") }
         .onReceive(AuthorizationCenter.shared.$authorizationStatus.receive(on: DispatchQueue.main)) { _ in model.permissionChanged() }
         .environment(\.fit, fit)
-        .onChange(of: phase, initial: true) { _, now in if now == .active { model.returned() } }
+        .onChange(of: phase, initial: true) { _, now in if now == .active { model.returned(); Task { await purchases.refresh() } } }
         .onChange(of: purchases.isPaid) { _, isPaid in model.ownershipChanged(isPaid: isPaid) }
         .onChange(of: purchases.isChecking) { _, isChecking in if !isChecking { model.ownershipChanged(isPaid: purchases.isPaid) } }
     }

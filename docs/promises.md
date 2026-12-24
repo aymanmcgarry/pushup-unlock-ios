@@ -24,7 +24,13 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
 | Your week at a glance | `testWeekEndsToday`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |
-| $14.99 once, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
+| $4.99 a month, no trial, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
+| It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds` |
+| A failed card is explained, and nothing closes during Apple's grace period | `testFailedCardClosesTheMovesAndSaysWhy`, `testFailedCardKeepsTheMovesOpenInApplesGracePeriod` |
+| When the plan ends, push-ups still open the apps and progress stays | `testWhenThePlanEndsPushUpsStillOpenTheApps` |
+| An ended plan can be started again | `testEndedPlanCanBeStartedAgain` |
+| A new 4-week program every month, six ready | `testSixMonthsAreReadyAndEachIsFourFullWeeks`, `testANewOneOpensOnTheFirstOfTheMonth` |
+| The program chooses the move and waits when you miss a day | `testFollowingAProgramChoosesTheMoveAndEverySetCounts`, `testOneSessionADayAndMissedDaysWait` |
 | Paying opens five moves at once and chooses the one you tapped | `testFirstOpenToOpenAppsToPaidMove` |
 | Ask to Buy, interrupted, cancelled and failed payments are safe | The other tests in `PurchaseTests` |
 | Restore works, and says kindly when there is nothing | `testRestoreFindsAnOldPurchaseAndSaysWhenThereIsNone` |
@@ -35,7 +41,8 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Pictures are never saved or sent | Reading the code: only `PoseCamera` sees them, and it keeps joints, not pictures |
 
 ## Free and paid
-Free forever: locks, push-ups, sets, skip, week. There is no counted limit. Tapping one of the five other moves opens the paid screen, and nothing else does.
+Free forever: locks, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens only from tapping one of the five other moves or "Start this program".
+Paid, $4.99 a month: the five other moves and all the programs. Locking and anything from Screen Time is never sold (App Store rule 4.10).
 
 ## Why each setup step is there
 | Step | What would break without it |

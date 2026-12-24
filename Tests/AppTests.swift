@@ -115,6 +115,33 @@ final class FlowTests: XCTestCase {
         XCTAssertEqual(model.settings.move, .pushUps)
     }
 
+    func testFollowingAProgramChoosesTheMoveAndEverySetCounts() {
+        let model = model { _ in }, program = Program.all[0], now = Date.now, tomorrow = now.addingTimeInterval(86_400)
+        model.follow(program)
+        XCTAssertEqual(model.settings.moveInUse, program.sessions[0].move)
+        model.finishSet(.earn, move: program.sessions[0].move, amount: 10, now: now)
+        XCTAssertEqual(model.lastSession, "Day 1 of 28 is done.")
+        XCTAssertEqual(model.settings.move(on: Day.key(tomorrow)), program.sessions[1].move)
+        model.choose(.pushUps)
+        XCTAssertNil(model.settings.program)
+        model.follow(program)
+        XCTAssertEqual(model.settings.run(of: program).finished(in: program), 1, "stopping must not lose progress")
+    }
+
+    func testWhenThePlanEndsPushUpsStillOpenTheApps() {
+        let model = model { $0.lockedCount = 3 }, program = Program.all[0]
+        model.follow(program)
+        model.finishSet(.earn, move: program.sessions[0].move, amount: 10)
+        let minutes = model.bank.minutesLeft
+        model.ownershipChanged(isPaid: false)
+        XCTAssertEqual(model.settings.moveInUse, .pushUps)
+        XCTAssertEqual(model.bank.minutesLeft, minutes)
+        XCTAssertEqual(model.settings.run(of: program).finished(in: program), 1)
+        model.finishSet(.earn, move: .pushUps, amount: 10)
+        XCTAssertGreaterThan(model.bank.minutesLeft, minutes)
+        XCTAssertFalse(model.isLocked)
+    }
+
     func testClosingTheAppKeepsMinutesSettingsAndHistory() {
         let model = model { $0.setSize = 15; $0.warnsAtOneMinute = true }
         model.finishSet(.earn, move: .pushUps, amount: 15)
@@ -209,7 +236,9 @@ final class PurchaseTests: XCTestCase {
 
     func testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack() async throws {
         let shop = await openShop()
-        XCTAssertEqual(shop.moves?.price, 14.99)
+        XCTAssertEqual(shop.product?.price, 4.99)
+        XCTAssertEqual(shop.product?.subscription?.subscriptionPeriod, .monthly)
+        XCTAssertNil(shop.product?.subscription?.introductoryOffer)
         let result = await shop.buy()
         XCTAssertEqual(result, .bought)
         XCTAssertTrue(shop.isPaid)
@@ -275,6 +304,74 @@ final class PurchaseTests: XCTestCase {
         let shop = Purchases()
         await shop.load()
         XCTAssertEqual(shop.shelf, .failed)
+        XCTAssertTrue(shop.isPaid)
+    }
+
+    private func buy() async throws -> (Purchases, UInt) {
+        let shop = await openShop()
+        let result = await shop.buy()
+        XCTAssertEqual(result, .bought)
+        return (shop, try XCTUnwrap(store.allTransactions().first).identifier)
+    }
+
+    /// The test store takes a moment too, so ask again until it is right.
+    private func refresh(_ shop: Purchases, until isRight: () -> Bool) async {
+        for _ in 0..<60 where !isRight() {
+            try? await Task.sleep(for: .milliseconds(250))
+            await shop.refresh()
+        }
+    }
+
+    func testRenewingKeepsTheMovesOpen() async throws {
+        let (shop, _) = try await buy()
+        guard case .renews(let first) = shop.plan else { return XCTFail("\(shop.plan)") }
+        try store.forceRenewalOfSubscription(productIdentifier: Purchases.monthlyID)
+        await refresh(shop) { if case .renews(let next) = shop.plan { next > first } else { false } }
+        guard case .renews(let next) = shop.plan else { return XCTFail("\(shop.plan)") }
+        XCTAssertGreaterThan(next, first)
+        XCTAssertTrue(shop.isPaid)
+    }
+
+    func testCancelledStaysOpenUntilThePaidMonthEnds() async throws {
+        let (shop, id) = try await buy()
+        try store.disableAutoRenewForTransaction(identifier: id)
+        await refresh(shop) { if case .ends = shop.plan { true } else { false } }
+        guard case .ends(let end) = shop.plan else { return XCTFail("\(shop.plan)") }
+        XCTAssertGreaterThan(end, .now)
+        XCTAssertTrue(shop.isPaid)
+        try store.expireSubscription(productIdentifier: Purchases.monthlyID)
+        await refresh(shop) { !shop.isPaid }
+        XCTAssertFalse(shop.isPaid)
+        XCTAssertEqual(shop.plan, .none)
+    }
+
+    func testEndedPlanCanBeStartedAgain() async throws {
+        let (shop, _) = try await buy()
+        try store.expireSubscription(productIdentifier: Purchases.monthlyID)
+        await refresh(shop) { !shop.isPaid }
+        XCTAssertFalse(shop.isPaid)
+        let again = await shop.buy()
+        XCTAssertEqual(again, .bought)
+        XCTAssertTrue(shop.isPaid)
+    }
+
+    func testFailedCardClosesTheMovesAndSaysWhy() async throws {
+        let (shop, _) = try await buy()
+        store.shouldEnterBillingRetryOnRenewal = true
+        try store.forceRenewalOfSubscription(productIdentifier: Purchases.monthlyID)
+        await refresh(shop) { shop.plan == .paymentProblem }
+        XCTAssertEqual(shop.plan, .paymentProblem)
+        XCTAssertFalse(shop.isPaid)
+        XCTAssertTrue(shop.nothingFound.contains("payment"))
+    }
+
+    func testFailedCardKeepsTheMovesOpenInApplesGracePeriod() async throws {
+        let (shop, _) = try await buy()
+        store.billingGracePeriodIsEnabled = true
+        store.shouldEnterBillingRetryOnRenewal = true
+        try store.forceRenewalOfSubscription(productIdentifier: Purchases.monthlyID)
+        await refresh(shop) { shop.plan == .paymentProblem }
+        XCTAssertEqual(shop.plan, .paymentProblem)
         XCTAssertTrue(shop.isPaid)
     }
 

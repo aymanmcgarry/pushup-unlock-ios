@@ -50,7 +50,7 @@ struct HomeScreen: View {
     private var note: String? {
         if !model.hasLocks || model.settings.isPaused || model.timerFailed { return nil }
         if model.bank.isOpen { return model.bank.isSkip ? "Your next skip is tomorrow." : "Time stops when you put the phone down." }
-        return nil
+        return model.programLine()
     }
 
     private func tab(_ title: String, _ icon: String, _ page: AppModel.Page) -> some View {
@@ -86,6 +86,7 @@ struct DoneScreen: View {
         Page {
             NumberRing(number: opened ? minutes : size, unit: opened ? "minutes" : model.settings.moveInUse.isHeld ? "done" : model.settings.moveInUse.title.lowercased(), lit: size, pieces: size, width: 326 * fit)
                 .frame(maxWidth: .infinity).padding(.top, 54 * fit).padding(.bottom, 40 * fit)
+            if let done = model.lastSession { Text(done).font(.lexend(18, .medium)).foregroundStyle(Style.lime).padding(.bottom, 8) }
             Title(opened ? "Your apps are open" : model.timerFailed ? "Your minutes are saved" : "Set counted")
             Note(opened ? "Go back to what you were opening. Time only runs down while you use a locked app."
                  : model.timerFailed ? "Your iPhone couldn’t start the timer, so your apps are still locked." : "It’s in your week. No apps are locked right now.").padding(.top, 14)

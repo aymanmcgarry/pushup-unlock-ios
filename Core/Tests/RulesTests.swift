@@ -158,7 +158,7 @@ final class RulesTests: XCTestCase {
                 settings.setSize = size
                 let face = LockFace(settings: settings, bank: TimeBank(), now: noon, calendar: utc)
                 let words = [face.title, face.text, face.button, face.secondButton].joined(separator: " ").lowercased()
-                for word in ["$", "buy", "unlock five", "upgrade", "14.99"] { XCTAssertFalse(words.contains(word), words) }
+                for word in ["$", "buy", "open all", "upgrade", "subscri", "a month", "4.99"] { XCTAssertFalse(words.contains(word), words) }
                 XCTAssertTrue(words.contains("\(size) minutes"))
             }
         }

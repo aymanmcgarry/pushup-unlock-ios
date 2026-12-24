@@ -17,8 +17,24 @@ struct Settings: Codable, Equatable {
     /// False when a whole category is locked, because then the number of apps isn't known.
     var countsApps = true
 
+    /// The program that chooses the move, and how far each one has come. Progress is never thrown away.
+    var programID: String?
+    var runs: [String: ProgramRun] = [:]
+
+    /// The program being followed, until its last session is done.
+    var program: Program? {
+        guard !countsWithoutCamera, let program = Program.with(id: programID), !run(of: program).isComplete(in: program) else { return nil }
+        return program
+    }
+    func run(of program: Program) -> ProgramRun { runs[program.id] ?? ProgramRun() }
+
     /// Without the camera only push-ups can be counted, by touch.
-    var moveInUse: Move { countsWithoutCamera ? .pushUps : move }
+    func move(on day: String) -> Move {
+        if countsWithoutCamera { return .pushUps }
+        guard let program else { return move }
+        return run(of: program).session(on: day, in: program).move
+    }
+    var moveInUse: Move { move(on: Day.key(.now)) }
     var amount: Int { moveInUse.amount(forMinutes: setSize) }
 
     var lockedPhrase: String { countsApps && lockedCount > 0 ? (lockedCount == 1 ? "Your 1 app is" : "Your \(lockedCount) apps are") : "Your apps are" }
@@ -32,8 +48,9 @@ struct LockFace: Equatable {
     var secondButton: String { second == .skip ? "Skip once today" : "Close" }
 
     init(settings: Settings, bank: TimeBank, now: Date, calendar: Calendar = .current) {
-        let phrase = settings.moveInUse.phrase(settings.amount), verb = settings.moveInUse.isHeld ? "Hold a" : "Do"
-        button = settings.moveInUse.call(settings.amount)
+        let move = settings.move(on: Day.key(now, calendar: calendar)), amount = move.amount(forMinutes: settings.setSize)
+        let phrase = move.phrase(amount), verb = move.isHeld ? "Hold a" : "Do"
+        button = move.call(amount)
         if let ranOut = bank.ranOutAt, now.timeIntervalSince(ranOut) < 120 {
             title = "Time’s up"
             text = "\(verb) \(phrase) for\n\(settings.setSize) more minutes."

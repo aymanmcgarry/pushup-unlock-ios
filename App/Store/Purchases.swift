@@ -1,17 +1,21 @@
 import Observation
 import StoreKit
 
-/// One thing to buy, once: the five other moves. Apple handles the rest.
+/// One plan, paid by the month: the five other moves and the programs. Apple handles the rest.
 @MainActor
 @Observable
 final class Purchases {
     enum Shelf { case loading, ready, failed }
     enum Outcome: Equatable { case bought, cancelled, waiting, failed(String) }
+    /// What Settings says about the plan.
+    enum Plan: Equatable { case none, renews(Date), ends(Date), paymentProblem }
 
-    nonisolated static let movesID = "app.palmsdown.moves"
+    nonisolated static let monthlyID = "app.palmsdown.allmoves.monthly"
 
+    /// True while Apple says the plan is running, also after it was cancelled and in the days Apple gives to fix a card.
     private(set) var isPaid = false
-    private(set) var moves: Product?
+    private(set) var plan = Plan.none
+    private(set) var product: Product?
     private(set) var shelf: Shelf = .loading
     /// True until Apple has told us once what this person owns.
     private(set) var isChecking = true
@@ -32,23 +36,37 @@ final class Purchases {
     func load() async {
         await refresh()
         shelf = .loading
-        moves = try? await Product.products(for: [Self.movesID]).first
-        shelf = moves == nil ? .failed : .ready
+        product = try? await Product.products(for: [Self.monthlyID]).first
+        shelf = product == nil ? .failed : .ready
+        await refresh()
     }
 
     func refresh() async {
-        var found = false
+        var paidUntil: Date?
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result, transaction.productID == Self.movesID, transaction.revocationDate == nil { found = true }
+            if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil { paidUntil = transaction.expirationDate }
         }
-        isPaid = found
+        plan = await plan(paidUntil: paidUntil)
+        isPaid = paidUntil != nil
         isChecking = false
     }
 
+    private func plan(paidUntil: Date?) async -> Plan {
+        let status = try? await product?.subscription?.status.first
+        if let state = status?.state, [.inGracePeriod, .inBillingRetryPeriod].contains(state) { return .paymentProblem }
+        guard let paidUntil else { return .none }
+        if case .verified(let renewal)? = status?.renewalInfo, !renewal.willAutoRenew { return .ends(paidUntil) }
+        return .renews(paidUntil)
+    }
+
+    var nothingFound: String {
+        plan == .paymentProblem ? "Apple couldn’t renew your plan. Update your payment in iPhone Settings, and the moves open again." : "No running plan was found for this Apple Account."
+    }
+
     func buy() async -> Outcome {
-        guard let moves else { return .failed("The App Store can’t be reached right now. Try again in a moment.") }
+        guard let product else { return .failed("The App Store can’t be reached right now. Try again in a moment.") }
         do {
-            switch try await moves.purchase() {
+            switch try await product.purchase() {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refresh()

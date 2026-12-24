@@ -43,15 +43,21 @@ final class WalkthroughTests: XCTestCase {
 
         tap("Moves")
         tap("move-squats")
-        XCTAssertTrue(app.buttons["Unlock five moves for $14.99"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Open all moves for $4.99 a month"].waitForExistence(timeout: 10))
         tap("buy")
-        XCTAssertTrue(app.staticTexts["All six moves are yours."].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["All six moves are open."].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["move-squats"].isSelected)
         keep("bought")
+
+        tap("programs")
+        tap("program-2027-02")
+        tap("follow")
+        XCTAssertTrue(app.staticTexts["Day 1 of 28: squats, 0 of 1 set"].waitForExistence(timeout: 5))
+        keep("following")
     }
 
     /// Screens 3, 6, 7, 10 and 14 are drawn by Apple, so they can only be seen on a real iPhone.
-    private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23]
+    private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25]
 
     private func open(_ screen: Int, _ extra: [String] = []) async throws {
         app.launchArguments = ["-pretend", "-demo", "\(screen)"] + extra
@@ -66,10 +72,12 @@ final class WalkthroughTests: XCTestCase {
             try await open(screen)
             keep(String(format: "screen-%02d", screen))
         }
-        try await store.buyProduct(identifier: "app.palmsdown.moves")
-        try await open(18)
-        try await Task.sleep(for: .seconds(1))
-        keep("screen-18")
+        try await store.buyProduct(identifier: "app.palmsdown.allmoves.monthly")
+        for screen in [18, 20, 24, 25] {
+            try await open(screen)
+            try await Task.sleep(for: .seconds(1))
+            keep("paid-\(screen)")
+        }
     }
 
     func testPicturesWithTheLargestText() async throws {

@@ -11,7 +11,7 @@ enum SetPurpose { case test, earn, changeApps, pause }
 @Observable
 final class AppModel {
     enum Stage: Equatable { case opening, placing, counting(SetPurpose), counterWorks, setSize, home, done, refused }
-    enum Page: String, Identifiable { case moves, week, settings; var id: String { rawValue } }
+    enum Page: String, Identifiable { case moves, programs, week, settings; var id: String { rawValue } }
 
     var stage: Stage
     var page: Page?
@@ -23,6 +23,8 @@ final class AppModel {
     private(set) var bank: TimeBank
     private(set) var history: History
     private(set) var isAllowed: Bool
+    /// What the last set finished in a program, for the screen after it.
+    private(set) var lastSession: String?
     /// The phone refused to start the timer, so the apps stay locked until it works.
     var timerFailed: Bool { bank.isOpen && bank.needsTimer }
 
@@ -151,9 +153,17 @@ final class AppModel {
     func finishSet(_ purpose: SetPurpose, move: Move, amount: Int, now: Date = .now) {
         guard purpose != .test else { return stage = .counterWorks }
         let earned = purpose == .earn ? settings.setSize : 0
-        history.add(move, amount: amount, minutes: earned, on: Day.key(now))
+        let today = Day.key(now)
+        history.add(move, amount: amount, minutes: earned, on: today)
         store.history = history
+        lastSession = nil
         guard purpose == .earn else { return finishGuarded(purpose) }
+        if let program = settings.program, settings.move(on: today) == move {
+            change { $0.runs[program.id, default: ProgramRun()].addSet(on: today, in: program) }
+            let run = settings.run(of: program), (index, sets) = run.position(on: today, in: program)
+            if run.isComplete(in: program) { lastSession = "\(program.name) is finished." }
+            else if sets == program.sessions[index].sets { lastSession = "Day \(index + 1) of \(program.sessions.count) is done." }
+        }
         if hasLocks, !settings.isPaused {
             bank = store.bank
             bank.add(minutes: earned, now: now)
@@ -180,10 +190,25 @@ final class AppModel {
 
     // MARK: Paid moves
 
-    func choose(_ move: Move) { change { $0.move = move } }
+    /// Choosing a move by hand stops the program. Its progress stays.
+    func choose(_ move: Move) { change { $0.move = move; $0.programID = nil } }
 
-    /// A refunded purchase puts the person back on push-ups.
-    func ownershipChanged(isPaid: Bool) { if !isPaid, !settings.move.isFree { choose(.pushUps) } }
+    func follow(_ program: Program) {
+        change {
+            $0.programID = program.id
+            if $0.run(of: program).isComplete(in: program) { $0.runs[program.id] = nil }
+        }
+    }
+
+    /// When the plan ends, push-ups open the apps again, so nobody gets stuck. Program progress waits.
+    func ownershipChanged(isPaid: Bool) { if !isPaid, !settings.move.isFree || settings.programID != nil { choose(.pushUps) } }
+
+    /// "Day 5 of 28: squats, 1 of 2 sets"
+    func programLine(now: Date = .now) -> String? {
+        guard let program = settings.program else { return nil }
+        let (index, sets) = settings.run(of: program).position(on: Day.key(now), in: program), session = program.sessions[index]
+        return "Day \(index + 1) of \(program.sessions.count): \(session.move.title.lowercased()), \(min(sets, session.sets)) of \(session.sets) \(session.sets == 1 ? "set" : "sets")"
+    }
 
     // MARK: Settings
 

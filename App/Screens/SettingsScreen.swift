@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct SettingsScreen: View {
@@ -5,6 +6,7 @@ struct SettingsScreen: View {
     @Environment(Purchases.self) private var purchases
     @State private var message: String?
     @State private var showsPrivacy = false
+    @State private var managesPlan = false
 
     var body: some View {
         let settings = model.settings, costsASet = model.hasLocks && !settings.isPaused
@@ -29,7 +31,8 @@ struct SettingsScreen: View {
                 } else if model.hasLocks {
                     button("Pause all locks", "Also costs one set") { model.startGuarded(.pause) } side: { arrow }
                 }
-                button("Restore purchase") { Task { message = await purchases.restore() ? "Your five moves are open." : "No earlier purchase was found for this Apple Account." } } side: { arrow }
+                if purchases.plan != .none { button("Manage subscription", planLine) { managesPlan = true } side: { arrow } }
+                button("Restore purchase") { Task { message = await purchases.restore() ? "All your moves are open." : purchases.nothingFound } } side: { arrow }
                 Link(destination: AppInfo.helpURL) { row("Help and contact") { arrow } }.buttonStyle(.plain)
                 button("Privacy and terms") { showsPrivacy = true } side: { arrow }
                 Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
@@ -39,6 +42,16 @@ struct SettingsScreen: View {
         .scrollBounceBehavior(.basedOnSize)
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
+        .manageSubscriptionsSheet(isPresented: $managesPlan)
+    }
+
+    private var planLine: String {
+        switch purchases.plan {
+        case .none: ""
+        case .renews(let date): "Renews \(date.formatted(date: .abbreviated, time: .omitted))"
+        case .ends(let date): "Ends \(date.formatted(date: .abbreviated, time: .omitted))"
+        case .paymentProblem: "Apple couldn’t take the payment"
+        }
     }
 
     private var arrow: some View { Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft) }
@@ -71,7 +84,7 @@ struct PrivacyScreen: View {
         ("Nothing leaves your iPhone", "\(AppInfo.name) has no account, no server, no ads and no tracking. We collect nothing."),
         ("The camera", "The camera only counts your moves. Pictures are checked on this iPhone as they arrive and thrown away at once. They are never saved or sent."),
         ("Your locked apps", "Apple gives the app sealed codes instead of names, so it never knows which apps you lock. Your choices, minutes and history are kept on this iPhone and go away when you delete the app."),
-        ("Buying", "Apple handles the payment. We never see your name or card."),
+        ("Buying", "Apple handles the payment. We never see your name or card. The plan renews every month until you cancel it in iPhone Settings. When it ends, push-ups still open your apps and your progress stays."),
         ("Your health", "This is not medical advice. Stop if anything hurts, and ask a doctor first if you aren’t sure exercise is safe for you."),
     ]
 

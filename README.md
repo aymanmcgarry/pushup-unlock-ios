@@ -2,7 +2,7 @@
 
 An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1 minute.
 
-**Status:** approved (look 3 Rings, logo C, $14.99 once) and built. Tested in the iPhone simulator, not yet on a real iPhone.
+**Status:** approved (look 3 Rings, logo C, $4.99 a month since Dec 24, replacing the earlier one-time price) and built. Tested in the iPhone simulator, not yet on a real iPhone.
 
 - Plan: https://claude.ai/artifact/QWDzRwBjZuKirHqJwxifyh
 - All 23 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
@@ -11,7 +11,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 
 ## Rules
 - Rings are always ten or so separate pieces (one per push-up). Never draw nested solid rings: Apple forbids copying its Activity rings.
-- Locking apps is always free. Only extra exercises are paid (App Store rule 4.10 forbids charging for Screen Time tools).
+- Locking apps is always free. Only extra exercises and the monthly programs are paid (App Store rule 4.10 forbids charging for Screen Time tools).
 - No server, account, tracking, ads or outside packages. Camera frames are never saved or sent.
 - iOS 26.5 or later, because the lock screen button opens the app with `ShieldActionResponse.openParentalControlsApp`.
 - Mac builds run by hand only. They need `macos-26` or `xcode-27`, because the lock's button needs the iOS 26.5 SDK, which `macos-15` lacks.
