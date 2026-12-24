@@ -7,6 +7,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | 1 push-up is 1 minute, and other moves earn the same time | `testEachMoveEarnsTheSameTime`, `testASetOpensTheAppsAndIsRemembered` |
 | The camera counts for you | `testTenPushUpsCountTen`, `testCountsWhatAppleSawFromEveryAngle`, the Counter workflow, Phone 3 |
 | It doesn't count half push-ups, waving or one lifted hand | `testHalfPushUpsDoNotCount`, `testBendingTheArmsWhileStandingDoesNotCount`, `testLiftingOneHandCountsNothing` |
+| When a push-up doesn't count, the app says why, on the screen and out loud. Good ones are never called misses | `testAMissSaysWhy`, `testGoodPushUpsAreNeverCalledMisses`, `testCountsWhatAppleSawFromEveryAngle`, `testAPushUpThatDoesntCountSaysWhy`, Phone 19 |
 | Knee push-ups count | Phone 13 |
 | Losing sight of you keeps your count | `testLosingSightKeepsTheCount` |
 | Apps stay locked until you do a set | `testASetOpensTheAppsAndIsRemembered`, Phone 1 |

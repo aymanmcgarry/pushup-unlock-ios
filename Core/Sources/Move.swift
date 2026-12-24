@@ -77,4 +77,17 @@ enum Move: String, Codable, CaseIterable, Identifiable {
         case .sitUps, .plank: String(localized: "I can’t see your hips")
         }
     }
+
+    /// What to change when a repetition didn't count. Short, because it is also said out loud.
+    func fix(_ miss: SetCounter.Miss) -> String {
+        switch (self, miss) {
+        case (.pushUps, .notBackUp): String(localized: "Push all the way up")
+        case (.squats, .notBackUp), (.lunges, .notBackUp): String(localized: "Stand all the way up")
+        case (.jumpingJacks, .tooShallow): String(localized: "Hands up, feet apart")
+        case (.jumpingJacks, .notBackUp): String(localized: "Hands down, feet together")
+        case (.sitUps, .tooShallow): String(localized: "Sit all the way up")
+        case (.sitUps, .notBackUp): String(localized: "Lie all the way back")
+        default: String(localized: "Go lower")
+        }
+    }
 }

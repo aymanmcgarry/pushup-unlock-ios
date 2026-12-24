@@ -40,11 +40,9 @@ struct CountingScreen: View {
             VStack(spacing: 0) {
                 NumberRing(number: session.counter.count, lit: session.counter.count * pieces / session.goal, pieces: pieces, width: 254, off: .white.opacity(0.26)).padding(.top, 44)
                 if session.isLost {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Title(session.move.lostTitle, size: 28)
-                        Text("Move back a step, or turn on a light. \(saved)").font(.lexend(17)).fixedSize(horizontal: false, vertical: true)
-                    }
-                    .foregroundStyle(Style.dark).frame(maxWidth: .infinity, alignment: .leading).padding(22).background(.white, in: .rect(cornerRadius: 28)).padding(.top, 34)
+                    card(session.move.lostTitle, "Move back a step, or turn on a light. \(saved)")
+                } else if let miss = session.miss {
+                    card(session.move.fix(miss), "That one didn’t count.").accessibilityIdentifier("miss")
                 }
                 Spacer()
                 HStack {
@@ -54,6 +52,15 @@ struct CountingScreen: View {
                 }.padding(.bottom, 10)
             }.padding(.horizontal, 26)
         }
+    }
+
+    private func card(_ title: String, _ text: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Title(title, size: 28)
+            Text(text).font(.lexend(17)).fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(Style.dark).frame(maxWidth: .infinity, alignment: .leading).padding(22).background(.white, in: .rect(cornerRadius: 28)).padding(.top, 34)
+        .accessibilityElement(children: .combine)
     }
 
     private var saved: String {

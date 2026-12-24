@@ -3,7 +3,7 @@ import AVFoundation
 import SwiftUI
 
 /// Stand-ins for the camera and Screen Time, which don't work in a simulator. Test builds only.
-/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 27 designed screens with sample numbers.
+/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 28 designed screens with sample numbers.
 @MainActor
 enum Pretend {
     static func model() -> AppModel? {
@@ -15,7 +15,7 @@ enum Pretend {
         let demo = words.firstIndex(of: "-demo").flatMap { words.indices.contains($0 + 1) ? Int(words[$0 + 1]) : nil }
         if let demo { fill(store, for: demo) }
         let model = AppModel(store: store, screenTime: PretendScreenTime(isAllowed: ![nil, 23, 27].contains(demo)), isPretend: true) {
-            PretendCamera(stopsAt: [4: 2, 11: 7, 22: 4][demo ?? 0], getsLost: demo == 22)
+            PretendCamera(stopsAt: [4: 2, 11: 7, 22: 4, 28: 2][demo ?? 0], getsLost: demo == 22, goesHalfway: demo == 28)
         }
         if let demo { open(demo, in: model) }
         return model
@@ -60,7 +60,7 @@ enum Pretend {
         case 4: model.stage = .counting(.test)
         case 5: model.stage = .counterWorks
         case 8: model.stage = .setSize
-        case 11, 21, 22: model.stage = .counting(.earn)
+        case 11, 21, 22, 28: model.stage = .counting(.earn)
         case 12: model.stage = .done
         case 16, 17, 18: model.page = .moves
         case 24, 25: model.page = .programs
@@ -86,10 +86,10 @@ private final class PretendScreenTime: ScreenTime {
 private final class PretendCamera: PoseSource {
     var onPose: ((Pose) -> Void)?
     let preview: AVCaptureSession? = nil
-    private let stopsAt: Int?, getsLost: Bool
+    private let stopsAt: Int?, getsLost: Bool, goesHalfway: Bool
     private var playing: Task<Void, Never>?
 
-    init(stopsAt: Int?, getsLost: Bool) { self.stopsAt = stopsAt; self.getsLost = getsLost }
+    init(stopsAt: Int?, getsLost: Bool, goesHalfway: Bool) { self.stopsAt = stopsAt; self.getsLost = getsLost; self.goesHalfway = goesHalfway }
 
     func start() async -> Bool {
         playing = Task { [weak self] in
@@ -109,7 +109,7 @@ private final class PretendCamera: PoseSource {
         let moving = time - 0.5, length = 0.9
         let isOver = stopsAt.map { moving > Double($0) * length } ?? false
         if isOver, getsLost { return Pose(time: time, joints: [:]) }
-        let depth = moving < 0 || isOver ? 0 : (1 - cos(2 * .pi * moving / length)) / 2
+        let depth = moving < 0 || isOver && !goesHalfway ? 0 : (isOver ? 0.6 : 1) * (1 - cos(2 * .pi * moving / length)) / 2
         let shoulder = 0.30 - 0.15 * depth, elbow = 0.10 + 0.11 * depth
         func put(_ x: Double, _ y: Double) -> Point { Point(x: 0.3 + x, y: 0.1 + y) }
         return Pose(time: time, joints: [

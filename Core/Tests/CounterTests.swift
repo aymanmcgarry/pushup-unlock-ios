@@ -73,6 +73,42 @@ final class CounterTests: XCTestCase {
         XCTAssertEqual(counter.count, 0)
     }
 
+    /// The one thing people complain about most in apps like this: a push-up that wasn't counted, and no reason given.
+    func testAMissSaysWhy() {
+        var shallow = SetCounter(move: .pushUps, goal: 20)
+        var time = run(&shallow, times: 2, depth: 0.6) { Body.pushUp($0, at: $1) }
+        XCTAssertEqual(shallow.count, 0)
+        XCTAssertEqual(shallow.miss, .tooShallow)
+        time = run(&shallow, times: 1, from: time) { Body.pushUp($0, at: $1) }
+        XCTAssertEqual(shallow.count, 1)
+        XCTAssertNil(shallow.miss, "a push-up that counts clears the advice")
+
+        var bouncing = SetCounter(move: .pushUps, goal: 20)
+        time = run(&bouncing, times: 1, from: 0) { Body.pushUp($0, at: $1) }
+        for step in 0..<40 { // down, then up and down again without straightening the arms
+            bouncing.see(Body.pushUp(step < 8 ? Double(step) / 7 : 0.75 + 0.25 * cos(2 * .pi * Double(step - 8) / 16), at: time)); time += 1 / fps
+        }
+        XCTAssertEqual(bouncing.count, 1)
+        XCTAssertEqual(bouncing.miss, .notBackUp)
+
+        var squats = SetCounter(move: .squats, goal: 20)
+        _ = run(&squats, times: 3, depth: 0.6) { Body.standing(hip: 0.4 - 0.18 * $0, at: $1) }
+        XCTAssertEqual([squats.count, squats.miss == .tooShallow ? 1 : 0], [0, 1])
+    }
+
+    func testGoodPushUpsAreNeverCalledMisses() {
+        var seed: UInt64 = 7
+        func noise() -> Double {
+            seed = seed &* 6364136223846793005 &+ 1442695040888963407
+            return (Double(seed >> 40) / Double(1 << 24) - 0.5) * 0.012
+        }
+        for seconds in [0.8, 1.6, 4.0] {
+            var counter = SetCounter(move: .pushUps, goal: 60)
+            _ = run(&counter, times: 40, seconds: seconds) { Body.pushUp($0, at: $1, noise: noise) }
+            XCTAssertEqual(counter.missedAt, -.infinity, "at \(seconds) seconds each")
+        }
+    }
+
     func testBendingTheArmsWhileStandingDoesNotCount() {
         var counter = SetCounter(move: .pushUps, goal: 20)
         // Shoulders stay put and the hands come up.
@@ -210,6 +246,7 @@ final class CounterTests: XCTestCase {
                 for _ in 0..<10 { for index in Array(poses.indices) + poses.indices.dropFirst().dropLast().reversed() { see(index) } }
                 for _ in 0..<8 { see(0) }
                 XCTAssertEqual(counter.count, 10, "\(view) at \(fps) pictures a second")
+                XCTAssertEqual(counter.missedAt, -.infinity, "\(view) at \(fps) called a good push-up a miss")
             }
         }
     }

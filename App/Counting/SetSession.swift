@@ -12,6 +12,8 @@ final class SetSession {
     private(set) var mode: Mode = .starting
     private(set) var hasSeenSomeone = false
     private(set) var isLost = false
+    /// Why the newest repetition didn't count. Shown for a few seconds.
+    private(set) var miss: SetCounter.Miss?
     /// These switch to push-ups if the camera can't be used, because only push-ups can be counted by touch.
     private(set) var move: Move
     private(set) var goal: Int
@@ -26,6 +28,8 @@ final class SetSession {
     @ObservationIgnored private var startedAt: TimeInterval?
     @ObservationIgnored private var hasEnded = false
 
+    /// Long enough to read from the floor.
+    private static let missIsShown: TimeInterval = 4
     /// Time to walk back from the phone before being told it can't see anyone.
     private static let timeToGetReady: TimeInterval = 12
 
@@ -86,6 +90,10 @@ final class SetSession {
             isLost = lost
             if lost { voice?.say(move.lostTitle) }
         }
+        let isNew = counter.missedAt == pose.time
+        let shown = isLost || pose.time - counter.missedAt > Self.missIsShown ? nil : counter.miss
+        if shown != miss { miss = shown }
+        if isNew, let miss { voice?.say(move.fix(miss)) }
         if didCount { counted() }
     }
 

@@ -3,7 +3,7 @@
 - **Name (30 max):** Push-Up Unlock: Palms Down
 - **Subtitle (30 max):** Workout to earn screen time
 - **Name under the icon:** Palms Down
-- **What sets it apart, for Apple's spam check:** the camera counts six different moves on the phone itself, minutes only run while a locked app is used, and locking is free. Icon, pictures and description must show it
+- **What sets it apart, for Apple's spam check:** when a push-up doesn't count, the app says why ("Go lower", "Push all the way up"). None of the 10 closest apps we compared on Dec 24, 2026 states this. The first and third pictures, the description and the reviewer notes show it. Also: minutes only run while a locked app is used, and locking is free. Never write "the only app that"
 - **Category:** Productivity. Second: Health & Fitness
 - **Keywords (100 max):** pushup,block,apps,blocker,exercise,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
 - **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again when the fresh-eyes review passes, before the first submission
@@ -23,6 +23,8 @@ Spend less time on your phone. Pick the apps that eat your day, and Palms Down k
 Tap a locked app and you get a pause instead of a feed. When the minutes you earned are used up, the lock comes back by itself. Time only runs down while you use a locked app.
 
 You earn minutes with push-ups: 1 push-up is 1 minute. Lean your phone on a wall, get down, and the camera counts for you. Do 10 and your apps open for 10 minutes.
+
+A push-up didn't count? Palms Down tells you why, on the screen and out loud: "Go lower" or "Push all the way up". You fix the next one and keep going.
 
 FREE
 - Lock single apps or whole groups
@@ -60,8 +62,8 @@ The recording shows the plan appearing by itself after the first earned minutes.
 
 - Launch: separate US, UK, Australia and Canada pages, each with its own search words. Drafts: `store-listing-uk-au-ca.md`.
 - Nine more languages are translated but left out of version 1. Four go live in the first update after 4 weeks of English results, if the English page gets downloads, and five in the next. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
-- Captions, in bold with the key word larger or underlined: 1 Push-ups first, then your apps. 2 The camera counts for you. 3 One push-up is one minute. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
-- Apple's picture order: the first one shows an app being locked, with about five words.
+- Captions, in bold with the key word larger or underlined: 1 Push-ups first, then your apps. 2 One push-up is one minute. 3 Didn't count? It says why. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
+- Apple's picture order: the first one shows a locked app and the push-ups that open it, with "Go lower" on the counting screen.
 - Send Apple a feature nomination at least 3 weeks before launch.
 
 **Reviewer packet**

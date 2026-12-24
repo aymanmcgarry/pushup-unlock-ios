@@ -34,6 +34,14 @@ final class WalkthroughTests: PretendAppCase {
         keep("following")
     }
 
+    func testAPushUpThatDoesntCountSaysWhy() async throws {
+        try await open(28)
+        let miss = app.descendants(matching: .any)["miss"].firstMatch
+        XCTAssertTrue(miss.waitForExistence(timeout: 15))
+        XCTAssertTrue(miss.label.contains("Go lower"), miss.label)
+        keep("screen-28")
+    }
+
     func testThePriceShowsItselfAndClosesBackToTheApp() async throws {
         try await open(26)
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15))
