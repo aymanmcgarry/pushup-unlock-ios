@@ -4,14 +4,14 @@ import SwiftUI
 import UserNotifications
 
 /// Why a set is being done, which decides what happens when it is finished.
-enum SetPurpose { case test, earn, changeApps, pause }
+enum SetPurpose { case test, earn, changeApps, changeHours, pause }
 
 /// What is happening in the app, and the only place that changes it.
 @MainActor
 @Observable
 final class AppModel {
     enum Stage: Equatable { case opening, placing, counting(SetPurpose), counterWorks, setSize, home, done, refused }
-    enum Page: String, Identifiable { case moves, programs, week, settings, price; var id: String { rawValue } }
+    enum Page: String, Identifiable { case moves, programs, week, settings, hours, price; var id: String { rawValue } }
 
     var stage: Stage
     var page: Page?
@@ -23,10 +23,16 @@ final class AppModel {
     private(set) var bank: TimeBank
     private(set) var history: History
     private(set) var isAllowed: Bool
+    /// False outside the chosen lock hours, when every app is open anyway.
+    private(set) var isLockTime: Bool
+    /// When the clock next locks or opens the apps. Nothing when they lock around the clock.
+    private(set) var nextChange: Date?
+    /// The new lock hours, while the set that pays for them is being done.
+    @ObservationIgnored private var wantedHours: LockHours?
     /// What the last set finished in a program, for the screen after it.
     private(set) var lastSession: String?
     /// The phone refused to start the timer, so the apps stay locked until it works.
-    var timerFailed: Bool { bank.isOpen && bank.needsTimer }
+    var timerFailed: Bool { isLockTime && bank.isOpen && bank.needsTimer }
 
     @ObservationIgnored let screenTime: ScreenTime
     @ObservationIgnored let makeEyes: () -> PoseSource
@@ -42,6 +48,8 @@ final class AppModel {
         settings = store.settings
         bank = store.bank
         history = store.history
+        isLockTime = store.settings.hours.isLocking(at: .now)
+        nextChange = store.settings.hours.nextChange(after: .now)
         picked = store.selection
         isAllowed = screenTime.isAllowed
         // Someone who left after choosing apps goes on from there.
@@ -58,7 +66,9 @@ final class AppModel {
     var hasLocks: Bool { isAllowed && settings.lockedCount > 0 }
     /// Apps were chosen, but Screen Time access was taken away in iPhone Settings, so nothing locks.
     var lostAccess: Bool { !isAllowed && settings.isSetUp && settings.lockedCount > 0 }
-    var isLocked: Bool { hasLocks && !settings.isPaused && !bank.isRunning }
+    var isLocked: Bool { hasLocks && !settings.isPaused && isLockTime && !bank.isRunning }
+    /// Locks are on, but not at this time of day.
+    var isOffHours: Bool { hasLocks && !settings.isPaused && !isLockTime }
 
     func change(_ edit: (inout Settings) -> Void) {
         edit(&settings)
@@ -75,7 +85,7 @@ final class AppModel {
         if stage == .refused, isAllowed {
             settings.lockedCount == 0 ? openPicker() : (stage = .home)
         }
-        reviveTimer()
+        checkHours(now: now)
         guard let asked = store.askedForSet else { return }
         store.askedForSet = nil
         guard now.timeIntervalSince(asked) < 120, settings.isSetUp, stage == .home || stage == .done else { return }
@@ -98,12 +108,25 @@ final class AppModel {
         let wasAllowed = isAllowed
         isAllowed = screenTime.isAllowed
         if isAllowed, !wasAllowed { screenTime.refreshLocks() }
+        checkHours()
+    }
+
+    /// Brings everything in line with the time of day, also when the phone forgot to wake the add-on.
+    func checkHours(now: Date = .now) {
+        isLockTime = settings.hours.isLocking(at: now)
+        nextChange = settings.hours.nextChange(after: now)
+        guard hasLocks else { return }
+        if settings.hours.isOn {
+            if !screenTime.areHoursRunning { try? screenTime.startHours() }
+            if !isLockTime, screenTime.isTimerRunning { try? screenTime.startTimer() } // stops it, and the minutes wait
+            screenTime.refreshLocks()
+        }
         reviveTimer()
     }
 
     /// Taking access away also stops the timer. Without this the apps would stay open for good once access is back.
     private func reviveTimer() {
-        guard hasLocks, bank.isRunning, !screenTime.isTimerRunning else { return }
+        guard hasLocks, isLockTime, bank.isRunning, !screenTime.isTimerRunning else { return }
         bank.restartTimer(now: .now)
         saveBankAndStartTimer()
     }
@@ -114,7 +137,7 @@ final class AppModel {
         guard isAllowed else { return stage = .refused }
         stage = .home
         screenTime.refreshLocks()
-        reviveTimer()
+        checkHours()
     }
 
     // MARK: Setting up
@@ -145,6 +168,7 @@ final class AppModel {
     private func finishedPicking(count: Int, countsApps: Bool) {
         let isFirstTime = !settings.isSetUp || settings.lockedCount == 0
         change { $0.lockedCount = count; $0.countsApps = countsApps }
+        checkHours()
         // The timer watches particular apps, so it has to learn about the new ones.
         if bank.isOpen { bank.restartTimer(now: .now); saveBankAndStartTimer() }
         guard count > 0 else { return }
@@ -153,6 +177,7 @@ final class AppModel {
 
     func lockApps() {
         change { $0.isSetUp = true; $0.isPaused = false }
+        checkHours()
         stage = .home
     }
 
@@ -169,7 +194,7 @@ final class AppModel {
         stage = .counting(purpose)
     }
 
-    /// Changing the apps or pausing costs one set, so a weak moment isn't enough. It's free when nothing is locked.
+    /// Changing the apps or the hours, or pausing, costs one set, so a weak moment isn't enough. It's free when nothing is locked.
     func startGuarded(_ purpose: SetPurpose) {
         if hasLocks, !settings.isPaused { startSet(purpose) } else { page = nil; finishGuarded(purpose) }
     }
@@ -177,9 +202,35 @@ final class AppModel {
     private func finishGuarded(_ purpose: SetPurpose) {
         stage = .home
         if purpose == .pause { change { $0.isPaused = true } }
+        if purpose == .changeHours, let wantedHours { use(wantedHours) }
         if purpose == .changeApps {
             if isAllowed { openPicker() } else { Task { await chooseApps() } }
         }
+    }
+
+    /// Going back to locks around the clock is free, because it only makes them stronger.
+    func costsASet(_ hours: LockHours) -> Bool { hasLocks && !settings.isPaused && hours.isOn }
+
+    func chooseHours(_ hours: LockHours) {
+        wantedHours = hours
+        guard costsASet(hours) else {
+            page = nil
+            return finishGuarded(.changeHours)
+        }
+        startSet(.changeHours)
+    }
+
+    /// If the phone won't watch the clock, the old hours stay, so the apps are never left open by mistake.
+    private func use(_ hours: LockHours) {
+        let before = settings.hours
+        wantedHours = nil
+        change { $0.hours = hours }
+        do { if hasLocks { try screenTime.startHours() } } catch {
+            change { $0.hours = before }
+            try? screenTime.startHours()
+            alert = String(localized: "Your iPhone couldn’t set the new hours, so nothing changed. Try again in a moment.")
+        }
+        checkHours()
     }
 
     /// Where the set begins: at 0, or where it was left a few minutes ago.

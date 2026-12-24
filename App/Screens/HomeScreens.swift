@@ -51,15 +51,18 @@ struct HomeScreen: View {
         if !model.hasLocks { return String(localized: "Nothing is locked yet") }
         if model.settings.isPaused { return String(localized: "Your locks are paused") }
         if model.timerFailed { return String(localized: "Your minutes are ready") }
-        if model.bank.isOpen, model.bank.isSkip { return String(localized: "Skip used") }
+        if model.bank.isOpen, model.bank.isSkip, !model.isOffHours { return String(localized: "Skip used") }
         return model.settings.headline(isLocked: model.isLocked)
     }
 
     private var note: String? {
         if model.lostAccess { return String(localized: "Screen Time access was turned off, so apps can’t lock. Your apps and minutes are saved.") }
         if !model.hasLocks || model.settings.isPaused || model.timerFailed { return nil }
+        if model.isOffHours, let next = model.nextChange {
+            return String(localized: "Next lock: \(LockHours.moment(next))") + (model.bank.isOpen ? "\n" + String(localized: "Your minutes wait until then.") : "")
+        }
         if model.bank.isOpen { return model.bank.isSkip ? String(localized: "Your next skip is tomorrow.") : String(localized: "Time stops when you put the phone down.") }
-        return model.programLine()
+        return model.programLine() ?? (model.isLocked ? model.nextChange.map { String(localized: "Locked until \(LockHours.moment($0))") } : nil)
     }
 
     private func tab(_ title: LocalizedStringKey, _ icon: String, _ page: AppModel.Page) -> some View {
@@ -97,8 +100,8 @@ struct DoneScreen: View {
             NumberRing(number: opened ? minutes : size, unit: opened ? String(localized: "minutes") : model.settings.moveInUse.isHeld ? String(localized: "done") : model.settings.moveInUse.titleInside, lit: size, pieces: size, width: 326 * fit)
                 .frame(maxWidth: .infinity).padding(.top, 54 * fit).padding(.bottom, 40 * fit)
             if let done = model.lastSession { Text(done).font(.lexend(18, .medium)).foregroundStyle(Style.lime).padding(.bottom, 8) }
-            Title(opened ? "Your apps are open" : model.timerFailed ? "Your minutes are saved" : "Set counted")
-            Note(opened ? "Go back to what you were opening. Time only runs down while you use a locked app."
+            Title(model.isOffHours ? "Your minutes are saved" : opened ? "Your apps are open" : model.timerFailed ? "Your minutes are saved" : "Set counted")
+            Note(model.isOffHours ? "They wait until your lock hours start. Your apps are open now." : opened ? "Go back to what you were opening. Time only runs down while you use a locked app."
                  : model.timerFailed ? "Your iPhone couldn’t start the timer, so your apps are still locked." : "It’s in your week. No apps are locked right now.").padding(.top, 14)
         } buttons: {
             if model.timerFailed { Button("Open my apps") { model.retryTimer() }.buttonStyle(MainButton()) }

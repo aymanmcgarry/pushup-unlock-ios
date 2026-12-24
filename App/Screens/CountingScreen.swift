@@ -77,6 +77,7 @@ struct CountingScreen: View {
         case .test: String(localized: "\(left) to test it")
         case .earn: model.hasLocks ? String(localized: "\(left) to open") : String(localized: "\(left) to go")
         case .changeApps: String(localized: "\(left) to change your apps")
+        case .changeHours: String(localized: "\(left) to change your hours")
         case .pause: String(localized: "\(left) to pause")
         }
     }

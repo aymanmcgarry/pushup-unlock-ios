@@ -18,6 +18,11 @@ final class LockButtonHandler: ShieldActionDelegate {
     }
 
     private func answer(_ action: ShieldAction) -> ShieldActionResponse {
+        // A lock left over after its hours, for example after flying to another time zone.
+        guard store.settings.hours.isLocking(at: .now) else {
+            Locks.hoursChanged(store)
+            return .none
+        }
         switch action {
         case .primaryButtonPressed:
             store.askedForSet = .now

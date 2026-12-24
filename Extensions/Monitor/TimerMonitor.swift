@@ -20,9 +20,20 @@ final class TimerMonitor: DeviceActivityMonitor {
         }
     }
 
+    override func intervalDidStart(for activity: DeviceActivityName) {
+        super.intervalDidStart(for: activity)
+        checkHours(activity)
+    }
+
+    /// The phone may wake us a few seconds early, so look at the time half a minute from now.
+    private func checkHours(_ activity: DeviceActivityName) {
+        if Locks.hours.contains(activity) { Locks.hoursChanged(store, now: .now.addingTimeInterval(30)) }
+    }
+
     /// The timer can run for six days at most. If minutes are still left then, it starts again.
     override func intervalDidEnd(for activity: DeviceActivityName) {
         super.intervalDidEnd(for: activity)
+        checkHours(activity)
         var bank = store.bank
         // Restarting a timer also ends the old one, which lands here too early and must be ignored.
         guard activity == Locks.timer, bank.isOpen, let started = bank.startedAt,

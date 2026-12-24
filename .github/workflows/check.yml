@@ -24,7 +24,7 @@ jobs:
         # macos-15 can't build this app: the lock's button needs the iOS 26.5 SDK.
         mac: ${{ fromJSON(inputs.which == 'both' && '["macos-26","xcode-27"]' || format('["{0}"]', inputs.which)) }}
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Make the project

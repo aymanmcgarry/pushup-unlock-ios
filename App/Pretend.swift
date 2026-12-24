@@ -3,7 +3,7 @@ import AVFoundation
 import SwiftUI
 
 /// Stand-ins for the camera and Screen Time, which don't work in a simulator. Test builds only.
-/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 28 designed screens with sample numbers.
+/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 30 designed screens with sample numbers.
 @MainActor
 enum Pretend {
     static func model() -> AppModel? {
@@ -29,6 +29,11 @@ enum Pretend {
             settings.lockedCount = 6
             settings.hasSeenPrice = demo != 26
             settings.countsWithoutCamera = demo == 21
+            if demo == 29 { settings.hours.isOn = true }
+            if demo == 30 {
+                let hour = Calendar.current.component(.hour, from: .now)
+                settings.hours = LockHours(isOn: true, days: Set(1...7), start: (hour + 2) % 24 * 60, end: (hour + 10) % 24 * 60)
+            }
             if demo == 18 { settings.move = .squats }
             if demo == 24 || demo == 25, let program = Program.all.first {
                 var run = ProgramRun()
@@ -41,7 +46,7 @@ enum Pretend {
         var bank = TimeBank()
         let now = Date.now
         if demo == 15 { bank.skip(on: Day.key(now), now: now) }
-        if [12, 13, 26].contains(demo) {
+        if [12, 13, 26, 30].contains(demo) {
             bank.add(minutes: 10, now: now.addingTimeInterval(-600))
             if demo != 12 { _ = bank.timerReached(minute: 2, round: bank.round, now: now) }
         }
@@ -66,6 +71,7 @@ enum Pretend {
         case 24, 25: model.page = .programs
         case 19: model.page = .week
         case 20: model.page = .settings
+        case 29: model.page = .hours
         case 23: model.stage = .refused
         default: break
         }
@@ -79,6 +85,8 @@ private final class PretendScreenTime: ScreenTime {
     func refreshLocks() {}
     func startTimer() throws {}
     let isTimerRunning = true
+    func startHours() throws {}
+    let areHoursRunning = true
 }
 
 /// Plays a body doing push-ups, one every 0.9 seconds.

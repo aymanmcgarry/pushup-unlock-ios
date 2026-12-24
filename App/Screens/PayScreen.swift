@@ -35,19 +35,22 @@ struct PayScreen: View {
             Button(buttonText) { Task { await buy() } }.buttonStyle(MainButton(fill: .white)).disabled(isBusy || purchases.shelf == .loading).opacity(isBusy ? 0.6 : 1).accessibilityIdentifier("buy")
             Text("Renews automatically every month until you cancel").font(.lexend(14)).foregroundStyle(Style.soft).padding(.top, 6)
             HStack {
-                Button("Not now") { dismiss() }
+                Button { dismiss() } label: { small("Not now") }
                 Spacer()
-                Button("Restore") { Task { await restore() } }
+                Button { Task { await restore() } } label: { small("Restore") }
                 Spacer()
-                Link("Terms", destination: AppInfo.termsURL)
+                Link(destination: AppInfo.termsURL) { small("Terms") }
                 Spacer()
-                Button("Privacy") { showsPrivacy = true }
+                Button { showsPrivacy = true } label: { small("Privacy") }
             }.font(.lexend(14, .medium)).foregroundStyle(Style.soft).frame(minHeight: 44)
         }
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
         .onAppear { model.sawPrice() }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
     }
+
+    /// Small words with a finger-sized place to tap.
+    private func small(_ words: LocalizedStringKey) -> some View { Text(words).frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
 
     /// Apple gives the price, in the person's own currency.
     @ViewBuilder private var price: some View {

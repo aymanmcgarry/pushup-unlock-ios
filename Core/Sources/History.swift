@@ -43,12 +43,14 @@ struct History: Codable, Equatable {
 
     var isEmpty: Bool { days.isEmpty }
 
-    /// Every day as a table that Numbers, Excel and Google Sheets open.
-    func table() -> String {
+    /// Every day as a table that Numbers, Excel and Google Sheets open. Chosen lock hours come last.
+    func table(hours: LockHours = LockHours(), calendar: Calendar = .current) -> String {
         func cell(_ text: String) -> String { "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
         let titles = [String(localized: "Day"), String(localized: "Minutes earned")] + Move.allCases.map { $0.isHeld ? String(localized: "Plank, seconds") : $0.title }
         let rows = days.keys.sorted().map { day in ([day, "\(days[day]!.minutes)"] + Move.allCases.map { "\(days[day]!.done[$0] ?? 0)" }).joined(separator: ",") }
-        return ([titles.map(cell).joined(separator: ",")] + rows).joined(separator: "\r\n") + "\r\n"
+        func clock(_ minutes: Int) -> String { String(format: "%02d:%02d", minutes / 60, minutes % 60) }
+        let lockHours = hours.isOn ? [([String(localized: "Lock hours"), hours.days.sorted().map { calendar.shortWeekdaySymbols[$0 - 1] }.joined(separator: " ")].map(cell) + [clock(hours.start), clock(hours.end)]).joined(separator: ",")] : []
+        return ([titles.map(cell).joined(separator: ",")] + rows + lockHours).joined(separator: "\r\n") + "\r\n"
     }
 }
 

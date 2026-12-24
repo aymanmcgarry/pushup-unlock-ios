@@ -20,7 +20,9 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | One 5-minute skip a day | `testOneSkipADay`, Phone 5 |
 | Sets of 5, 10, 15 or 20 | `testTheLockNeverSells` goes through each |
 | Lock single apps or whole groups | Phone 1 and 7. Apple allows 50 single apps, and the app says so |
-| Changing apps or pausing costs one set | `testPausingCostsASetAndEarnsNothing` |
+| Lock around the clock or at set times, on chosen days, also over midnight and when the clocks change | `LockHoursTests`, `testLockHoursCostASetAndAreSaved`, Phone 20 to 22 |
+| Minutes earned outside the lock hours wait | `testMinutesEarnedOutsideTheHoursWait`, Phone 21 |
+| Changing apps, changing the hours or pausing costs one set. Going back to "Always" is free | `testPausingCostsASetAndEarnsNothing`, `testNewHoursCostASetAndAlwaysIsFree` |
 | Count aloud, over music | Phone 10 |
 | Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
@@ -48,7 +50,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Pictures are never saved or sent | Reading the code: only `PoseCamera` sees them, and it keeps joints, not pictures |
 
 ## Free and paid
-Free forever: locks, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens from tapping one of the five other moves or "Start this program". It also opens by itself once ever, on a visit after the first earned minutes were used (`testPriceShowsItselfOnceAfterTheFirstMinutesAreUsed`). It never stands between a set and the opened apps.
+Free forever: locks, lock hours, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens from tapping one of the five other moves or "Start this program". It also opens by itself once ever, on a visit after the first earned minutes were used (`testPriceShowsItselfOnceAfterTheFirstMinutesAreUsed`). It never stands between a set and the opened apps.
 Paid, $4.99 a month: the five other moves and all the programs. Locking and anything from Screen Time is never sold (App Store rule 4.10).
 
 ## Why each setup step is there

@@ -19,6 +19,8 @@ struct Settings: Codable, Equatable {
     var lockedCount = 0
     /// False when a whole category is locked, because then the number of apps isn't known.
     var countsApps = true
+    /// When the apps lock. Around the clock unless someone chooses set times.
+    var hours = LockHours()
 
     /// The program that chooses the move, and how far each one has come. Progress is never thrown away.
     var programID: String?
@@ -37,6 +39,11 @@ struct Settings: Codable, Equatable {
         guard let program else { return move }
         return run(of: program).session(on: day, in: program).move
     }
+    /// The one answer to "should the apps be locked right now?", for the app and its add-ons.
+    func shouldLock(bank: TimeBank, at now: Date, calendar: Calendar = .current) -> Bool {
+        isSetUp && !isPaused && !bank.isRunning && hours.isLocking(at: now, calendar: calendar)
+    }
+
     var moveInUse: Move { move(on: Day.key(.now)) }
     var amount: Int { moveInUse.amount(forMinutes: setSize) }
 
@@ -61,6 +68,7 @@ extension Settings {
         hasSeenPrice = saved.piece(.hasSeenPrice, or: start.hasSeenPrice)
         lockedCount = saved.piece(.lockedCount, or: start.lockedCount)
         countsApps = saved.piece(.countsApps, or: start.countsApps)
+        hours = saved.piece(.hours, or: start.hours)
         programID = saved.piece(.programID, or: start.programID)
         runs = saved.piece(.runs, or: start.runs)
     }

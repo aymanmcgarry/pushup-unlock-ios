@@ -11,6 +11,9 @@ protocol ScreenTime {
     func startTimer() throws
     /// False when the phone has dropped the timer, as it does when access is taken away.
     var isTimerRunning: Bool { get }
+    /// Has the phone wake the add-on when the lock hours start and end, or stops that when there are none.
+    func startHours() throws
+    var areHoursRunning: Bool { get }
 }
 
 struct PhoneScreenTime: ScreenTime {
@@ -26,4 +29,6 @@ struct PhoneScreenTime: ScreenTime {
     func refreshLocks() { Locks.refresh() }
     func startTimer() throws { try Locks.startTimer() }
     var isTimerRunning: Bool { DeviceActivityCenter().activities.contains(Locks.timer) }
+    func startHours() throws { try Locks.startHours() }
+    var areHoursRunning: Bool { !DeviceActivityCenter().activities.filter(Locks.hours.contains).isEmpty }
 }

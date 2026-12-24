@@ -28,6 +28,7 @@ A push-up didn't count? Palms Down tells you why, on the screen and out loud: "G
 
 FREE
 - Lock single apps or whole groups
+- Lock all day, or only at set times, such as 9 to 5 on weekdays
 - Set how long each unlock lasts: 5, 10, 15 or 20 minutes
 - One 5-minute skip a day
 - Push-ups, knee push-ups included
@@ -53,7 +54,7 @@ If the usage timer fails its test, remove "Time only runs down while you use a l
 
 **Notes for the reviewer**
 
-Locking apps, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a 4-week program that picks the move for each day. Nothing from Screen Time is sold.
+Locking apps, lock hours, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a 4-week program that picks the move for each day. Nothing from Screen Time is sold.
 The plan also shows itself once, when the app is opened after the first earned minutes were used. The X closes it, and nothing is held back.
 To see it any time: Moves, then Squats opens the plan. Moves, then 4-week programs shows the programs in this version. Each monthly update of the app adds one. Nothing is downloaded, hidden or opened by date.
 The recording shows the plan appearing by itself after the first earned minutes.

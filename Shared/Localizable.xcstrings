@@ -296,6 +296,64 @@
         }
       }
     },
+    "%@ to change your hours": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ para cambiar tu horario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ para mudar seu horário"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@で時間帯を変更できます"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, dann kannst du die Zeiten ändern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pour changer tes horaires"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ para cambiar tu horario"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per cambiare i tuoi orari"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 하면 시간대를 바꿀 수 있어요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@就能更改時段"
+          }
+        }
+      }
+    },
     "%@ to go": {
       "extractionState": "manual",
       "localizations": {
@@ -2538,6 +2596,64 @@
         }
       }
     },
+    "Always": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siempre"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "常時"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toujours"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siempre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항상"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天候"
+          }
+        }
+      }
+    },
     "Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute.": {
       "extractionState": "manual",
       "localizations": {
@@ -3124,6 +3240,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compras"
+          }
+        }
+      }
+    },
+    "Changing the hours costs one set": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar el horario cuesta una serie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudar o horário custa uma série"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間帯の変更には1セット必要です"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zeiten zu ändern kostet einen Satz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer les horaires coûte une série"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar el horario cuesta una serie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiare gli orari costa una serie"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간대를 바꾸려면 1세트가 필요해요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改時段需要完成一組"
           }
         }
       }
@@ -4426,61 +4600,119 @@
         }
       }
     },
-    "Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes and locked apps stay.": {
-      "extractionState": "manual",
+    "Every day": {
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se borrarán de este iPhone todos tus días y tu progreso en los programas. No se puede deshacer. Tus minutos y tus apps bloqueadas se conservan."
+            "value": "Todos los días"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os seus dias e seu progresso nos programas serão apagados deste iPhone. Isso não pode ser desfeito. Seus minutos e apps bloqueados continuam."
+            "value": "Todos os dias"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "これまでの全記録とプログラムの進み具合が、このiPhoneから消えます。元に戻すことはできません。獲得した時間とロック中のアプリはそのまま残ります。"
+            "value": "毎日"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle Tage und dein Programmfortschritt werden von diesem iPhone gelöscht. Das lässt sich nicht rückgängig machen. Deine Minuten und gesperrten Apps bleiben."
+            "value": "Jeden Tag"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tous tes jours et tes progrès dans les programmes seront supprimés de cet iPhone. Cette action est irréversible. Tes minutes et tes apps bloquées sont conservées."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutti i tuoi giorni e i progressi nei programmi verranno eliminati da questo iPhone. L’operazione non si può annullare. I minuti e le app bloccate restano."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 날의 기록과 프로그램 진행 상황이 이 iPhone에서 사라집니다. 되돌릴 수 없습니다. 남은 시간과 잠근 앱은 그대로 유지됩니다."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每一天的紀錄和課表進度都會從這部 iPhone 上消失，而且無法復原。你的分鐘數和鎖定的 App 會保留。"
+            "value": "Tous les jours"
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se eliminarán de este iPhone todos tus días y tu progreso en los programas. No se puede deshacer. Tus minutos y tus apps bloqueadas se conservan."
+            "value": "Todos los días"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni giorno"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天"
+          }
+        }
+      }
+    },
+    "Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes, locked apps and lock hours stay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borrarán de este iPhone todos tus días y tu progreso en los programas. No se puede deshacer. Tus minutos, tus apps bloqueadas y tu horario de bloqueo se conservan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os seus dias e seu progresso nos programas serão apagados deste iPhone. Isso não pode ser desfeito. Seus minutos, apps bloqueados e horário de bloqueio continuam."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これまでの全記録とプログラムの進み具合が、このiPhoneから消えます。元に戻すことはできません。獲得した時間、ロック中のアプリ、ロックする時間帯はそのまま残ります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Tage und dein Programmfortschritt werden von diesem iPhone gelöscht. Das lässt sich nicht rückgängig machen. Deine Minuten, gesperrten Apps und Sperrzeiten bleiben."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous tes jours et tes progrès dans les programmes seront supprimés de cet iPhone. Cette action est irréversible. Tes minutes, tes apps bloquées et tes horaires de blocage sont conservés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i tuoi giorni e i progressi nei programmi verranno eliminati da questo iPhone. L’operazione non si può annullare. I minuti, le app bloccate e gli orari di blocco restano."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 날의 기록과 프로그램 진행 상황이 이 iPhone에서 사라집니다. 되돌릴 수 없습니다. 남은 시간, 잠근 앱, 잠금 시간대는 그대로 유지됩니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每一天的紀錄和課表進度都會從這部 iPhone 上消失，而且無法復原。你的分鐘數、鎖定的 App 和鎖定時段會保留。"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminarán de este iPhone todos tus días y tu progreso en los programas. No se puede deshacer. Tus minutos, tus apps bloqueadas y tu horario de bloqueo se conservan."
           }
         }
       }
@@ -4835,6 +5067,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "En curso, día %lld"
+          }
+        }
+      }
+    },
+    "From": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
           }
         }
       }
@@ -6255,6 +6545,64 @@
         }
       }
     },
+    "Lock hours": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horario de bloqueo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horário de bloqueio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロックする時間帯"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperrzeiten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horaires de blocage"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horario de bloqueo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orari di blocco"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 시간대"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定時段"
+          }
+        }
+      }
+    },
     "Lock my apps": {
       "extractionState": "manual",
       "localizations": {
@@ -6369,6 +6717,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apps bloqueadas"
+          }
+        }
+      }
+    },
+    "Locked until %@": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueadas hasta: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueados até: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック終了：%@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesperrt bis: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocage jusqu’à : %@"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueadas hasta: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloccate fino a: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 종료: %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定到：%@"
           }
         }
       }
@@ -6723,6 +7129,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "新推出"
+          }
+        }
+      }
+    },
+    "Next lock: %@": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo bloqueo: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo bloqueio: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のロック：%@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Sperre: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochain blocage : %@"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo bloqueo: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prossimo blocco: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 잠금: %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次鎖定：%@"
           }
         }
       }
@@ -7313,6 +7777,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir mis apps"
+          }
+        }
+      }
+    },
+    "Outside these hours your apps are open, and your earned minutes wait.": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de este horario tus apps están desbloqueadas y los minutos que ganaste esperan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora desse horário seus apps ficam liberados, e os minutos que você ganhou esperam."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この時間帯以外はアプリを自由に使えます。獲得した時間は減りません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außerhalb dieser Zeiten sind deine Apps offen, und deine verdienten Minuten warten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En dehors de ces horaires, tes apps sont ouvertes et tes minutes gagnées t’attendent."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de este horario tus apps están desbloqueadas y los minutos que has ganado esperan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuori da questi orari le tue app sono aperte e i minuti guadagnati aspettano."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 시간대가 아닐 때는 앱이 열려 있고, 모은 시간은 줄지 않아요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在這些時段之外，你的 App 都可以使用，賺到的分鐘數也會保留。"
           }
         }
       }
@@ -8438,6 +8960,64 @@
         }
       }
     },
+    "Save": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存"
+          }
+        }
+      }
+    },
     "Screen Time access was turned off, so apps can’t lock. Your apps and minutes are saved.": {
       "extractionState": "manual",
       "localizations": {
@@ -8670,6 +9250,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño de la serie"
+          }
+        }
+      }
+    },
+    "Set times": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con horario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com horário"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間を決める"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feste Zeiten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À heures fixes"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con horario"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A orari fissi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간 지정"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定時段"
           }
         }
       }
@@ -10090,6 +10728,64 @@
         }
       }
     },
+    "The next day": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al día siguiente"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No dia seguinte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翌日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am nächsten Tag"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le lendemain"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al día siguiente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il giorno dopo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 날"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隔天"
+          }
+        }
+      }
+    },
     "The number is how many sets to do that day. Miss a day and the program waits for you.": {
       "extractionState": "manual",
       "localizations": {
@@ -10263,6 +10959,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "替你安排每天的動作"
+          }
+        }
+      }
+    },
+    "They wait until your lock hours start. Your apps are open now.": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperan hasta que empiece tu horario de bloqueo. Ahora tus apps están desbloqueadas."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eles esperam até seu horário de bloqueio começar. Agora seus apps estão liberados."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロックする時間帯が始まるまで減りません。今はアプリを自由に使えます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie warten, bis deine Sperrzeiten beginnen. Jetzt sind deine Apps offen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elles t’attendent jusqu’au début de tes horaires de blocage. Tes apps sont ouvertes pour le moment."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperan hasta que empiece tu horario de bloqueo. Ahora tus apps están desbloqueadas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspettano fino all’inizio dei tuoi orari di blocco. Ora le tue app sono aperte."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 시간대가 시작될 때까지 줄지 않아요. 지금은 앱이 열려 있어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分鐘數會保留到鎖定時段開始。你的 App 現在可以使用。"
           }
         }
       }
@@ -10853,6 +11607,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ponte de lado al móvil"
+          }
+        }
+      }
+    },
+    "Until": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結束"
           }
         }
       }
@@ -11624,6 +12436,64 @@
         }
       }
     },
+    "Your apps are locked day and night until you do a set.": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus apps están bloqueadas día y noche hasta que hagas una serie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus apps ficam bloqueados dia e noite até você fazer uma série."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1セットするまで、アプリは昼も夜もロックされます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Apps sind Tag und Nacht gesperrt, bis du einen Satz machst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes apps sont bloquées jour et nuit jusqu’à ce que tu fasses une série."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus apps están bloqueadas día y noche hasta que hagas una serie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue app sono bloccate giorno e notte finché non fai una serie."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1세트를 할 때까지 앱이 밤낮으로 잠겨 있어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成一組之前，你的 App 日夜都會鎖定。"
+          }
+        }
+      }
+    },
     "Your apps are open": {
       "extractionState": "manual",
       "localizations": {
@@ -11856,6 +12726,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu salud"
+          }
+        }
+      }
+    },
+    "Your iPhone couldn’t set the new hours, so nothing changed. Try again in a moment.": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu iPhone no pudo guardar el nuevo horario, así que nada cambió. Inténtalo de nuevo en un momento."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu iPhone não conseguiu definir o novo horário, então nada mudou. Tente de novo daqui a pouco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneが新しい時間帯を設定できなかったため、何も変わっていません。少し待ってからもう一度お試しください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iPhone konnte die neuen Zeiten nicht einstellen, deshalb hat sich nichts geändert. Versuch es gleich noch einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton iPhone n’a pas pu définir les nouveaux horaires, donc rien n’a changé. Réessaie dans un instant."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu iPhone no ha podido guardar el nuevo horario, así que nada ha cambiado. Inténtalo de nuevo en un momento."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo iPhone non è riuscito a impostare i nuovi orari, quindi non è cambiato nulla. Riprova tra un momento."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone에서 새 시간대를 설정하지 못해 바뀐 것이 없어요. 잠시 후 다시 시도해 주세요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 iPhone 無法設定新的時段，所以沒有任何變更。請稍後再試一次。"
           }
         }
       }
@@ -12273,6 +13201,64 @@
         }
       }
     },
+    "Your minutes wait until then.": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus minutos esperan hasta entonces."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus minutos esperam até lá."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "それまで時間は減りません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Minuten warten bis dahin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes minutes t’attendent jusque-là."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus minutos esperan hasta entonces."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi minuti aspettano fino ad allora."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그때까지 시간은 줄지 않아요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的分鐘數會保留到那時候。"
+          }
+        }
+      }
+    },
     "Your next skip is tomorrow.": {
       "extractionState": "manual",
       "localizations": {
@@ -12387,6 +13373,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ya sabes que funciona. Ahora elige las apps que quieres bloquear."
+          }
+        }
+      }
+    },
+    "a day": {
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "al día"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "por dia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日あたり"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pro Tag"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "par jour"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "al día"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "al giorno"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天"
           }
         }
       }

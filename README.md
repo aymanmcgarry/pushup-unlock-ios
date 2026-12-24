@@ -20,7 +20,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 - `Core/` the rules: counting, minutes, the lock's words, history. Test on any computer: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`
 - Every sentence is translated into nine languages, which stay out of the first version: words go through `String(localized:)` or a SwiftUI text, and end up in `Shared/Localizable.xcstrings`. `python3 tools/words.py` fails when one is missing. Write whole sentences, never pieces glued together.
 - `App/` the screens, camera and purchase. `Shared/` what the app and its add-ons both use.
-- `Extensions/` `Monitor` locks the apps when the minutes are used, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
+- `Extensions/` `Monitor` locks the apps when the minutes are used and when the lock hours start, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
 - `project.yml` makes the Xcode project (`xcodegen generate`).
 - Mac checks: Actions > Check > Run workflow, by hand only. It builds the customer version, looks for test leftovers, then runs the tests on six simulated devices, listed in the workflow. Logs and pictures land on `check-results-macos-26` and `check-results-xcode-27`.
 - `next/` programs waiting for a monthly update (`docs/programs.md`). `tools/words.py` checks the nine translations, `tools/programs.py` the waiting programs.

@@ -33,6 +33,7 @@ struct RootView: View {
                 case .programs: ProgramsScreen()
                 case .week: WeekScreen()
                 case .settings: SettingsScreen()
+                case .hours: HoursScreen(hours: model.settings.hours)
                 case .price: PayScreen {}
                 }
             }
@@ -47,6 +48,12 @@ struct RootView: View {
                 await purchases.refresh()
                 model.showPriceOnce(canBuy: !purchases.isPaid && purchases.shelf == .ready)
             } } }
+        // While the app is open, the lock hours can start or end.
+        .task(id: model.nextChange) {
+            guard let next = model.nextChange else { return }
+            try? await Task.sleep(for: .seconds(max(1, next.timeIntervalSinceNow + 1)))
+            if !Task.isCancelled { model.returned() }
+        }
         .onChange(of: purchases.shelf) { _, shelf in model.showPriceOnce(canBuy: !purchases.isPaid && !purchases.isChecking && shelf == .ready) }
         .onChange(of: purchases.isPaid) { _, isPaid in model.ownershipChanged(isPaid: isPaid) }
         .onChange(of: purchases.isChecking) { _, isChecking in if !isChecking { model.ownershipChanged(isPaid: purchases.isPaid) } }

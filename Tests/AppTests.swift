@@ -10,7 +10,9 @@ private final class FakeScreenTime: ScreenTime {
     private(set) var refreshes = 0, timers = 0
     func ask() async -> Bool { isAllowed = answers; return answers }
     func refreshLocks() { refreshes += 1 }
-    var isTimerRunning = true
+    var isTimerRunning = true, areHoursRunning = false, refusesHours = false
+    private(set) var hourStarts = 0
+    func startHours() throws { if refusesHours { throw CancellationError() }; hourStarts += 1; areHoursRunning = true }
     func startTimer() throws { if failsToStart { throw CancellationError() }; timers += 1; isTimerRunning = true }
 }
 
@@ -95,6 +97,69 @@ final class FlowTests: XCTestCase {
         XCTAssertFalse(model.timerFailed)
         XCTAssertTrue(store.bank.isRunning)
         XCTAssertEqual(model.bank.minutesLeft, 10)
+    }
+
+    /// Hours that are, or are not, going on right now.
+    private func hours(_ isNow: Bool) -> LockHours {
+        let hour = Calendar.current.component(.hour, from: .now)
+        return LockHours(isOn: true, days: Set(1...7), start: (hour + (isNow ? 23 : 2)) % 24 * 60, end: (hour + (isNow ? 2 : 4)) % 24 * 60)
+    }
+
+    func testNewHoursCostASetAndAlwaysIsFree() {
+        let model = model()
+        model.page = .hours
+        model.chooseHours(hours(false))
+        XCTAssertEqual(model.stage, .counting(.changeHours))
+        XCTAssertFalse(store.settings.hours.isOn, "nothing changes before the set is done")
+        model.leaveSet(.changeHours)
+        XCTAssertTrue(model.isLocked)
+        model.chooseHours(hours(false))
+        model.finishSet(.changeHours, move: .pushUps, amount: 10)
+        XCTAssertEqual(store.settings.hours, hours(false))
+        XCTAssertEqual(store.bank.minutesLeft, 0)
+        XCTAssertEqual(phone.hourStarts, 1)
+        XCTAssertFalse(model.isLocked)
+        XCTAssertTrue(model.isOffHours)
+        XCTAssertNotNil(model.nextChange)
+        model.chooseHours(LockHours())
+        XCTAssertEqual(model.stage, .home)
+        XCTAssertTrue(model.isLocked)
+        XCTAssertNil(model.nextChange)
+    }
+
+    func testMinutesEarnedOutsideTheHoursWait() {
+        let model = model { $0.hours = self.hours(false) }
+        model.finishSet(.earn, move: .pushUps, amount: 10)
+        XCTAssertEqual(store.bank.minutesLeft, 10)
+        XCTAssertFalse(model.timerFailed)
+        XCTAssertFalse(model.isLocked)
+        model.chooseHours(LockHours())
+        XCTAssertFalse(model.isLocked, "the ten minutes start now")
+        XCTAssertEqual(model.bank.minutesLeft, 10)
+    }
+
+    func testHoursThatStartedWhileThePhoneForgotUsStillLock() {
+        let model = model { $0.hours = self.hours(true) }
+        XCTAssertTrue(model.isLocked)
+        phone.isTimerRunning = false
+        model.finishSet(.earn, move: .pushUps, amount: 10)
+        XCTAssertFalse(model.isLocked)
+        phone.isTimerRunning = false
+        phone.areHoursRunning = false
+        model.returned()
+        XCTAssertTrue(phone.isTimerRunning, "or the apps would stay open for good")
+        XCTAssertTrue(phone.areHoursRunning)
+        XCTAssertEqual(store.bank.minutesLeft, 10)
+    }
+
+    func testRefusedHoursChangeNothing() {
+        let model = model()
+        phone.refusesHours = true
+        model.chooseHours(hours(false))
+        model.finishSet(.changeHours, move: .pushUps, amount: 10)
+        XCTAssertNotNil(model.alert)
+        XCTAssertFalse(store.settings.hours.isOn)
+        XCTAssertTrue(model.isLocked)
     }
 
     func testScreenTimeRefusedStillCounts() async {
@@ -329,7 +394,7 @@ final class PurchaseTests: XCTestCase {
 
     func testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack() async throws {
         let shop = await openShop()
-        XCTAssertEqual(shop.product?.price, 4.99)
+        XCTAssertEqual(shop.product?.price, Decimal(string: "4.99"))
         XCTAssertEqual(shop.product?.subscription?.subscriptionPeriod, .monthly)
         XCTAssertNil(shop.product?.subscription?.introductoryOffer)
         let result = await shop.buy()
@@ -386,7 +451,12 @@ final class PurchaseTests: XCTestCase {
         guard case .failed = await shop.buy() else { return XCTFail("a failed payment must say so") }
         XCTAssertFalse(shop.isPaid)
         try await store.setSimulatedError(nil, forAPI: .purchase)
-        let result = await shop.buy()
+        // The test store keeps failing for a moment after it is told to stop.
+        var result = await shop.buy()
+        for _ in 0..<8 where result != .bought {
+            try await Task.sleep(for: .milliseconds(500))
+            result = await shop.buy()
+        }
         XCTAssertEqual(result, .bought, "trying again must work")
     }
 

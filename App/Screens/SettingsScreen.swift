@@ -19,6 +19,9 @@ struct SettingsScreen: View {
                 button("Locked apps", costsASet ? "Changing these costs one set" : nil) { model.startGuarded(.changeApps) } side: {
                     Text(settings.countsApps ? "\(settings.lockedCount)" : "Groups" as LocalizedStringKey).foregroundStyle(Style.soft)
                 }
+                button("Lock hours", settings.hours.isOn ? "\(settings.hours.summary)" : nil) { model.page = .hours } side: {
+                    if settings.hours.isOn { arrow } else { Text("Always").foregroundStyle(Style.soft) }
+                }.accessibilityIdentifier("hours")
                 row("Set size") {
                     Picker("Set size", selection: Binding { settings.setSize } set: { size in model.change { $0.setSize = size } }) {
                         ForEach(Settings.setSizes, id: \.self) { Text("\($0)") }
@@ -37,7 +40,7 @@ struct SettingsScreen: View {
                 if purchases.plan != .none { button("Manage subscription", planLine) { managesPlan = true } side: { arrow } }
                 button("Restore purchase") { Task { message = await purchases.restore() ? String(localized: "All your moves are open.") : purchases.nothingFound } } side: { arrow }
                 if !model.history.isEmpty {
-                    ShareLink(item: HistoryFile(table: model.history.table()), preview: SharePreview("\(AppInfo.name)")) { row("Export my history", "A table for Numbers or Excel") { arrow } }.buttonStyle(.plain)
+                    ShareLink(item: HistoryFile(table: model.history.table(hours: settings.hours)), preview: SharePreview("\(AppInfo.name)")) { row("Export my history", "A table for Numbers or Excel") { arrow } }.buttonStyle(.plain)
                     button("Delete my history") { isDeleting = true } side: { arrow }
                 }
                 button("Send feedback") { openURL(AppInfo.feedbackURL) { if !$0 { message = String(localized: "Write to us at \(AppInfo.email)") } } } side: { arrow }
@@ -51,7 +54,7 @@ struct SettingsScreen: View {
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
         .confirmationDialog("Delete my history?", isPresented: $isDeleting, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.deleteHistory() }
-        } message: { Text("Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes and locked apps stay.") }
+        } message: { Text("Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes, locked apps and lock hours stay.") }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
         .manageSubscriptionsSheet(isPresented: $managesPlan)
     }

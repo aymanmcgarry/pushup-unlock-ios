@@ -23,6 +23,9 @@ Needs iOS 26.5 or later. These can't be tested in a simulator, so nothing here i
 | 17 | After 6 of 10 push-ups: take a phone call, then another time close the app | Go on from 6 on return |
 | 18 | Earn 10 minutes, turn off Screen Time access, open a locked app, turn access back on, open Palms Down | Say "Your locks are off", then keep the minutes and lock again when they are used |
 | 19 | Do 5 shallow push-ups, then 5 where you never straighten your arms, then 10 good ones | Say "Go lower", then "Push all the way up", count none of those, then count all 10 with no advice |
+| 20 | Settings, Lock hours, Set times: start in 5 minutes, end 10 minutes later. Close Palms Down and wait with the phone locked | Lock and open by itself within a minute or two of each time. Write down how late it was |
+| 21 | Outside the hours, earn 10 minutes. Use a locked app for 5 minutes, then wait for the hours to start | Keep 10 minutes until the hours start, then count down and lock |
+| 22 | Hours from 10 PM to 7 AM: look at 9:59 PM, 10:01 PM, the next morning, and after a restart during the night | Follow the clock each time. Change the time zone by hand once and open Palms Down: the locks follow the new clock |
 
 Goal: 95 of 100 real push-ups counted, and no more than 2 false ones. `testers.md` in the project files says who tried it.
 If 4 fails, change to clock time and change the words "Time stops when you put the phone down."

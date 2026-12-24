@@ -38,6 +38,7 @@ Ganas minutos con lagartijas: 1 lagartija es 1 minuto. Apoya el teléfono en la 
 
 GRATIS
 - Bloquea apps sueltas o grupos completos
+- Bloquea todo el día o solo con horario, por ejemplo de 9 a 5 entre semana
 - Elige cuánto dura cada desbloqueo: 5, 10, 15 o 20 minutos
 - Un pase de 5 minutos al día
 - Lagartijas, también de rodillas
@@ -83,6 +84,7 @@ Você ganha minutos com flexões: 1 flexão vale 1 minuto. Apoie o celular na pa
 
 GRÁTIS
 - Bloqueie apps avulsos ou grupos inteiros
+- Bloqueie o dia todo ou só em horários definidos, como das 9h às 17h nos dias úteis
 - Escolha quanto dura cada desbloqueio: 5, 10, 15 ou 20 minutos
 - Um passe de 5 minutos por dia
 - Flexões, inclusive de joelhos
@@ -128,6 +130,7 @@ Termos: https://jobcatcherapp.com/terms
 
 無料
 ・アプリ単位でもグループ単位でもロック
+・一日中ロックすることも、平日の9時から17時など、決めた時間帯だけロックすることも可能
 ・1回のロック解除で使える時間は5分、10分、15分、20分から選択
 ・1日1回、5分間のパス
 ・腕立て伏せ（膝つきも可）
@@ -173,6 +176,7 @@ Minuten verdienst du mit Liegestützen: 1 Liegestütz ist 1 Minute. Lehne dein i
 
 KOSTENLOS
 - Einzelne Apps oder ganze Gruppen sperren
+- Den ganzen Tag sperren oder nur zu festen Zeiten, etwa werktags von 9 bis 17 Uhr
 - Wähle, wie lange die Apps offen bleiben: 5, 10, 15 oder 20 Minuten
 - Ein Joker für 5 Minuten pro Tag
 - Liegestütze, auch auf den Knien
@@ -218,6 +222,7 @@ Tu gagnes des minutes avec des pompes : 1 pompe vaut 1 minute. Appuie ton télé
 
 GRATUIT
 - Bloque des apps une par une ou par groupes entiers
+- Blocage toute la journée ou à heures fixes, par exemple de 9 h à 17 h en semaine
 - Choisis la durée de chaque ouverture : 5, 10, 15 ou 20 minutes
 - Un joker de 5 minutes par jour
 - Les pompes, y compris sur les genoux
@@ -265,6 +270,7 @@ Ganas minutos con flexiones: 1 flexión es 1 minuto. Apoya el móvil en la pared
 
 GRATIS
 - Bloquea apps sueltas o grupos completos
+- Bloquea todo el día o solo con horario, por ejemplo de 9 a 17 h entre semana
 - Elige cuánto dura cada desbloqueo: 5, 10, 15 o 20 minutos
 - Un pase de 5 minutos al día
 - Flexiones, también de rodillas
@@ -310,6 +316,7 @@ I minuti si guadagnano con le flessioni: 1 flessione vale 1 minuto. Appoggia il 
 
 GRATIS
 - Blocca singole app o interi gruppi
+- Blocca tutto il giorno o solo a orari fissi, per esempio dalle 9 alle 17 nei giorni feriali
 - Scegli quanto dura ogni sblocco: 5, 10, 15 o 20 minuti
 - Un pass da 5 minuti al giorno
 - Flessioni, anche sulle ginocchia
@@ -355,6 +362,7 @@ Termini: https://jobcatcherapp.com/terms
 
 무료
 - 앱 하나씩 또는 그룹 전체 잠금
+- 하루 종일 잠그거나, 평일 9시부터 5시까지처럼 정한 시간에만 잠그기
 - 한 번에 열리는 시간 선택: 5분, 10분, 15분, 20분
 - 하루 한 번 5분 패스
 - 푸쉬업(무릎 대고 하기 포함)
@@ -400,6 +408,7 @@ iOS 26.5 이상이 필요합니다. 앱은 한국어로 제공되며, 도움말,
 
 免費
 - 逐一鎖定 App，或鎖定整個群組
+- 整天鎖定，或只在指定時段鎖定，例如平日 9 點到 17 點
 - 選擇每次可使用的時間：5、10、15 或 20 分鐘
 - 每天一次 5 分鐘通行證
 - 伏地挺身，跪姿也算
