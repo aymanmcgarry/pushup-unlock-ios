@@ -11,7 +11,7 @@ enum SetPurpose { case test, earn, changeApps, pause }
 @Observable
 final class AppModel {
     enum Stage: Equatable { case opening, placing, counting(SetPurpose), counterWorks, setSize, home, done, refused }
-    enum Page: String, Identifiable { case moves, programs, week, settings; var id: String { rawValue } }
+    enum Page: String, Identifiable { case moves, programs, week, settings, price; var id: String { rawValue } }
 
     var stage: Stage
     var page: Page?
@@ -79,6 +79,16 @@ final class AppModel {
         page = nil
         startSet(.earn)
     }
+
+    /// Shows the paid screen by itself once ever: on a visit after the first minutes were earned and used.
+    /// Never before that, never on the way from a lock, and never between a set and the opened apps.
+    func showPriceOnce(canBuy: Bool) {
+        guard canBuy, !settings.hasSeenPrice, page == nil, alert == nil, !isPicking, stage == .home || stage == .done, !bank.isSkip,
+              bank.used > 0 || bank.ranOutAt != nil, history.days.values.contains(where: { $0.minutes > 0 }) else { return }
+        page = .price
+    }
+
+    func sawPrice() { if !settings.hasSeenPrice { change { $0.hasSeenPrice = true } } }
 
     /// The phone may only report the permission a moment after the app opens.
     func permissionChanged() { isAllowed = screenTime.isAllowed }

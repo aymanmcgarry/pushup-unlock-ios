@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The only place that asks for money. It opens when a locked move or program is tapped.
+/// The only place that asks for money. It opens when a locked move or program is tapped, and once by itself after the first success.
 struct PayScreen: View {
     let onOwned: () -> Void
+    @Environment(AppModel.self) private var model
     @Environment(Purchases.self) private var purchases
     @Environment(\.dismiss) private var dismiss
     @Environment(\.fit) private var fit
@@ -28,8 +29,8 @@ struct PayScreen: View {
                     }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
                 }
             }.padding(.top, 22 * fit).padding(.horizontal, -10)
-            Title("Five more moves, and a new program every month", size: 31).padding(.top, 22 * fit)
-            Note("Each 4-week program picks the move for you. Locking and push-ups stay free.").padding(.top, 10)
+            Title("Arms tired? Let your legs open your apps.", size: 31).padding(.top, 22 * fit)
+            Note("Five more moves, and a new 4-week program every month that picks the move for you. Locking and push-ups stay free.").padding(.top, 10)
         } buttons: {
             Button(buttonText) { Task { await buy() } }.buttonStyle(MainButton(fill: .white)).disabled(isBusy || purchases.shelf == .loading).opacity(isBusy ? 0.6 : 1).accessibilityIdentifier("buy")
             Text("Renews every month until you cancel").font(.lexend(14)).foregroundStyle(Style.soft).padding(.top, 6)
@@ -44,6 +45,7 @@ struct PayScreen: View {
             }.font(.lexend(14, .medium)).foregroundStyle(Style.soft).frame(minHeight: 44)
         }
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
+        .onAppear { model.sawPrice() }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
     }
 

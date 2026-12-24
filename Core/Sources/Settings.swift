@@ -13,6 +13,8 @@ struct Settings: Codable, Equatable {
     var countsWithoutCamera = false
     var readsAloud = true
     var wasAskedToRate = false
+    /// True once the paid screen has been seen, by itself or after tapping something locked.
+    var hasSeenPrice = false
     /// How many apps, categories and sites are locked.
     var lockedCount = 0
     /// False when a whole category is locked, because then the number of apps isn't known.

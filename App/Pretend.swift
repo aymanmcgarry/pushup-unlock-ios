@@ -3,7 +3,7 @@ import AVFoundation
 import SwiftUI
 
 /// Stand-ins for the camera and Screen Time, which don't work in a simulator. Test builds only.
-/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 25 designed screens with sample numbers.
+/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 26 designed screens with sample numbers.
 @MainActor
 enum Pretend {
     static func model() -> AppModel? {
@@ -27,6 +27,7 @@ enum Pretend {
             var settings = Settings()
             settings.isSetUp = demo > 8
             settings.lockedCount = 6
+            settings.hasSeenPrice = demo != 26
             settings.countsWithoutCamera = demo == 21
             if demo == 18 { settings.move = .squats }
             if demo == 24 || demo == 25, let program = Program.all.first {
@@ -40,9 +41,9 @@ enum Pretend {
         var bank = TimeBank()
         let now = Date.now
         if demo == 15 { bank.skip(on: Day.key(now), now: now) }
-        if demo == 12 || demo == 13 {
+        if [12, 13, 26].contains(demo) {
             bank.add(minutes: 10, now: now.addingTimeInterval(-600))
-            if demo == 13 { _ = bank.timerReached(minute: 2, round: bank.round, now: now) }
+            if demo != 12 { _ = bank.timerReached(minute: 2, round: bank.round, now: now) }
         }
         store.bank = bank
         var history = History()

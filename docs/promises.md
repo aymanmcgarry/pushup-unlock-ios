@@ -41,7 +41,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Pictures are never saved or sent | Reading the code: only `PoseCamera` sees them, and it keeps joints, not pictures |
 
 ## Free and paid
-Free forever: locks, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens only from tapping one of the five other moves or "Start this program".
+Free forever: locks, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens from tapping one of the five other moves or "Start this program". It also opens by itself once ever, on a visit after the first earned minutes were used (`testPriceShowsItselfOnceAfterTheFirstMinutesAreUsed`). It never stands between a set and the opened apps.
 Paid, $4.99 a month: the five other moves and all the programs. Locking and anything from Screen Time is never sold (App Store rule 4.10).
 
 ## Why each setup step is there

@@ -33,6 +33,7 @@ struct RootView: View {
                 case .programs: ProgramsScreen()
                 case .week: WeekScreen()
                 case .settings: SettingsScreen()
+                case .price: PayScreen {}
                 }
             }
             .foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
@@ -42,7 +43,11 @@ struct RootView: View {
         .alert(AppInfo.name, isPresented: Binding { model.alert != nil } set: { if !$0 { model.alert = nil } }) { Button("OK") {} } message: { Text(model.alert ?? "") }
         .onReceive(AuthorizationCenter.shared.$authorizationStatus.receive(on: DispatchQueue.main)) { _ in model.permissionChanged() }
         .environment(\.fit, fit)
-        .onChange(of: phase, initial: true) { _, now in if now == .active { model.returned(); Task { await purchases.refresh() } } }
+        .onChange(of: phase, initial: true) { _, now in if now == .active { model.returned(); Task {
+                await purchases.refresh()
+                model.showPriceOnce(canBuy: !purchases.isPaid && purchases.shelf == .ready)
+            } } }
+        .onChange(of: purchases.shelf) { _, shelf in model.showPriceOnce(canBuy: !purchases.isPaid && !purchases.isChecking && shelf == .ready) }
         .onChange(of: purchases.isPaid) { _, isPaid in model.ownershipChanged(isPaid: isPaid) }
         .onChange(of: purchases.isChecking) { _, isChecking in if !isChecking { model.ownershipChanged(isPaid: purchases.isPaid) } }
     }

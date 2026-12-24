@@ -128,6 +128,34 @@ final class FlowTests: XCTestCase {
         XCTAssertEqual(model.settings.run(of: program).finished(in: program), 1, "stopping must not lose progress")
     }
 
+    func testPriceShowsItselfOnceAfterTheFirstMinutesAreUsed() {
+        let model = model(), start = Date.now.addingTimeInterval(-1200)
+        model.showPriceOnce(canBuy: true)
+        XCTAssertNil(model.page, "nothing was earned yet")
+        model.finishSet(.earn, move: .pushUps, amount: 10, now: start)
+        model.showPriceOnce(canBuy: true)
+        XCTAssertNil(model.page, "never between a set and the opened apps")
+        var bank = store.bank
+        _ = bank.timerReached(minute: 10, round: bank.round, now: .now)
+        store.bank = bank
+
+        store.askedForSet = .now
+        model.returned()
+        model.showPriceOnce(canBuy: true)
+        XCTAssertNil(model.page, "never on the way from a lock to a set")
+        model.leaveSet(.earn)
+
+        model.showPriceOnce(canBuy: false)
+        XCTAssertNil(model.page, "not for people who pay, or without a price")
+        model.showPriceOnce(canBuy: true)
+        XCTAssertEqual(model.page, .price)
+        model.sawPrice()
+        model.page = nil
+        model.showPriceOnce(canBuy: true)
+        XCTAssertNil(model.page, "once ever")
+        XCTAssertTrue(store.settings.hasSeenPrice)
+    }
+
     func testRatingIsAskedOnceAndNotEarly() {
         let model = model { _ in }
         for back in 0..<4 { model.finishSet(.earn, move: .pushUps, amount: 10, now: .now.addingTimeInterval(Double(-back) * 86_400)) }

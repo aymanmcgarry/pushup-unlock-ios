@@ -37,8 +37,8 @@ final class Purchases {
         await refresh()
         shelf = .loading
         product = try? await Product.products(for: [Self.monthlyID]).first
-        shelf = product == nil ? .failed : .ready
         await refresh()
+        shelf = product == nil ? .failed : .ready
     }
 
     func refresh() async {

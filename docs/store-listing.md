@@ -48,7 +48,8 @@ If the usage timer fails its test, remove "Time only runs down while you use a l
 **Notes for the reviewer**
 
 Locking apps, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a new 4-week program every month. Nothing from Screen Time is sold.
-To see it: Moves, then Squats opens the plan. Moves, then 4-week programs shows every program, including the ones that open later and their dates.
+The plan also shows itself once, when the app is opened after the first earned minutes were used. The X closes it, and nothing is held back.
+To see it any time: Moves, then Squats opens the plan. Moves, then 4-week programs shows every program, including the ones that open later and their dates.
 The coming programs are already in this version and open by date on the first of each month. Nothing is downloaded and nothing else changes by date. Later versions add more.
 
 **Countries and languages**
@@ -61,6 +62,8 @@ The coming programs are already in this version and open by date on the first of
 **Reviewer packet**
 
 - Answers to Apple's spam questions are drafted outside this repository. Check them against the final version first.
-- `testers.md` answers "What beta testing did you conduct?". Never fill it with anything that didn't happen.
+- `testers.md` answers "What beta testing did you conduct?" with our own testing. Never claim outside testers we didn't have.
+- In App Store Connect the plan needs all its details, a picture of the paid screen, and its box ticked on this version's page.
+- Submit the exact build that passed on a real iPhone and iPad. After "Add for Review", press "Submit for Review" and check that it says "Waiting for Review".
 - The five other moves and the programs are marked as paid in the description and with a lock in the app.
 - Check on an iPad too, even though this is an iPhone app.

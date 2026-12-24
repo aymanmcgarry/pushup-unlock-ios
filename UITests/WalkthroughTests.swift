@@ -57,6 +57,18 @@ final class WalkthroughTests: XCTestCase {
         keep("following")
     }
 
+    func testThePriceShowsItselfAndClosesBackToTheApp() async throws {
+        try await open(26)
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15))
+        keep("screen-26")
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Your 6 apps are open"].waitForExistence(timeout: 5))
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertFalse(app.buttons["buy"].exists, "once ever")
+    }
+
     /// Screens 3, 6, 7, 10 and 14 are drawn by Apple, so they can only be seen on a real iPhone.
     private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25]
 
