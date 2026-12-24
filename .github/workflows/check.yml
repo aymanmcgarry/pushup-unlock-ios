@@ -1,4 +1,4 @@
-# Started by hand only. All the apps share five Mac jobs at a time, so each Mac goes through several phones.
+# Started by hand only. All the apps share five Mac jobs at a time, so this uses one Mac at a time.
 name: Check
 on:
   workflow_dispatch:
@@ -6,10 +6,10 @@ on:
       which:
         description: Which Macs to use
         type: choice
-        options: [both, macos-26, xcode-27]
-        default: both
+        options: [macos-26, xcode-27, both]
+        default: macos-26
       plans:
-        description: "Leave empty for the full list. Or phones and tests, separated by commas, like: iPhone 17|26-2|PalmsDownTests/PurchaseTests"
+        description: "Normally one phone and only the tests needed. Empty runs the full list, for a build that is about to be submitted. Example: iPhone 17|26-2|PalmsDownTests/PurchaseTests. Separate several with commas"
         default: ""
 concurrency: { group: check, cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branches
@@ -17,6 +17,7 @@ jobs:
   check:
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         # Test purchases work in the iOS 26.2 simulator and are broken from 26.3 to 26.5.
         # macos-15 can't build this app: the lock's button needs the iOS 26.5 SDK.
