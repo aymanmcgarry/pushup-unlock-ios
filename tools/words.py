@@ -6,7 +6,7 @@ python3 tools/words.py --only de,ja     takes every other language out, for a re
 """
 import ast, glob, json, re, sys
 
-NUMBERS = re.compile(r"^(\$0\.count|.*\.count|.*Count|.*minutes|.*sets|.*setSize|amount|count|size|done|day|days|minutes|number|move\.amount|index \+ 1|week \+ 1|.*mostSingleApps|.*\.index \+ 1|session\.left|.*\.amount|choice)$")
+NUMBERS = re.compile(r"^(\$0\.count|.*\.count|.*Count|.*minutes|inARow|.*sets|.*setSize|amount|count|size|done|day|days|minutes|number|move\.amount|index \+ 1|week \+ 1|.*mostSingleApps|.*\.index \+ 1|session\.left|.*\.amount|choice)$")
 SKIP = re.compile(r"accessibilityIdentifier|systemImage|Image\(|URL\(|arguments|forKey|ofType|named|resource|custom\(|identifier:|keep\(|= \"|^\s*///|^\s*//|case regular|Program\(\"")
 
 def literals(line):
