@@ -31,7 +31,7 @@ struct Program: Identifiable, Equatable {
                 "J1 S1 J1 L1 J1 S1 K1", "J1 S1 J2 L1 J1 S2 K1", "J2 S1 J2 L2 J2 S1 K1", "J3 S2 J2 L2 J3 S2 K1"),
         Program("2027-05", "Floor Work", "Everything here happens on the floor.",
                 "U1 P1 K1 U1 P1 K1 U1", "U1 P2 K1 U2 P1 K1 U1", "U2 P2 K1 U2 P2 K2 U1", "U3 P2 K2 U2 P3 K2 U1"),
-        Program("2027-06", "All Six", "A different move every day but Sunday.",
+        Program("2027-06", "All Six", "All six moves, every single week.",
                 "P1 S1 L1 J1 U1 K1 P1", "S2 L1 J1 U1 K2 P1 S1", "L2 J2 U1 K2 P2 S1 L1", "J2 U2 K2 P3 S2 L2 J1"),
         Program("2027-07", "Long Days", "Fewer moves, more sets of each.",
                 "S2 S1 U2 U1 L2 L1 K1", "S3 S1 U3 U1 L3 L1 K1", "S3 S2 U3 U2 L3 L2 K2", "S4 S2 U4 U2 L4 L2 K2"),
