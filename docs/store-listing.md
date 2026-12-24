@@ -3,7 +3,7 @@
 - **Name (30 max):** Palms Down: Push-Up Unlock
 - **Subtitle (30 max):** Exercise to earn screen time
 - **Category:** Productivity. Second: Health & Fitness
-- **Keywords (100 max):** pushup,block,apps,blocker,workout,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,distraction
+- **Keywords (100 max):** pushup,block,apps,blocker,workout,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
 - **Searches to aim for:** exercise to unlock apps, earn screen time. Check them again 4 weeks before launch
 - **Subscription:** All Moves, $4.99 a month, no trial. ID `app.palmsdown.allmoves.monthly`. Turn on the billing grace period (16 days) in App Store Connect
 - **Terms:** https://jobcatcherapp.com/terms
