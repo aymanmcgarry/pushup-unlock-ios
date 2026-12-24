@@ -5,7 +5,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 **Status:** approved (look 3 Rings, logo C, $4.99 a month since Dec 24, replacing the earlier one-time price) and built. Tested in the iPhone simulator, not yet on a real iPhone.
 
 - Plan: https://claude.ai/artifact/QWDzRwBjZuKirHqJwxifyh
-- All 26 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
+- All 28 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
 
 - Next steps: [ask Apple for app-locking access](docs/apple-request.md), [first test on a real iPhone](docs/iphone-test.md), [App Store page draft](docs/store-listing.md)
 
