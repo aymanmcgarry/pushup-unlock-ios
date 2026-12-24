@@ -14,6 +14,8 @@ Needs iOS 26.5 or later. These can't be tested in a simulator, so nothing here i
 | 8 | Turn off Screen Time access in Settings | Explain it on return, without crashing |
 | 9 | Restart the phone while locked, and while open | Keep the lock, and keep the right minutes |
 | 10 | Each paid move, 20 times, with music playing | Count 19 to 21, read aloud over the music |
+| 11 | Install it on an iPad and go through 1 to 5 | Work the same, with nothing cut off |
+| 12 | Say no to the camera, then to notifications | Offer counting by touch, and keep working without the 1-minute warning |
 
 Goal with at least five people: 95 of 100 real push-ups counted, and no more than 2 false ones.
 If 4 fails, change to clock time and change the words "Time stops when you put the phone down."
