@@ -8,6 +8,7 @@ final class PoseCamera: NSObject, PoseSource {
     var preview: AVCaptureSession? { session }
 
     private let session = AVCaptureSession()
+    private var errors: NSObjectProtocol?
     private let queue = DispatchQueue(label: "camera")
     private lazy var watcher = BodyWatcher { [weak self] pose in
         DispatchQueue.main.async { MainActor.assumeIsolated { self?.onPose?(pose) } }
@@ -18,6 +19,10 @@ final class PoseCamera: NSObject, PoseSource {
     func start() async -> Bool {
         guard await AVCaptureDevice.requestAccess(for: .video) else { return false }
         let session = session, watcher = watcher, queue = queue
+        // After a phone call the camera comes back by itself. After an error it has to be started again.
+        errors = NotificationCenter.default.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: session, queue: nil) { _ in
+            queue.asyncAfter(deadline: .now() + 1) { [weak session] in if let session, !session.isRunning { session.startRunning() } }
+        }
         return await withCheckedContinuation { done in
             queue.async {
                 let isReady = !session.inputs.isEmpty || Self.connect(session, to: watcher, on: queue)
@@ -28,6 +33,8 @@ final class PoseCamera: NSObject, PoseSource {
     }
 
     func stop() {
+        if let errors { NotificationCenter.default.removeObserver(errors) }
+        errors = nil
         let session = session
         queue.async { session.stopRunning() }
     }
@@ -54,13 +61,19 @@ private final class BodyWatcher: NSObject, AVCaptureVideoDataOutputSampleBufferD
     private let request = VNDetectHumanBodyPoseRequest()
     private let report: @Sendable (Pose) -> Void
 
+    /// Fifteen pictures a second are plenty to count with, and keep the phone cooler. The counter is also tested with eight.
+    private static let pause = 1 / 16.0
+    private var last = -Double.infinity
+
     init(report: @escaping @Sendable (Pose) -> Void) { self.report = report }
 
     func captureOutput(_ output: AVCaptureOutput, didOutput buffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         guard let picture = CMSampleBufferGetImageBuffer(buffer) else { return }
+        let time = CMSampleBufferGetPresentationTimeStamp(buffer).seconds
+        guard time - last >= Self.pause || time < last else { return }
+        last = time
         try? VNImageRequestHandler(cvPixelBuffer: picture, orientation: .up).perform([request])
         let shape = Double(CVPixelBufferGetWidth(picture)) / Double(CVPixelBufferGetHeight(picture))
-        let time = CMSampleBufferGetPresentationTimeStamp(buffer).seconds
         report(PoseFinder.pose(in: request.results ?? [], shape: shape, time: time))
     }
 }

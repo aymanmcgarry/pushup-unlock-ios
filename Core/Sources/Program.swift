@@ -79,3 +79,12 @@ struct ProgramRun: Codable, Equatable {
         lastDay = day
     }
 }
+
+extension ProgramRun {
+    init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        index = saved.piece(.index, or: 0)
+        sets = saved.piece(.sets, or: 0)
+        lastDay = saved.piece(.lastDay, or: nil)
+    }
+}

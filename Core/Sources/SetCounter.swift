@@ -23,9 +23,11 @@ struct SetCounter {
     /// Nobody does a real repetition faster than this, so anything quicker is a camera wobble.
     static let shortestRepetition: TimeInterval = 0.45
 
-    init(move: Move, goal: Int) {
+    init(move: Move, goal: Int, startingAt count: Int = 0) {
         self.move = move
         self.goal = goal
+        self.count = count
+        held = TimeInterval(count)
         reader = MoveReader(move)
     }
 
@@ -66,8 +68,9 @@ struct SetCounter {
         return time
     }
 
+    /// Time comes from the clock on each picture, so a slow or warm phone that sends fewer of them still counts right.
     private mutating func hold(_ position: Double, at time: TimeInterval) -> Bool {
-        if position > 0.5, let lastTime, time - lastTime < 0.5 { held += time - lastTime }
+        if position > 0.5, let lastTime, time - lastTime < 1 { held += time - lastTime }
         guard Int(held) > count else { return false }
         count = min(goal, Int(held))
         return true

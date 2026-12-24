@@ -17,6 +17,11 @@ Needs iOS 26.5 or later. These can't be tested in a simulator, so nothing here i
 | 11 | Install it on an iPad and go through 1 to 5 | Work the same, with nothing cut off |
 | 12 | Say no to the camera, then to notifications | Offer counting by touch, and keep working without the 1-minute warning |
 | 13 | Do 10 push-ups on your knees | Count all 10 |
+| 14 | Fresh install, a stopwatch, and someone who has never seen it: from the first tap to earned minutes | Take under 2 minutes |
+| 15 | Low Power Mode on: 10 push-ups, a 40-second plank against a stopwatch, and 5 minutes of a locked app | Count 10, end within 2 seconds of the stopwatch, and lock after 5 minutes |
+| 16 | Count sets for 15 minutes until the phone is warm, then do 15 again | Work the same. Write down the iPhone model. If no old iPhone was tried, say so in `testers.md` |
+| 17 | After 6 of 10 push-ups: take a phone call, then another time close the app | Go on from 6 on return |
+| 18 | Earn 10 minutes, turn off Screen Time access, open a locked app, turn access back on, open Palms Down | Say "Your locks are off", then keep the minutes and lock again when they are used |
 
 Goal with at least five people: 95 of 100 real push-ups counted, and no more than 2 false ones.
 If 4 fails, change to clock time and change the words "Time stops when you put the phone down."

@@ -166,6 +166,29 @@ final class CounterTests: XCTestCase {
         XCTAssertEqual(counter.count, 9, accuracy: 1)
     }
 
+    /// A warm phone or Low Power Mode sends fewer pictures, with gaps. The seconds held must still match a clock.
+    func testPlankFollowsTheClockOnASlowPhone() {
+        for gaps in [[0.125], [0.3], [0.1, 0.1, 0.8]] {
+            var counter = SetCounter(move: .plank, goal: 60), time = 0.0, frame = 0
+            while time < 30 {
+                counter.see(Pose(time: time, joints: [
+                    .leftShoulder: Point(x: 0.1, y: 0.24), .leftElbow: Point(x: 0.1, y: 0.1), .leftHip: Point(x: 0.35, y: 0.19), .leftAnkle: Point(x: 0.65, y: 0.12),
+                ]))
+                time += gaps[frame % gaps.count]; frame += 1
+            }
+            XCTAssertEqual(counter.count, 29, accuracy: 1, "\(gaps)")
+        }
+    }
+
+    func testASetGoesOnWhereItWasLeft() {
+        var counter = SetCounter(move: .pushUps, goal: 10, startingAt: 7)
+        _ = run(&counter, times: 3) { Body.pushUp($0, at: $1) }
+        XCTAssertTrue(counter.isDone)
+        let half = HalfSet(move: .pushUps, count: 7, at: Date(timeIntervalSince1970: 1000))
+        func start(_ move: Move, _ goal: Int, after seconds: Double) -> Int { half.start(for: move, goal: goal, now: half.at.addingTimeInterval(seconds)) }
+        XCTAssertEqual([start(.pushUps, 10, after: 60), start(.pushUps, 5, after: 60), start(.squats, 10, after: 60), start(.pushUps, 10, after: 601), start(.pushUps, 10, after: -60)], [7, 4, 0, 0, 0])
+    }
+
     func testTouchingTooFastCountsOnce() {
         var counter = SetCounter(move: .pushUps, goal: 10)
         XCTAssertTrue(counter.touch(at: 1))
@@ -180,7 +203,7 @@ final class CounterTests: XCTestCase {
         let views = try JSONDecoder().decode([String: [Pose]].self, from: Data(contentsOf: file))
         XCTAssertEqual(views.count, 8)
         for (view, poses) in views {
-            for fps in [15.0, 8.0] {
+            for fps in [15.0, 8.0] { // a warm phone or Low Power Mode sends fewer pictures
                 var counter = SetCounter(move: .pushUps, goal: 60), time = 0.0
                 func see(_ index: Int) { var pose = poses[index]; pose.time = time; counter.see(pose); time += 1 / fps }
                 for _ in 0..<8 { see(0) }

@@ -10,9 +10,12 @@ struct CountingScreen: View {
         self.purpose = purpose
         let settings = model.settings, isTest = purpose == .test
         let byTouch = settings.countsWithoutCamera || (PoseCamera.isRefused && !model.isPretend)
+        let move = isTest ? .pushUps : settings.moveInUse, goal = isTest ? 3 : settings.amount
         _session = State(initialValue: SetSession(
-            move: isTest ? .pushUps : settings.moveInUse, goal: isTest ? 3 : settings.amount, pushUpGoal: isTest ? 3 : settings.setSize,
-            eyes: byTouch ? nil : model.makeEyes(), readsAloud: settings.readsAloud
+            move: move, goal: goal, pushUpGoal: isTest ? 3 : settings.setSize,
+            eyes: byTouch ? nil : model.makeEyes(), readsAloud: settings.readsAloud,
+            startingAt: model.start(for: purpose, move: move, goal: goal),
+            onCount: { move, count in model.counted(purpose, move: move, count: count) }
         ) { move, amount in model.finishSet(purpose, move: move, amount: amount) })
     }
 

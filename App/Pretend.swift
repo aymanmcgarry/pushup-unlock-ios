@@ -3,7 +3,7 @@ import AVFoundation
 import SwiftUI
 
 /// Stand-ins for the camera and Screen Time, which don't work in a simulator. Test builds only.
-/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 26 designed screens with sample numbers.
+/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 27 designed screens with sample numbers.
 @MainActor
 enum Pretend {
     static func model() -> AppModel? {
@@ -14,7 +14,7 @@ enum Pretend {
         let store = SharedStore(UserDefaults(suiteName: name)!)
         let demo = words.firstIndex(of: "-demo").flatMap { words.indices.contains($0 + 1) ? Int(words[$0 + 1]) : nil }
         if let demo { fill(store, for: demo) }
-        let model = AppModel(store: store, screenTime: PretendScreenTime(isAllowed: demo != nil && demo != 23), isPretend: true) {
+        let model = AppModel(store: store, screenTime: PretendScreenTime(isAllowed: ![nil, 23, 27].contains(demo)), isPretend: true) {
             PretendCamera(stopsAt: [4: 2, 11: 7, 22: 4][demo ?? 0], getsLost: demo == 22)
         }
         if let demo { open(demo, in: model) }
@@ -78,6 +78,7 @@ private final class PretendScreenTime: ScreenTime {
     func ask() async -> Bool { isAllowed = true; return true }
     func refreshLocks() {}
     func startTimer() throws {}
+    let isTimerRunning = true
 }
 
 /// Plays a body doing push-ups, one every 0.9 seconds.

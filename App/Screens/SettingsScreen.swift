@@ -1,11 +1,14 @@
 import StoreKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(Purchases.self) private var purchases
     @State private var message: String?
     @State private var showsPrivacy = false
+    @Environment(\.openURL) private var openURL
+    @State private var isDeleting = false
     @State private var managesPlan = false
 
     var body: some View {
@@ -33,6 +36,11 @@ struct SettingsScreen: View {
                 }
                 if purchases.plan != .none { button("Manage subscription", planLine) { managesPlan = true } side: { arrow } }
                 button("Restore purchase") { Task { message = await purchases.restore() ? String(localized: "All your moves are open.") : purchases.nothingFound } } side: { arrow }
+                if !model.history.isEmpty {
+                    ShareLink(item: HistoryFile(table: model.history.table()), preview: SharePreview("\(AppInfo.name)")) { row("Export my history", "A table for Numbers or Excel") { arrow } }.buttonStyle(.plain)
+                    button("Delete my history") { isDeleting = true } side: { arrow }
+                }
+                button("Send feedback") { openURL(AppInfo.feedbackURL) { if !$0 { message = String(localized: "Write to us at \(AppInfo.email)") } } } side: { arrow }
                 Link(destination: AppInfo.helpURL) { row("Help and contact") { arrow } }.buttonStyle(.plain)
                 button("Privacy and terms") { showsPrivacy = true } side: { arrow }
                 Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
@@ -41,6 +49,9 @@ struct SettingsScreen: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
+        .confirmationDialog("Delete my history?", isPresented: $isDeleting, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { model.deleteHistory() }
+        } message: { Text("Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes and locked apps stay.") }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
         .manageSubscriptionsSheet(isPresented: $managesPlan)
     }
@@ -75,6 +86,16 @@ struct SettingsScreen: View {
 
     private func button(_ title: LocalizedStringKey, _ text: LocalizedStringKey? = nil, action: @escaping () -> Void, @ViewBuilder side: () -> some View) -> some View {
         Button(action: action) { row(title, text, side: side) }.buttonStyle(.plain)
+    }
+}
+
+/// The history as a file, made only when someone shares it.
+private struct HistoryFile: Transferable {
+    let table: String
+
+    static var transferRepresentation: some TransferRepresentation {
+        // The mark in front tells Excel that the letters are not plain English ones.
+        DataRepresentation(exportedContentType: .commaSeparatedText) { Data(("\u{FEFF}" + $0.table).utf8) }.suggestedFileName("Palms Down.csv")
     }
 }
 

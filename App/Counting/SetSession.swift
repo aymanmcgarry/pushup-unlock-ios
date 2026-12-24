@@ -20,6 +20,7 @@ final class SetSession {
 
     @ObservationIgnored private var eyes: PoseSource?
     @ObservationIgnored private let voice: Voice?
+    @ObservationIgnored private let onCount: (Move, Int) -> Void
     @ObservationIgnored private let onDone: (Move, Int) -> Void
     @ObservationIgnored private let pushUpGoal: Int
     @ObservationIgnored private var startedAt: TimeInterval?
@@ -28,14 +29,15 @@ final class SetSession {
     /// Time to walk back from the phone before being told it can't see anyone.
     private static let timeToGetReady: TimeInterval = 12
 
-    init(move: Move, goal: Int, pushUpGoal: Int, eyes: PoseSource?, readsAloud: Bool, onDone: @escaping (Move, Int) -> Void) {
+    init(move: Move, goal: Int, pushUpGoal: Int, eyes: PoseSource?, readsAloud: Bool, startingAt count: Int = 0, onCount: @escaping (Move, Int) -> Void = { _, _ in }, onDone: @escaping (Move, Int) -> Void) {
         self.move = move
         self.goal = goal
         self.pushUpGoal = pushUpGoal
         self.eyes = eyes
+        self.onCount = onCount
         self.onDone = onDone
         voice = readsAloud ? Voice() : nil
-        counter = SetCounter(move: move, goal: goal)
+        counter = SetCounter(move: move, goal: goal, startingAt: count)
     }
 
     var left: Int { goal - counter.count }
@@ -88,6 +90,7 @@ final class SetSession {
     }
 
     private func counted() {
+        onCount(move, counter.count)
         // Every second of a plank would be a lot of talking.
         if !move.isHeld || counter.count % 10 == 0 || left <= 5 { voice?.say("\(counter.count)") }
         guard counter.isDone else { return }
@@ -104,10 +107,16 @@ final class SetSession {
 @MainActor
 final class Voice {
     private let speaker = AVSpeechSynthesizer()
+    private var interruptions: NSObjectProtocol?
 
     init() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .voicePrompt, options: [.mixWithOthers, .duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
+        // A phone call or Siri takes the sound away. Ask for it back afterwards.
+        interruptions = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+            guard note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.ended.rawValue else { return }
+            try? AVAudioSession.sharedInstance().setActive(true)
+        }
     }
 
     func say(_ words: String) {
@@ -118,6 +127,8 @@ final class Voice {
     }
 
     func stop() {
+        if let interruptions { NotificationCenter.default.removeObserver(interruptions) }
+        interruptions = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 }

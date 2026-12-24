@@ -898,6 +898,29 @@
         }
       }
     },
+    "A table for Numbers or Excel": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una tabla para Numbers o Excel"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma tabela para o Numbers ou Excel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NumbersやExcelで開ける表"
+          }
+        }
+      }
+    },
     "All Moves": {
       "extractionState": "manual",
       "localizations": {
@@ -1427,6 +1450,29 @@
         }
       }
     },
+    "Day": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付"
+          }
+        }
+      }
+    },
     "Day %lld of %lld is done.": {
       "extractionState": "manual",
       "localizations": {
@@ -1492,6 +1538,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld日目（全%2$lld日）：%3$@ %4$lld/1セット"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        }
+      }
+    },
+    "Delete my history": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar mi historial"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar meu histórico"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴を削除"
+          }
+        }
+      }
+    },
+    "Delete my history?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Borrar tu historial?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar seu histórico?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴を削除しますか？"
           }
         }
       }
@@ -1680,6 +1795,29 @@
         }
       }
     },
+    "Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes and locked apps stay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borrarán de este iPhone todos tus días y tu progreso en los programas. No se puede deshacer. Tus minutos y tus apps bloqueadas se conservan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os seus dias e seu progresso nos programas serão apagados deste iPhone. Isso não pode ser desfeito. Seus minutos e apps bloqueados continuam."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これまでの全記録とプログラムの進み具合が、このiPhoneから消えます。元に戻すことはできません。獲得した時間とロック中のアプリはそのまま残ります。"
+          }
+        }
+      }
+    },
     "Everything here happens on the floor.": {
       "extractionState": "manual",
       "localizations": {
@@ -1699,6 +1837,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべて床の上で行います。"
+          }
+        }
+      }
+    },
+    "Export my history": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar mi historial"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar meu histórico"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴を書き出す"
           }
         }
       }
@@ -2485,6 +2646,29 @@
         }
       }
     },
+    "Minutes earned": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos ganados"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos ganhos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得した時間（分）"
+          }
+        }
+      }
+    },
     "Move back a step, or turn on a light. %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2899,6 +3083,29 @@
         }
       }
     },
+    "Plank, seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plancha, segundos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prancha, segundos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プランク（秒）"
+          }
+        }
+      }
+    },
     "Planks most days. Sit-ups and push-ups between.": {
       "extractionState": "manual",
       "localizations": {
@@ -3263,6 +3470,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "購入を復元"
+          }
+        }
+      }
+    },
+    "Screen Time access was turned off, so apps can’t lock. Your apps and minutes are saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se desactivó el acceso a Tiempo en pantalla y no se pueden bloquear apps. Tus apps elegidas y tus minutos están guardados."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso ao Tempo de Uso foi desativado e os apps não podem ser bloqueados. Os apps escolhidos e seus minutos estão salvos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンタイムへのアクセスがオフのため、アプリをロックできません。選んだアプリと獲得した時間は保存されています。"
+          }
+        }
+      }
+    },
+    "Send feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentarios"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentários"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご意見を送る"
           }
         }
       }
@@ -4141,6 +4394,29 @@
         }
       }
     },
+    "Write to us at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escríbenos a %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escreva para %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@までご連絡ください"
+          }
+        }
+      }
+    },
     "Your %@ are saved.": {
       "extractionState": "manual",
       "localizations": {
@@ -4482,6 +4758,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "ロックしたアプリ"
+          }
+        }
+      }
+    },
+    "Your locks are off": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus bloqueos están desactivados"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus bloqueios estão desativados"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロックがオフになっています"
           }
         }
       }

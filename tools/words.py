@@ -18,6 +18,7 @@ def literals(line):
                 depth += {"(": 1, ")": -1}.get(line[j], 0)
                 if not depth: args.append(line[start:j]); text += "%lld" if NUMBERS.match(args[-1]) else "%@"
             elif line.startswith("\\n", j): text += "\n"; j += 1
+            elif line[j] == "\\": text += line[j + 1]; j += 1
             else: text += line[j]
             j += 1
         out.append((text, args)); i = j + 1

@@ -29,4 +29,31 @@ struct History: Codable, Equatable {
         }
         return Move.allCases.compactMap { move in totals[move].map { (move, $0) } }.sorted { $0.amount > $1.amount }
     }
+
+    var isEmpty: Bool { days.isEmpty }
+
+    /// Every day as a table that Numbers, Excel and Google Sheets open.
+    func table() -> String {
+        func cell(_ text: String) -> String { "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
+        let titles = [String(localized: "Day"), String(localized: "Minutes earned")] + Move.allCases.map { $0.isHeld ? String(localized: "Plank, seconds") : $0.title }
+        let rows = days.keys.sorted().map { day in ([day, "\(days[day]!.minutes)"] + Move.allCases.map { "\(days[day]!.done[$0] ?? 0)" }).joined(separator: ",") }
+        return ([titles.map(cell).joined(separator: ",")] + rows).joined(separator: "\r\n") + "\r\n"
+    }
+}
+
+// Moves are saved by name, and one this version doesn't know is skipped instead of losing the day.
+extension History.Entry {
+    private enum CodingKeys: String, CodingKey { case minutes, done }
+
+    init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        minutes = saved.piece(.minutes, or: 0)
+        for (name, amount) in saved.piece(.done, or: [String: Int]()) { if let move = Move(rawValue: name) { done[move] = amount } }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var saved = encoder.container(keyedBy: CodingKeys.self)
+        try saved.encode(minutes, forKey: .minutes)
+        try saved.encode(Dictionary(uniqueKeysWithValues: done.map { ($0.key.rawValue, $0.value) }), forKey: .done)
+    }
 }

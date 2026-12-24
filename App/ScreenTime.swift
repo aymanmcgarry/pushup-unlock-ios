@@ -1,3 +1,4 @@
+import DeviceActivity
 import FamilyControls
 import Foundation
 
@@ -8,6 +9,8 @@ protocol ScreenTime {
     func ask() async -> Bool
     func refreshLocks()
     func startTimer() throws
+    /// False when the phone has dropped the timer, as it does when access is taken away.
+    var isTimerRunning: Bool { get }
 }
 
 struct PhoneScreenTime: ScreenTime {
@@ -22,4 +25,5 @@ struct PhoneScreenTime: ScreenTime {
 
     func refreshLocks() { Locks.refresh() }
     func startTimer() throws { try Locks.startTimer() }
+    var isTimerRunning: Bool { DeviceActivityCenter().activities.contains(Locks.timer) }
 }

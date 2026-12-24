@@ -56,6 +56,8 @@ final class AppModel {
     }
 
     var hasLocks: Bool { isAllowed && settings.lockedCount > 0 }
+    /// Apps were chosen, but Screen Time access was taken away in iPhone Settings, so nothing locks.
+    var lostAccess: Bool { !isAllowed && settings.isSetUp && settings.lockedCount > 0 }
     var isLocked: Bool { hasLocks && !settings.isPaused && !bank.isRunning }
 
     func change(_ edit: (inout Settings) -> Void) {
@@ -73,6 +75,7 @@ final class AppModel {
         if stage == .refused, isAllowed {
             settings.lockedCount == 0 ? openPicker() : (stage = .home)
         }
+        reviveTimer()
         guard let asked = store.askedForSet else { return }
         store.askedForSet = nil
         guard now.timeIntervalSince(asked) < 120, settings.isSetUp, stage == .home || stage == .done else { return }
@@ -91,7 +94,28 @@ final class AppModel {
     func sawPrice() { if !settings.hasSeenPrice { change { $0.hasSeenPrice = true } } }
 
     /// The phone may only report the permission a moment after the app opens.
-    func permissionChanged() { isAllowed = screenTime.isAllowed }
+    func permissionChanged() {
+        let wasAllowed = isAllowed
+        isAllowed = screenTime.isAllowed
+        if isAllowed, !wasAllowed { screenTime.refreshLocks() }
+        reviveTimer()
+    }
+
+    /// Taking access away also stops the timer. Without this the apps would stay open for good once access is back.
+    private func reviveTimer() {
+        guard hasLocks, bank.isRunning, !screenTime.isTimerRunning else { return }
+        bank.restartTimer(now: .now)
+        saveBankAndStartTimer()
+    }
+
+    /// Asks for Screen Time access again. The chosen apps and the minutes are still there.
+    func askAgain() async {
+        isAllowed = await screenTime.ask()
+        guard isAllowed else { return stage = .refused }
+        stage = .home
+        screenTime.refreshLocks()
+        reviveTimer()
+    }
 
     // MARK: Setting up
 
@@ -158,10 +182,21 @@ final class AppModel {
         }
     }
 
+    /// Where the set begins: at 0, or where it was left a few minutes ago.
+    func start(for purpose: SetPurpose, move: Move, goal: Int, now: Date = .now) -> Int {
+        purpose == .test ? 0 : store.halfSet?.start(for: move, goal: goal, now: now) ?? 0
+    }
+
+    /// Saved after every repetition, so a phone call or a closed app loses nothing.
+    func counted(_ purpose: SetPurpose, move: Move, count: Int, now: Date = .now) {
+        if purpose != .test { store.halfSet = HalfSet(move: move, count: count, at: now) }
+    }
+
     func leaveSet(_ purpose: SetPurpose) { stage = purpose == .test ? .placing : .home }
 
     func finishSet(_ purpose: SetPurpose, move: Move, amount: Int, now: Date = .now) {
         guard purpose != .test else { return stage = .counterWorks }
+        store.halfSet = nil
         let earned = purpose == .earn ? settings.setSize : 0
         let today = Day.key(now)
         history.add(move, amount: amount, minutes: earned, on: today)
@@ -229,6 +264,14 @@ final class AppModel {
     }
 
     // MARK: Settings
+
+    /// Minutes that are ready to use, the locked apps and the plan all stay.
+    func deleteHistory() {
+        history = History()
+        store.history = history
+        store.halfSet = nil
+        change { $0.runs = [:]; $0.programID = nil }
+    }
 
     func setWarning(_ isOn: Bool) async {
         guard isOn else { return change { $0.warnsAtOneMinute = false } }

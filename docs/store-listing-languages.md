@@ -35,7 +35,7 @@ GRATIS
 - Elige cuánto dura cada desbloqueo: 5, 10, 15 o 20 minutos
 - Un pase de 5 minutos al día
 - Lagartijas, también de rodillas
-- Tu semana de un vistazo
+- Tu semana de un vistazo, y tu historial en un archivo cuando quieras
 - Sin cuenta y sin anuncios
 
 TODOS LOS EJERCICIOS, PRICE AL MES
@@ -79,7 +79,7 @@ GRÁTIS
 - Escolha quanto dura cada desbloqueio: 5, 10, 15 ou 20 minutos
 - Um passe de 5 minutos por dia
 - Flexões, inclusive de joelhos
-- Sua semana em um só lugar
+- Sua semana em um só lugar, e seu histórico em um arquivo quando quiser
 - Sem conta e sem anúncios
 
 TODOS OS EXERCÍCIOS, PRICE POR MÊS
@@ -123,7 +123,7 @@ Termos: https://jobcatcherapp.com/terms
 ・1回のロック解除で使える時間は5分、10分、15分、20分から選択
 ・1日1回、5分間のパス
 ・腕立て伏せ（膝つきも可）
-・1週間の記録をひと目で確認
+・1週間の記録をひと目で確認、履歴はいつでも書き出し可能
 ・アカウント不要、広告なし
 
 全種目プラン　月額PRICE

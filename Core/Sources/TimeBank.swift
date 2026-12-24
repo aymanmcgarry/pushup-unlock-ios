@@ -85,6 +85,20 @@ struct TimeBank: Codable, Equatable {
     }
 }
 
+extension TimeBank {
+    init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        granted = saved.piece(.granted, or: 0)
+        used = saved.piece(.used, or: 0)
+        round = saved.piece(.round, or: 0)
+        startedAt = saved.piece(.startedAt, or: nil)
+        ranOutAt = saved.piece(.ranOutAt, or: nil)
+        skipDay = saved.piece(.skipDay, or: nil)
+        isSkip = saved.piece(.isSkip, or: false)
+        needsTimer = saved.piece(.needsTimer, or: false)
+    }
+}
+
 enum Day {
     /// "2026-12-24" in the phone's own time zone. Always the same kind of year, so switching the phone's calendar loses nothing.
     static func key(_ date: Date, calendar: Calendar = .current) -> String {

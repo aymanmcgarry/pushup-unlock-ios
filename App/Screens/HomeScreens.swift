@@ -22,13 +22,16 @@ struct HomeScreen: View {
             } buttons: {
                 if model.timerFailed {
                     Button("Open my apps") { model.retryTimer() }.buttonStyle(MainButton())
+                } else if model.lostAccess {
+                    Button("Turn locks back on") { Task { await model.askAgain() } }.buttonStyle(MainButton())
                 } else if model.settings.isPaused {
                     Button("Turn locks back on") { model.change { $0.isPaused = false } }.buttonStyle(MainButton())
                 } else {
                     Button(model.bank.isOpen ? model.settings.moveInUse.more(model.settings.amount) : model.settings.moveInUse.call(model.settings.amount)) { model.startSet(.earn) }
                         .buttonStyle(MainButton())
                 }
-                if !model.hasLocks { Button("Choose apps to lock") { Task { await model.chooseApps() } }.buttonStyle(QuietButton()) }
+                if model.lostAccess { Button(model.settings.moveInUse.call(model.settings.amount)) { model.startSet(.earn) }.buttonStyle(QuietButton()) }
+                else if !model.hasLocks { Button("Choose apps to lock") { Task { await model.chooseApps() } }.buttonStyle(QuietButton()) }
             }
             HStack {
                 tab("Moves", "figure.strengthtraining.functional", .moves)
@@ -44,6 +47,7 @@ struct HomeScreen: View {
     }
 
     private var headline: String {
+        if model.lostAccess { return String(localized: "Your locks are off") }
         if !model.hasLocks { return String(localized: "Nothing is locked yet") }
         if model.settings.isPaused { return String(localized: "Your locks are paused") }
         if model.timerFailed { return String(localized: "Your minutes are ready") }
@@ -52,6 +56,7 @@ struct HomeScreen: View {
     }
 
     private var note: String? {
+        if model.lostAccess { return String(localized: "Screen Time access was turned off, so apps can’t lock. Your apps and minutes are saved.") }
         if !model.hasLocks || model.settings.isPaused || model.timerFailed { return nil }
         if model.bank.isOpen { return model.bank.isSkip ? String(localized: "Your next skip is tomorrow.") : String(localized: "Time stops when you put the phone down.") }
         return model.programLine()

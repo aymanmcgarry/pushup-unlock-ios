@@ -47,6 +47,25 @@ struct Settings: Codable, Equatable {
     }
 }
 
+extension Settings {
+    init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self), start = Settings()
+        setSize = saved.piece(.setSize, or: start.setSize)
+        move = saved.piece(.move, or: start.move)
+        isSetUp = saved.piece(.isSetUp, or: start.isSetUp)
+        isPaused = saved.piece(.isPaused, or: start.isPaused)
+        warnsAtOneMinute = saved.piece(.warnsAtOneMinute, or: start.warnsAtOneMinute)
+        countsWithoutCamera = saved.piece(.countsWithoutCamera, or: start.countsWithoutCamera)
+        readsAloud = saved.piece(.readsAloud, or: start.readsAloud)
+        wasAskedToRate = saved.piece(.wasAskedToRate, or: start.wasAskedToRate)
+        hasSeenPrice = saved.piece(.hasSeenPrice, or: start.hasSeenPrice)
+        lockedCount = saved.piece(.lockedCount, or: start.lockedCount)
+        countsApps = saved.piece(.countsApps, or: start.countsApps)
+        programID = saved.piece(.programID, or: start.programID)
+        runs = saved.piece(.runs, or: start.runs)
+    }
+}
+
 /// The words on the lock, which Apple draws. Both the lock and its buttons read this, so they always agree.
 struct LockFace: Equatable {
     enum Second: Equatable { case skip, close }

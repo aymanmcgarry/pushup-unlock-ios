@@ -30,6 +30,7 @@ final class WalkthroughTests: XCTestCase {
 
     func testFirstOpenToOpenAppsToPaidMove() {
         app.launch()
+        let opened = Date.now
         tap("Start")
         tap("Continue")
         XCTAssertTrue(app.staticTexts["It counted all three"].waitForExistence(timeout: 20))
@@ -39,6 +40,8 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Your 6 apps are locked"].waitForExistence(timeout: 5))
         tap("Do 5 push-ups")
         XCTAssertTrue(app.staticTexts["Your apps are open"].waitForExistence(timeout: 20))
+        print("FIRST USE: \(Int(Date.now.timeIntervalSince(opened))) seconds from opening the app to earned minutes")
+        XCTAssertLessThan(Date.now.timeIntervalSince(opened), 120, "a new person gets there within 2 minutes")
         tap("Done")
         XCTAssertTrue(app.staticTexts["Your 6 apps are open"].waitForExistence(timeout: 5))
 
@@ -70,7 +73,7 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// Screens 3, 6, 7, 10 and 14 are drawn by Apple, so they can only be seen on a real iPhone.
-    private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25]
+    private static let screens = [1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 27]
 
     private func open(_ screen: Int, _ extra: [String] = []) async throws {
         app.launchArguments = ["-pretend", "-demo", "\(screen)"] + extra
@@ -101,7 +104,7 @@ final class WalkthroughTests: XCTestCase {
         }
     }
 
-    /// Every sentence twice as long. Shows where a longer language won't fit, and which words can't be translated yet.
+    /// The screens in the languages that are switched off for now.
     private func pictures(in language: String, _ region: String) async throws {
         for screen in Self.screens where ![4, 11].contains(screen) {
             try await open(screen, ["-AppleLanguages", "(\(language))", "-AppleLocale", region])
@@ -112,6 +115,7 @@ final class WalkthroughTests: XCTestCase {
     func testPicturesInPortuguese() async throws { try await pictures(in: "pt-BR", "pt_BR") }
     func testPicturesInJapanese() async throws { try await pictures(in: "ja", "ja_JP") }
 
+    /// Every sentence twice as long. Shows where a longer language won't fit, and which words can't be translated yet.
     func testPicturesWithDoubleLengthWords() async throws {
         for screen in Self.screens where ![4, 11].contains(screen) {
             try await open(screen, ["-NSDoubleLocalizedStrings", "YES"])

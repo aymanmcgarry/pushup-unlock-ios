@@ -10,7 +10,8 @@ private final class FakeScreenTime: ScreenTime {
     private(set) var refreshes = 0, timers = 0
     func ask() async -> Bool { isAllowed = answers; return answers }
     func refreshLocks() { refreshes += 1 }
-    func startTimer() throws { if failsToStart { throw CancellationError() }; timers += 1 }
+    var isTimerRunning = true
+    func startTimer() throws { if failsToStart { throw CancellationError() }; timers += 1; isTimerRunning = true }
 }
 
 @MainActor
@@ -211,6 +212,8 @@ final class FlowTests: XCTestCase {
         let model = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
         XCTAssertTrue(model.isLocked)
         XCTAssertEqual(model.settings.lockedCount, 2)
+        model.finishSet(.earn, move: .pushUps, amount: 10)
+        XCTAssertEqual(defaults.data(forKey: "history.unread"), Data("{\"days\":".utf8), "what couldn't be read is put aside, not written over")
     }
 
     func testAccessTakenAwayAndGivenBack() {
@@ -221,6 +224,57 @@ final class FlowTests: XCTestCase {
         phone.isAllowed = true
         model.permissionChanged()
         XCTAssertTrue(model.isLocked)
+    }
+
+    func testAccessTakenAwayKeepsMinutesAndStartsTheTimerAgain() async {
+        let model = model()
+        model.finishSet(.earn, move: .pushUps, amount: 10)
+        phone.isAllowed = false
+        phone.isTimerRunning = false
+        model.returned()
+        XCTAssertTrue(model.lostAccess)
+        XCTAssertEqual(phone.timers, 1, "no timer without access")
+        phone.answers = false
+        await model.askAgain()
+        XCTAssertEqual(model.stage, .refused)
+        phone.answers = true
+        await model.askAgain()
+        XCTAssertEqual(model.stage, .home)
+        XCTAssertFalse(model.lostAccess)
+        XCTAssertEqual(phone.timers, 2, "or the apps would stay open for good")
+        XCTAssertEqual(store.bank.minutesLeft, 10)
+        model.returned()
+        XCTAssertEqual(phone.timers, 2, "a running timer is left alone")
+    }
+
+    func testASetLeftHalfwayGoesOnFromThere() {
+        let model = model(), now = Date.now
+        model.startSet(.earn)
+        model.counted(.earn, move: .pushUps, count: 7, now: now)
+        let reopened = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        XCTAssertEqual(reopened.start(for: .earn, move: .pushUps, goal: 10, now: now.addingTimeInterval(120)), 7)
+        XCTAssertEqual(reopened.start(for: .test, move: .pushUps, goal: 3, now: now), 0)
+        XCTAssertEqual(reopened.start(for: .earn, move: .pushUps, goal: 10, now: now.addingTimeInterval(700)), 0, "ten minutes later it's a new set")
+        let session = SetSession(move: .pushUps, goal: 10, pushUpGoal: 10, eyes: nil, readsAloud: false, startingAt: 7) { _, _ in }
+        XCTAssertEqual(session.left, 3)
+        reopened.finishSet(.earn, move: .pushUps, amount: 10)
+        XCTAssertEqual(reopened.start(for: .earn, move: .pushUps, goal: 10), 0, "a finished set can't be used twice")
+    }
+
+    func testHistoryCanBeDeletedAndMinutesStay() {
+        let model = model(), program = Program.all[0]
+        model.follow(program)
+        model.finishSet(.earn, move: program.sessions[0].move, amount: 10)
+        model.deleteHistory()
+        XCTAssertTrue(store.history.isEmpty)
+        XCTAssertTrue(store.settings.runs.isEmpty)
+        XCTAssertEqual(store.settings.lockedCount, 3)
+        XCTAssertEqual(store.bank.minutesLeft, 10)
+    }
+
+    func testFeedbackGoesToUsWithTheVersion() {
+        let mail = AppInfo.feedbackURL.absoluteString
+        XCTAssertTrue(mail.hasPrefix("mailto:inquiries@jobcatcherapp.com?subject=Palms%20Down%20"), mail)
     }
 
     func testRefusedCameraFallsBackToTouchAndPushUps() async {

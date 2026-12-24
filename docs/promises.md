@@ -23,6 +23,11 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Count aloud, over music | Phone 10 |
 | Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
+| A set left halfway, by a call or a closed app, goes on from there for 10 minutes | `testASetLeftHalfwayGoesOnFromThere`, `testASetGoesOnWhereItWasLeft`, Phone 17 |
+| Taking Screen Time access away loses nothing, and the timer starts again | `testAccessTakenAwayKeepsMinutesAndStartsTheTimerAgain`, Phone 18 |
+| Counting follows the clock on a slow or warm phone | `testPlankFollowsTheClockOnASlowPhone`, `testCountsWhatAppleSawFromEveryAngle` at 8 pictures a second, Phone 15 and 16 |
+| Your history can be exported and deleted, free, also after the plan ends | `testHistoryAsATable`, `testHistoryCanBeDeletedAndMinutesStay` |
+| An update opens everything an older version saved | `testVersion1OpensWithNothingLost`, `testAMissingOrUnknownPieceNeverErasesTheRest`, `testTheShapeOfSavedDataHasNotChanged` |
 | Your week at a glance | `testWeekEndsToday`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |
 | $4.99 a month, no trial, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
 | It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds` |
@@ -55,3 +60,27 @@ Paid, $4.99 a month: the five other moves and all the programs. Locking and anyt
 | How many push-ups | 10 is chosen already, so it is one tap |
 
 Leaving after choosing apps goes on from there (`testLeavingSetupHalfwayGoesOnFromThere`).
+
+## Why someone comes back next week
+The apps they chose are still locked, so every time they reach for one, the lock brings them back to do a set.
+
+A new person earns their first minutes within 2 minutes of opening the app: 3 test push-ups, two permissions, choosing apps, and one set. `testFirstOpenToOpenAppsToPaidMove` times it in the simulator without Apple's own screens. Phone 14 is the real check.
+
+## When something gets in the way
+| What happens | What the app does |
+|---|---|
+| No internet | Everything works except buying. Paid people stay paid |
+| Phone call or Siri during a set | The count is kept, and the camera and the voice come back |
+| App closed during a set | The count is kept for 10 minutes |
+| App closed after a set | The minutes were saved before the screen changed |
+| Screen Time access taken away | "Your locks are off", with a button to turn them back on. Apps and minutes are kept |
+| Camera access taken away | Push-ups are counted by touch |
+| Phone's timer won't start | Apps stay locked, minutes are kept, and a button tries again |
+| Phone storage full | iOS may refuse to save. What was saved before stays, but the newest set can be lost. Not tested |
+| Saved data can't be read | It is put aside, not written over, and the rest still works |
+| Plan ends | Back to push-ups. History, export and program progress stay |
+
+## Foundations, fixed before the first release
+- Oldest iOS: 26.5, because that is the first version where the lock's button can open the app.
+- Data: only on the phone, in the app group shared by the app and its three add-ons. No server.
+- Saved data carries version 1 (`SavedData.swift`). Every update must pass `SavedDataTests`, which keeps samples of what each version saved.
