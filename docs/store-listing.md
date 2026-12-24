@@ -68,6 +68,8 @@ The recording shows the plan appearing by itself after the first earned minutes.
 
 **Reviewer packet**
 
+- The notes, questions with answers, recording script, privacy and age answers are kept outside this repository. Store pictures: `design/store/make.js`.
+- Run `tools/check_ipa.sh` on the exact file sent to Apple. All four programs must carry the Family Controls permission, and nothing else may link Screen Time.
 - Answers to Apple's spam questions are drafted outside this repository. Check them against the final version first.
 - `testers.md`, kept in the project files and not here, answers "What beta testing did you conduct?" with our own testing. Never claim outside testers we didn't have.
 - In App Store Connect the plan needs all its details, a picture of the paid screen, and its box ticked on this version's page.

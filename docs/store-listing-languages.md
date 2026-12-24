@@ -59,10 +59,10 @@ Términos: https://jobcatcherapp.com/terms
 
 **Picture captions**
 1. Primero lagartijas, luego tus apps
-2. La cámara cuenta por ti
-3. 1 lagartija es 1 minuto
+2. 1 lagartija es 1 minuto
+3. ¿No contó? Te dice por qué
 4. Bloquear apps es gratis
-5. ¿Brazos cansados? Usa las piernas (Todos los ejercicios)
+5. ¿Brazos cansados? Usa las piernas (Con la suscripción mensual)
 
 ## Portuguese (Brazil)
 
@@ -104,10 +104,10 @@ Termos: https://jobcatcherapp.com/terms
 
 **Picture captions**
 1. Primeiro flexões, depois seus apps
-2. A câmera conta por você
-3. 1 flexão vale 1 minuto
+2. 1 flexão vale 1 minuto
+3. Não contou? Ele diz por quê
 4. Bloquear apps é grátis
-5. Braços cansados? Use as pernas (Todos os exercícios)
+5. Braços cansados? Use as pernas (Com a assinatura mensal)
 
 ## Japanese
 
@@ -149,10 +149,10 @@ iOS 26.5以降が必要です。アプリは日本語に対応しています。
 
 **Picture captions**
 1. 腕立て伏せのあとに、アプリ
-2. カメラが回数を数える
-3. 腕立て伏せ1回で1分
+2. 腕立て伏せ1回で1分
+3. 数えないときは理由がわかる
 4. アプリのロックは無料
-5. 腕が疲れたら、脚で（全種目プラン）
+5. 腕が疲れたら、脚で (月額プランで使えます)
 
 ## German (Germany, Austria, Switzerland)
 
@@ -194,10 +194,10 @@ Nutzungsbedingungen: https://jobcatcherapp.com/terms
 
 **Picture captions**
 1. Erst Liegestütze, dann deine Apps
-2. Die Kamera zählt für dich
-3. 1 Liegestütz ist 1 Minute
+2. 1 Liegestütz ist 1 Minute
+3. Nicht gezählt? Sie sagt, warum
 4. Apps sperren ist kostenlos
-5. Arme müde? Nimm die Beine (Alle Übungen)
+5. Arme müde? Nimm die Beine (Mit dem Monatsabo)
 
 ## French (France and Canada)
 
@@ -239,10 +239,10 @@ Conditions : https://jobcatcherapp.com/terms
 
 **Picture captions**
 1. D’abord des pompes, puis tes apps
-2. La caméra compte pour toi
-3. 1 pompe vaut 1 minute
+2. 1 pompe vaut 1 minute
+3. Pas comptée ? Elle dit pourquoi
 4. Bloquer des apps est gratuit
-5. Bras fatigués ? Utilise tes jambes (Tous les exercices)
+5. Bras fatigués ? Utilise tes jambes (Avec l’abonnement mensuel)
 
 Canada needs its own French page in App Store Connect. The text can be the same.
 
@@ -286,10 +286,10 @@ Términos: https://jobcatcherapp.com/terms
 
 **Picture captions**
 1. Primero flexiones, luego tus apps
-2. La cámara cuenta por ti
-3. 1 flexión es 1 minuto
+2. 1 flexión es 1 minuto
+3. ¿No ha contado? Te dice por qué
 4. Bloquear apps es gratis
-5. ¿Brazos cansados? Usa las piernas (Todos los ejercicios)
+5. ¿Brazos cansados? Usa las piernas (Con la suscripción mensual)
 
 ## Italian
 
@@ -331,10 +331,10 @@ Termini: https://jobcatcherapp.com/terms
 
 **Picture captions**
 1. Prima le flessioni, poi le tue app
-2. La fotocamera conta per te
-3. 1 flessione vale 1 minuto
+2. 1 flessione vale 1 minuto
+3. Non contata? Ti dice perché
 4. Bloccare le app è gratis
-5. Braccia stanche? Usa le gambe (Tutti gli esercizi)
+5. Braccia stanche? Usa le gambe (Con l’abbonamento mensile)
 
 ## Korean
 
@@ -376,10 +376,10 @@ iOS 26.5 이상이 필요합니다. 앱은 한국어로 제공되며, 도움말,
 
 **Picture captions**
 1. 푸쉬업 먼저, 앱은 그다음
-2. 카메라가 횟수를 세요
-3. 푸쉬업 1회 = 1분
+2. 푸쉬업 1회 = 1분
+3. 안 세었나요? 이유를 알려줘요
 4. 앱 잠금은 무료
-5. 팔이 지쳤다면 다리로 (모든 운동)
+5. 팔이 지쳤다면 다리로 (월 구독 포함)
 
 ## Chinese (Traditional)
 
@@ -421,7 +421,7 @@ iOS 26.5 이상이 필요합니다. 앱은 한국어로 제공되며, 도움말,
 
 **Picture captions**
 1. 先做伏地挺身，再開 App
-2. 相機替你計數
-3. 1 下伏地挺身換 1 分鐘
-4. 鎖定 App 免費
-5. 手臂痠了？換腿來（全部動作）
+2. 1 下伏地挺身換 1 分鐘
+3. 沒計入？會告訴你原因
+4. 鎖定 App免費
+5. 手臂痠了？換腿來 (需訂閱每月方案)

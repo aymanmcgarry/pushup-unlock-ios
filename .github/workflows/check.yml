@@ -41,6 +41,7 @@ jobs:
           find "$app" -name "*.storekit" | grep . && exit 1
           find "$app" -name "*.lproj" | grep -vE "/(en|Base)\.lproj$" && { echo "A LANGUAGE IS SWITCHED ON"; exit 1; }
           echo "Web addresses inside:"; strings -a "$app/PalmsDown" "$app"/PlugIns/*/* 2>/dev/null | grep -oE "https?://[A-Za-z0-9./_-]+" | sort -u
+          bash tools/check_ipa.sh "$app" --unsigned
           test -f "$app/PrivacyInfo.xcprivacy" && echo "RELEASE CLEAN"
       - name: Test on each phone
         if: success() || failure()
