@@ -1,0 +1,81 @@
+m front 0 elbows 170/171 height 0.116 reads at(0.0)
+m front 1 elbows 164/166 height 0.116 reads at(0.0)
+m front 2 elbows 160/163 height 0.116 reads at(0.0)
+m front 3 elbows 152/151 height 0.112 reads at(0.0)
+m front 4 elbows 138/139 height 0.098 reads otherMove
+m front 5 elbows 111/115 height 0.073 reads at(0.8156783586334994)
+m front 6 elbows 87/91 height 0.056 reads at(1.0)
+m front 7 elbows 80/79 height 0.048 reads at(1.0)
+m front 8 elbows 73/75 height 0.044 reads at(1.0)
+RESULT m front counted 10 of 10
+m turned 0 elbows 172/159 height 0.106 reads at(0.0)
+m turned 1 elbows 172/160 height 0.105 reads at(0.0)
+m turned 2 elbows 170/156 height 0.106 reads at(0.0)
+m turned 3 elbows 173/145 height 0.102 reads at(0.0)
+m turned 4 elbows 165/121 height 0.087 reads otherMove
+m turned 5 elbows 156/100 height 0.065 reads at(0.9868650957806409)
+m turned 6 elbows 118/91 height 0.048 reads at(1.0)
+m turned 7 elbows 131/85 height 0.039 reads at(1.0)
+m turned 8 elbows 118/84 height 0.036 reads at(1.0)
+RESULT m turned counted 10 of 10
+m far 0 elbows 161/159 height 0.079 reads at(0.0)
+m far 1 elbows 161/157 height 0.077 reads at(0.0)
+m far 2 elbows 162/155 height 0.077 reads at(0.0)
+m far 3 elbows 157/147 height 0.073 reads at(0.09612208518088844)
+m far 4 elbows 141/127 height 0.063 reads at(0.5407418525551393)
+m far 5 elbows 111/106 height 0.049 reads at(0.886577393793002)
+m far 6 elbows 86/86 height 0.035 reads at(1.0)
+m far 7 elbows 85/79 height 0.031 reads at(1.0)
+m far 8 elbows 79/74 height 0.028 reads at(1.0)
+RESULT m far counted 10 of 10
+m side 0 elbows 159/179 height 0.099 reads at(0.0)
+m side 1 elbows 159/177 height 0.098 reads at(0.0)
+m side 2 elbows 156/169 height 0.097 reads at(0.0)
+m side 3 elbows 144/162 height 0.089 reads at(0.17260530569723276)
+m side 4 elbows 127/131 height 0.081 reads at(0.4605558550584739)
+m side 5 elbows -/106 height 0.060 reads at(0.893314147081378)
+m side 6 elbows 78/94 height 0.045 reads at(1.0)
+m side 7 elbows 77/83 height 0.040 reads at(1.0)
+m side 8 elbows 79/84 height 0.039 reads at(1.0)
+RESULT m side counted 10 of 10
+f front 0 elbows 168/174 height 0.103 reads at(0.0)
+f front 1 elbows 168/175 height 0.103 reads at(0.0)
+f front 2 elbows 164/164 height 0.101 reads at(0.0)
+f front 3 elbows 154/152 height 0.097 reads at(0.026788042199484056)
+f front 4 elbows 130/138 height 0.086 reads otherMove
+f front 5 elbows 117/112 height 0.072 reads otherMove
+f front 6 elbows 82/84 height 0.044 reads at(1.0)
+f front 7 elbows 94/85 height 0.051 reads at(1.0)
+f front 8 elbows 67/71 height 0.034 reads at(1.0)
+RESULT f front counted 10 of 10
+f turned 0 elbows 176/162 height 0.096 reads at(0.0)
+f turned 1 elbows 175/160 height 0.097 reads at(0.0)
+f turned 2 elbows 175/156 height 0.096 reads at(0.0)
+f turned 3 elbows 178/144 height 0.091 reads at(0.00586769756258397)
+f turned 4 elbows 171/125 height 0.077 reads otherMove
+f turned 5 elbows 154/102 height 0.054 reads at(0.9615112276646346)
+f turned 6 elbows -/87 height 0.029 reads at(1.0)
+f turned 7 elbows 156/76 height 0.030 reads at(1.0)
+f turned 8 elbows 158/75 height 0.025 reads at(1.0)
+RESULT f turned counted 10 of 10
+f far 0 elbows 168/163 height 0.069 reads at(0.0)
+f far 1 elbows 170/163 height 0.070 reads at(0.0)
+f far 2 elbows 168/157 height 0.069 reads at(0.0)
+f far 3 elbows 158/148 height 0.065 reads at(0.0050685153433978405)
+f far 4 elbows 134/128 height 0.054 reads otherMove
+f far 5 elbows 115/130 height 0.046 reads otherMove
+f far 6 elbows 101/90 height 0.031 reads at(1.0)
+f far 7 elbows 104/95 height 0.026 reads at(1.0)
+f far 8 elbows 105/96 height 0.026 reads at(1.0)
+RESULT f far counted 10 of 10
+f side 0 elbows 154/170 height 0.087 reads at(0.0)
+f side 1 elbows 147/168 height 0.086 reads at(0.0)
+f side 2 elbows 137/162 height 0.084 reads at(0.0)
+f side 3 elbows 123/151 height 0.080 reads at(0.10517215395857132)
+f side 4 elbows 123/129 height 0.069 reads at(0.5500188065594896)
+f side 5 elbows 121/114 height 0.046 reads at(0.7597921098663032)
+f side 6 elbows -/97 height 0.033 reads at(1.0)
+f side 7 elbows -/88 height 0.026 reads at(1.0)
+f side 8 elbows -/81 height 0.022 reads at(1.0)
+RESULT f side counted 10 of 10
+ALL RIGHT
