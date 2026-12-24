@@ -14,7 +14,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 - Locking apps is always free. Only extra exercises are paid (App Store rule 4.10 forbids charging for Screen Time tools).
 - No server, account, tracking, ads or outside packages. Camera frames are never saved or sent.
 - iOS 26.5 or later, because the lock screen button opens the app with `ShieldActionResponse.openParentalControlsApp`.
-- Mac builds run by hand only, on GitHub's free minutes, which all the owner's apps share.
+- Mac builds run by hand only. They stay on `macos-26`, because the lock's button needs the iOS 26.5 SDK, which `macos-15` lacks.
 
 ## How the code is laid out
 - `Core/` the rules: counting, minutes, the lock's words, history. Test on any computer: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`

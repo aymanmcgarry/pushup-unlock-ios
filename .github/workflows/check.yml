@@ -1,4 +1,4 @@
-# Started by hand only. Mac minutes are free up to a monthly limit shared by all the apps.
+# Started by hand only. All the apps share five Mac jobs at a time.
 name: Check
 on:
   workflow_dispatch:
