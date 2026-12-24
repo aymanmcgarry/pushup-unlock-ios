@@ -6,7 +6,7 @@
 - **What sets it apart, for Apple's spam check:** the camera counts six different moves on the phone itself, minutes only run while a locked app is used, and locking is free. Icon, pictures and description must show it
 - **Category:** Productivity. Second: Health & Fitness
 - **Keywords (100 max):** pushup,block,apps,blocker,exercise,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
-- **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again 4 weeks before launch
+- **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again when the fresh-eyes review passes, before the first submission
 - **Subscription:** All Moves, $4.99 a month, no trial. ID `app.palmsdown.allmoves.monthly`. Turn on the billing grace period (16 days) in App Store Connect
 - **Plan name (30 max):** All Moves
 - **Plan description (45 max):** 5 more moves and a new program every month
@@ -58,7 +58,7 @@ The recording shows the plan appearing by itself after the first earned minutes.
 
 **Countries and languages**
 
-- Launch: separate US, UK, Australia and Canada pages, each with its own search words from that country's App Store.
+- Launch: separate US, UK, Australia and Canada pages, each with its own search words. Drafts: `store-listing-uk-au-ca.md`.
 - Nine more languages are translated but left out of version 1. Four go live in the first update after 4 weeks of English results, if the English page gets downloads, and five in the next. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
 - Captions, in bold with the key word larger or underlined: 1 Push-ups first, then your apps. 2 The camera counts for you. 3 One push-up is one minute. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
 - Apple's picture order: the first one shows an app being locked, with about five words.
