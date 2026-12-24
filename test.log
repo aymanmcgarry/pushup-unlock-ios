@@ -1,0 +1,401 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project LockIn.xcodeproj -scheme LockIn -destination id=B477E476-7088-446C-94C4-6706EFC1A6A1 -derivedDataPath build -resultBundlePath out.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/out.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:B477E476-7088-446C-94C4-6706EFC1A6A1, OS:26.2, name:test }
+{ platform:iOS Simulator, arch:x86_64, id:B477E476-7088-446C-94C4-6706EFC1A6A1, OS:26.2, name:test }
+2026-12-24 09:11:59.419347+0000 LockIn[3897:18359] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-24 09:11:59.420745+0000 LockIn[3897:18359] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-24 09:11:59.681237+0000 LockIn[3897:19593] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 09:11:59.746115+0000 LockIn[3897:19598] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-24 09:12:00.496.
+Test Suite 'LockInTests.xctest' started at 2026-12-24 09:12:00.496.
+Test Suite 'FlowTests' started at 2026-12-24 09:12:00.497.
+Test Case '-[LockInTests.FlowTests testAnOldTapIsForgotten]' started.
+Test Case '-[LockInTests.FlowTests testAnOldTapIsForgotten]' passed (0.009 seconds).
+Test Case '-[LockInTests.FlowTests testASetOpensTheAppsAndIsRemembered]' started.
+Test Case '-[LockInTests.FlowTests testASetOpensTheAppsAndIsRemembered]' passed (0.021 seconds).
+Test Case '-[LockInTests.FlowTests testMinutesAreKeptWhenTheTimerWontStart]' started.
+Test Case '-[LockInTests.FlowTests testMinutesAreKeptWhenTheTimerWontStart]' passed (0.008 seconds).
+Test Case '-[LockInTests.FlowTests testMinutesUsedWhileAwayAreSeenOnReturn]' started.
+Test Case '-[LockInTests.FlowTests testMinutesUsedWhileAwayAreSeenOnReturn]' passed (0.006 seconds).
+Test Case '-[LockInTests.FlowTests testPausingCostsASetAndEarnsNothing]' started.
+Test Case '-[LockInTests.FlowTests testPausingCostsASetAndEarnsNothing]' passed (0.004 seconds).
+Test Case '-[LockInTests.FlowTests testRefundPutsPeopleBackOnPushUps]' started.
+Test Case '-[LockInTests.FlowTests testRefundPutsPeopleBackOnPushUps]' passed (0.003 seconds).
+Test Case '-[LockInTests.FlowTests testScreenTimeRefusedStillCounts]' started.
+Test Case '-[LockInTests.FlowTests testScreenTimeRefusedStillCounts]' passed (0.017 seconds).
+Test Case '-[LockInTests.FlowTests testTheLocksButtonGoesStraightToCounting]' started.
+Test Case '-[LockInTests.FlowTests testTheLocksButtonGoesStraightToCounting]' passed (0.003 seconds).
+Test Suite 'FlowTests' passed at 2026-12-24 09:12:00.570.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.071 (0.073) seconds
+Test Suite 'PurchaseTests' started at 2026-12-24 09:12:00.570.
+Test Case '-[LockInTests.PurchaseTests testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack]' started.
+Test Case '-[LockInTests.PurchaseTests testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack]' passed (1.960 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-24 09:12:02.531.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.960 (1.960) seconds
+Test Suite 'LockInTests.xctest' passed at 2026-12-24 09:12:02.531.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.031 (2.034) seconds
+Test Suite 'All tests' passed at 2026-12-24 09:12:02.531.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.031 (2.035) seconds
+2026-12-24 09:12:04.239518+0000 LockInUITests-Runner[4344:20105] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-24 09:12:09.198.
+Test Suite 'LockInUITests.xctest' started at 2026-12-24 09:12:09.199.
+Test Suite 'WalkthroughTests' started at 2026-12-24 09:12:09.199.
+Test Case '-[LockInUITests.WalkthroughTests testFirstOpenToOpenAppsToPaidMove]' started.
+    t =     0.00s Start Test at 2026-12-24 09:12:09.200
+    t =     0.24s Set Up
+    t =     0.26s Open app.lockinpushups.ios
+    t =     0.26s     Launch app.lockinpushups.ios
+2026-12-24 09:12:12.348 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:12:12.348 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.78s         Setting up automation session
+    t =     4.84s         Wait for app.lockinpushups.ios to idle
+    t =     6.10s Waiting 10.0s for "Start" Button to exist
+    t =     7.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Start" Button`
+    t =     7.29s         Checking existence of `"Start" Button`
+    t =     8.22s Tap "Start" Button
+    t =     8.22s     Wait for app.lockinpushups.ios to idle
+    t =     8.39s     Find the "Start" Button
+    t =     8.86s     Check for interrupting elements affecting "Start" Button
+    t =     9.11s     Synthesize event
+    t =     9.75s     Wait for app.lockinpushups.ios to idle
+    t =    10.05s Waiting 10.0s for "Turn on the camera" Button to exist
+    t =    11.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Turn on the camera" Button`
+    t =    11.07s         Checking existence of `"Turn on the camera" Button`
+    t =    11.47s Tap "Turn on the camera" Button
+    t =    11.47s     Wait for app.lockinpushups.ios to idle
+    t =    11.47s     Find the "Turn on the camera" Button
+    t =    11.57s     Check for interrupting elements affecting "Turn on the camera" Button
+    t =    11.67s         Wait for com.apple.springboard to idle
+    t =    11.76s     Synthesize event
+    t =    12.05s     Wait for app.lockinpushups.ios to idle
+    t =    12.12s Waiting 20.0s for "Choose apps" Button to exist
+    t =    13.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose apps" Button`
+    t =    13.17s         Checking existence of `"Choose apps" Button`
+    t =    13.19s         Capturing element debug description
+    t =    14.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose apps" Button`
+    t =    14.19s         Checking existence of `"Choose apps" Button`
+    t =    15.34s         Capturing element debug description
+    t =    16.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose apps" Button`
+    t =    16.19s         Checking existence of `"Choose apps" Button`
+    t =    17.36s         Capturing element debug description
+    t =    18.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose apps" Button`
+    t =    18.15s         Checking existence of `"Choose apps" Button`
+    t =    19.44s         Capturing element debug description
+    t =    20.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose apps" Button`
+    t =    20.23s         Checking existence of `"Choose apps" Button`
+    t =    20.95s Tap "Choose apps" Button
+    t =    20.95s     Wait for app.lockinpushups.ios to idle
+    t =    21.11s     Find the "Choose apps" Button
+    t =    22.09s     Check for interrupting elements affecting "Choose apps" Button
+    t =    24.43s     Synthesize event
+    t =    25.62s     Wait for app.lockinpushups.ios to idle
+    t =    25.63s Waiting 10.0s for "5" Button to exist
+    t =    26.67s     Checking `Expect predicate `existsNoRetry == 1` for object "5" Button`
+    t =    26.67s         Checking existence of `"5" Button`
+    t =    28.14s Tap "5" Button
+    t =    28.14s     Wait for app.lockinpushups.ios to idle
+    t =    28.14s     Find the "5" Button
+    t =    28.84s     Check for interrupting elements affecting "5" Button
+    t =    28.91s     Synthesize event
+    t =    29.26s     Wait for app.lockinpushups.ios to idle
+    t =    29.26s Waiting 10.0s for "Lock my apps" Button to exist
+    t =    30.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock my apps" Button`
+    t =    30.33s         Checking existence of `"Lock my apps" Button`
+    t =    30.68s Tap "Lock my apps" Button
+    t =    30.68s     Wait for app.lockinpushups.ios to idle
+    t =    30.68s     Find the "Lock my apps" Button
+    t =    30.73s     Check for interrupting elements affecting "Lock my apps" Button
+    t =    30.80s     Synthesize event
+    t =    31.12s     Wait for app.lockinpushups.ios to idle
+    t =    31.13s Waiting 5.0s for "Your 6 apps are locked" StaticText to exist
+    t =    32.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your 6 apps are locked" StaticText`
+    t =    32.16s         Checking existence of `"Your 6 apps are locked" StaticText`
+    t =    32.22s Waiting 10.0s for "Do 5 push-ups" Button to exist
+    t =    33.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Do 5 push-ups" Button`
+    t =    33.25s         Checking existence of `"Do 5 push-ups" Button`
+    t =    33.28s Tap "Do 5 push-ups" Button
+    t =    33.28s     Wait for app.lockinpushups.ios to idle
+    t =    33.29s     Find the "Do 5 push-ups" Button
+    t =    33.33s     Check for interrupting elements affecting "Do 5 push-ups" Button
+    t =    33.63s     Synthesize event
+    t =    33.99s     Wait for app.lockinpushups.ios to idle
+    t =    34.00s Waiting 20.0s for "Your apps are open" StaticText to exist
+    t =    35.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Your apps are open" StaticText`
+    t =    35.03s         Checking existence of `"Your apps are open" StaticText`
+    t =    35.05s         Capturing element debug description
+    t =    36.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Your apps are open" StaticText`
+    t =    36.07s         Checking existence of `"Your apps are open" StaticText`
+    t =    36.09s         Capturing element debug description
+    t =    37.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Your apps are open" StaticText`
+    t =    37.01s         Checking existence of `"Your apps are open" StaticText`
+    t =    37.02s         Capturing element debug description
+    t =    38.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Your apps are open" StaticText`
+    t =    38.04s         Checking existence of `"Your apps are open" StaticText`
+    t =    38.05s         Capturing element debug description
+    t =    39.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Your apps are open" StaticText`
+    t =    39.07s         Checking existence of `"Your apps are open" StaticText`
+    t =    39.30s         Capturing element debug description
+    t =    40.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Your apps are open" StaticText`
+    t =    40.00s         Checking existence of `"Your apps are open" StaticText`
+    t =    40.05s Waiting 10.0s for "Done" Button to exist
+    t =    41.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    41.07s         Checking existence of `"Done" Button`
+    t =    41.09s Tap "Done" Button
+    t =    41.09s     Wait for app.lockinpushups.ios to idle
+    t =    41.09s     Find the "Done" Button
+    t =    41.11s     Check for interrupting elements affecting "Done" Button
+    t =    41.13s     Synthesize event
+    t =    41.44s     Wait for app.lockinpushups.ios to idle
+    t =    41.45s Waiting 5.0s for "Your 6 apps are open" StaticText to exist
+    t =    42.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Your 6 apps are open" StaticText`
+    t =    42.46s         Checking existence of `"Your 6 apps are open" StaticText`
+    t =    42.48s Waiting 10.0s for "Moves" Button to exist
+    t =    43.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Moves" Button`
+    t =    43.52s         Checking existence of `"Moves" Button`
+    t =    43.55s Tap "Moves" Button
+    t =    43.55s     Wait for app.lockinpushups.ios to idle
+    t =    43.55s     Find the "Moves" Button
+    t =    43.56s     Check for interrupting elements affecting "Moves" Button
+    t =    43.59s     Synthesize event
+    t =    43.89s     Wait for app.lockinpushups.ios to idle
+    t =    44.27s Waiting 10.0s for "move-squats" Button to exist
+    t =    45.30s     Checking `Expect predicate `existsNoRetry == 1` for object "move-squats" Button`
+    t =    45.31s         Checking existence of `"move-squats" Button`
+    t =    45.36s Tap "move-squats" Button
+    t =    45.36s     Wait for app.lockinpushups.ios to idle
+    t =    45.37s     Find the "move-squats" Button
+    t =    45.41s     Check for interrupting elements affecting "move-squats" Button
+    t =    45.45s     Synthesize event
+    t =    45.77s     Wait for app.lockinpushups.ios to idle
+    t =    46.17s Waiting 10.0s for "Unlock five moves for $14.99" Button to exist
+    t =    47.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Unlock five moves for $14.99" Button`
+    t =    47.20s         Checking existence of `"Unlock five moves for $14.99" Button`
+    t =    47.27s Waiting 10.0s for "buy" Button to exist
+    t =    48.29s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    48.29s         Checking existence of `"buy" Button`
+    t =    48.32s Tap "buy" Button
+    t =    48.32s     Wait for app.lockinpushups.ios to idle
+    t =    48.32s     Find the "buy" Button
+    t =    48.34s     Check for interrupting elements affecting "buy" Button
+    t =    48.38s     Synthesize event
+    t =    48.69s     Wait for app.lockinpushups.ios to idle
+    t =    48.69s Waiting 15.0s for "All six moves are yours." StaticText to exist
+    t =    49.72s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    49.72s         Checking existence of `"All six moves are yours." StaticText`
+    t =    49.77s         Capturing element debug description
+    t =    50.70s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    50.70s         Checking existence of `"All six moves are yours." StaticText`
+    t =    50.75s         Capturing element debug description
+    t =    51.74s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    51.74s         Checking existence of `"All six moves are yours." StaticText`
+    t =    51.80s         Capturing element debug description
+    t =    52.73s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    52.73s         Checking existence of `"All six moves are yours." StaticText`
+    t =    52.81s         Capturing element debug description
+    t =    53.75s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    53.76s         Checking existence of `"All six moves are yours." StaticText`
+    t =    53.85s         Capturing element debug description
+    t =    54.75s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    54.75s         Checking existence of `"All six moves are yours." StaticText`
+    t =    54.84s         Capturing element debug description
+    t =    55.76s     Checking `Expect predicate `existsNoRetry == 1` for object "All six moves are yours." StaticText`
+    t =    55.77s         Checking existence of `"All six moves are yours." StaticText`
+    t =    55.89s Find the "move-squats" Button
+    t =    56.28s Added attachment named 'bought'
+    t =    56.29s Tear Down
+Test Case '-[LockInUITests.WalkthroughTests testFirstOpenToOpenAppsToPaidMove]' passed (56.677 seconds).
+Test Case '-[LockInUITests.WalkthroughTests testPicturesOfEveryScreen]' started.
+    t =     0.00s Start Test at 2026-12-24 09:13:05.878
+    t =     0.07s Set Up
+    t =     0.09s Open app.lockinpushups.ios
+    t =     0.09s     Launch app.lockinpushups.ios
+    t =     0.09s         Terminate app.lockinpushups.ios:5125
+2026-12-24 09:13:06.984 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:06.985 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.61s         Setting up automation session
+    t =     2.99s         Wait for app.lockinpushups.ios to idle
+    t =     5.69s Open app.lockinpushups.ios
+    t =     5.69s     Launch app.lockinpushups.ios
+    t =     5.69s         Terminate app.lockinpushups.ios:6472
+2026-12-24 09:13:12.634 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:12.634 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.12s         Setting up automation session
+    t =     8.39s         Wait for app.lockinpushups.ios to idle
+    t =    11.16s Open app.lockinpushups.ios
+    t =    11.16s     Launch app.lockinpushups.ios
+    t =    11.16s         Terminate app.lockinpushups.ios:6737
+2026-12-24 09:13:18.138 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:18.138 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.47s         Setting up automation session
+    t =    13.89s         Wait for app.lockinpushups.ios to idle
+    t =    20.40s Open app.lockinpushups.ios
+    t =    20.40s     Launch app.lockinpushups.ios
+    t =    20.41s         Terminate app.lockinpushups.ios:7177
+2026-12-24 09:13:27.311 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:27.311 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    21.64s         Setting up automation session
+    t =    23.06s         Wait for app.lockinpushups.ios to idle
+    t =    25.80s Open app.lockinpushups.ios
+    t =    25.80s     Launch app.lockinpushups.ios
+    t =    25.80s         Terminate app.lockinpushups.ios:7557
+2026-12-24 09:13:32.768 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:32.768 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    27.11s         Setting up automation session
+    t =    28.70s         Wait for app.lockinpushups.ios to idle
+    t =    31.47s Open app.lockinpushups.ios
+    t =    31.47s     Launch app.lockinpushups.ios
+    t =    31.47s         Terminate app.lockinpushups.ios:8034
+2026-12-24 09:13:38.371 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:38.371 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    32.71s         Setting up automation session
+    t =    34.24s         Wait for app.lockinpushups.ios to idle
+    t =    37.07s Open app.lockinpushups.ios
+    t =    37.07s     Launch app.lockinpushups.ios
+    t =    37.07s         Terminate app.lockinpushups.ios:8217
+2026-12-24 09:13:44.016 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:44.016 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    38.79s         Setting up automation session
+    t =    40.31s         Wait for app.lockinpushups.ios to idle
+    t =    50.66s Open app.lockinpushups.ios
+    t =    50.66s     Launch app.lockinpushups.ios
+    t =    50.66s         Terminate app.lockinpushups.ios:8247
+2026-12-24 09:13:57.611 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:13:57.611 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    52.16s         Setting up automation session
+    t =    53.53s         Wait for app.lockinpushups.ios to idle
+    t =    56.26s Open app.lockinpushups.ios
+    t =    56.26s     Launch app.lockinpushups.ios
+    t =    56.26s         Terminate app.lockinpushups.ios:8937
+2026-12-24 09:14:03.237 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:03.237 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    57.73s         Setting up automation session
+    t =    58.91s         Wait for app.lockinpushups.ios to idle
+    t =    61.70s Open app.lockinpushups.ios
+    t =    61.70s     Launch app.lockinpushups.ios
+    t =    61.70s         Terminate app.lockinpushups.ios:8954
+2026-12-24 09:14:08.595 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:08.595 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    62.93s         Setting up automation session
+    t =    64.55s         Wait for app.lockinpushups.ios to idle
+    t =    67.37s Open app.lockinpushups.ios
+    t =    67.37s     Launch app.lockinpushups.ios
+    t =    67.37s         Terminate app.lockinpushups.ios:9411
+2026-12-24 09:14:14.329 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:14.329 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    68.67s         Setting up automation session
+    t =    69.83s         Wait for app.lockinpushups.ios to idle
+    t =    72.52s Open app.lockinpushups.ios
+    t =    72.52s     Launch app.lockinpushups.ios
+    t =    72.52s         Terminate app.lockinpushups.ios:9630
+2026-12-24 09:14:19.416 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:19.416 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    73.75s         Setting up automation session
+    t =    74.78s         Wait for app.lockinpushups.ios to idle
+    t =    79.33s Open app.lockinpushups.ios
+    t =    79.33s     Launch app.lockinpushups.ios
+    t =    79.34s         Terminate app.lockinpushups.ios:9649
+2026-12-24 09:14:26.287 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:26.287 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    80.62s         Setting up automation session
+    t =    81.75s         Wait for app.lockinpushups.ios to idle
+    t =    84.44s Open app.lockinpushups.ios
+    t =    84.44s     Launch app.lockinpushups.ios
+    t =    84.44s         Terminate app.lockinpushups.ios:10330
+2026-12-24 09:14:31.372 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:31.372 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    85.70s         Setting up automation session
+    t =    86.96s         Wait for app.lockinpushups.ios to idle
+    t =    89.82s Open app.lockinpushups.ios
+    t =    89.82s     Launch app.lockinpushups.ios
+    t =    89.82s         Terminate app.lockinpushups.ios:10578
+2026-12-24 09:14:36.792 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:36.792 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    91.13s         Setting up automation session
+    t =    92.22s         Wait for app.lockinpushups.ios to idle
+    t =    94.94s Tap "Nose here" Button
+    t =    94.94s     Wait for app.lockinpushups.ios to idle
+    t =    94.94s     Find the "Nose here" Button
+    t =    94.99s     Check for interrupting elements affecting "Nose here" Button
+    t =    95.01s     Synthesize event
+    t =    95.32s     Wait for app.lockinpushups.ios to idle
+    t =    95.85s Tap "Nose here" Button
+    t =    95.85s     Wait for app.lockinpushups.ios to idle
+    t =    95.86s     Find the "Nose here" Button
+    t =    95.87s     Check for interrupting elements affecting "Nose here" Button
+    t =    95.89s     Synthesize event
+    t =    96.18s     Wait for app.lockinpushups.ios to idle
+    t =    96.70s Tap "Nose here" Button
+    t =    96.70s     Wait for app.lockinpushups.ios to idle
+    t =    96.71s     Find the "Nose here" Button
+    t =    96.72s     Check for interrupting elements affecting "Nose here" Button
+    t =    96.74s     Synthesize event
+    t =    97.04s     Wait for app.lockinpushups.ios to idle
+    t =    97.56s Tap "Nose here" Button
+    t =    97.56s     Wait for app.lockinpushups.ios to idle
+    t =    97.57s     Find the "Nose here" Button
+    t =    97.58s     Check for interrupting elements affecting "Nose here" Button
+    t =    97.61s     Synthesize event
+    t =    97.90s     Wait for app.lockinpushups.ios to idle
+    t =    98.54s Open app.lockinpushups.ios
+    t =    98.54s     Launch app.lockinpushups.ios
+    t =    98.54s         Terminate app.lockinpushups.ios:11403
+2026-12-24 09:14:45.437 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:45.437 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    99.77s         Setting up automation session
+    t =   100.70s         Wait for app.lockinpushups.ios to idle
+    t =   110.82s Open app.lockinpushups.ios
+    t =   110.82s     Launch app.lockinpushups.ios
+    t =   110.82s         Terminate app.lockinpushups.ios:11438
+2026-12-24 09:14:57.717 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:14:57.717 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   112.05s         Setting up automation session
+    t =   113.10s         Wait for app.lockinpushups.ios to idle
+    t =   115.77s Open app.lockinpushups.ios
+    t =   115.77s     Launch app.lockinpushups.ios
+    t =   115.77s         Terminate app.lockinpushups.ios:12121
+2026-12-24 09:15:02.691 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:15:02.691 xcodebuild[3198:14166] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   117.03s         Setting up automation session
+    t =   117.92s         Wait for app.lockinpushups.ios to idle
+    t =   121.38s Added attachment named 'screen-01'
+    t =   121.38s Added attachment named 'screen-02'
+    t =   121.38s Added attachment named 'screen-04'
+    t =   121.38s Added attachment named 'screen-05'
+    t =   121.38s Added attachment named 'screen-08'
+    t =   121.38s Added attachment named 'screen-09'
+    t =   121.38s Added attachment named 'screen-11'
+    t =   121.38s Added attachment named 'screen-12'
+    t =   121.38s Added attachment named 'screen-13'
+    t =   121.38s Added attachment named 'screen-15'
+    t =   121.38s Added attachment named 'screen-16'
+    t =   121.38s Added attachment named 'screen-17'
+    t =   121.38s Added attachment named 'screen-19'
+    t =   121.38s Added attachment named 'screen-20'
+    t =   121.39s Added attachment named 'screen-21'
+    t =   121.39s Added attachment named 'screen-22'
+    t =   121.39s Added attachment named 'screen-23'
+    t =   121.39s Added attachment named 'screen-18'
+    t =   121.39s Tear Down
+Test Case '-[LockInUITests.WalkthroughTests testPicturesOfEveryScreen]' passed (121.682 seconds).
+Test Suite 'WalkthroughTests' passed at 2026-12-24 09:15:07.560.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 178.360 (178.361) seconds
+Test Suite 'LockInUITests.xctest' passed at 2026-12-24 09:15:07.561.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 178.360 (178.362) seconds
+Test Suite 'All tests' passed at 2026-12-24 09:15:07.562.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 178.360 (178.363) seconds
+2026-12-24 09:15:24.236 xcodebuild[3198:14166] [MT] IDETestOperationsObserverDebug: 263.460 elapsed -- Testing started completed.
+2026-12-24 09:15:24.236 xcodebuild[3198:14166] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 09:15:24.236 xcodebuild[3198:14166] [MT] IDETestOperationsObserverDebug: 263.460 sec, +263.460 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/out.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
