@@ -20,7 +20,7 @@ struct MovesScreen: View {
             PayScreen { model.choose(move) }.foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         #if DEBUG
-        .onAppear { if ProcessInfo.processInfo.arguments.suffix(2) == ["-demo", "17"] { wanted = .squats } }
+        .onAppear { if UserDefaults.standard.integer(forKey: "demo") == 17 { wanted = .squats } }
         #endif
     }
 
