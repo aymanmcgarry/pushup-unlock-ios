@@ -33,7 +33,7 @@ struct PayScreen: View {
             Note("Five more moves, and a 4-week program that picks the move for you. An app update brings a new program every month. Locking and push-ups stay free.").padding(.top, 10)
         } buttons: {
             Button(buttonText) { Task { await buy() } }.buttonStyle(MainButton(fill: .white)).disabled(isBusy || purchases.shelf == .loading).opacity(isBusy ? 0.6 : 1).accessibilityIdentifier("buy")
-            Text("Renews automatically every month until you cancel").font(.lexend(14)).foregroundStyle(Style.soft).padding(.top, 6)
+            Text("Renews automatically every month until you cancel").multilineTextAlignment(.center).font(.lexend(14)).foregroundStyle(Style.soft).padding(.top, 6)
             HStack {
                 Button { dismiss() } label: { small("Not now") }
                 Spacer()

@@ -23,6 +23,13 @@ final class WalkthroughTests: PretendAppCase {
         tap("move-squats")
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 10))
         tap("buy")
+        // On a phone that was just made, Apple's test store sometimes can't sign its first sale. The app must say so, and buying again must work.
+        if app.alerts.staticTexts["Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute."].waitForExistence(timeout: 5) {
+            print("UNSIGNED SALE, buying again")
+            app.alerts.buttons["OK"].tap()
+            store.clearTransactions()
+            tap("buy")
+        }
         XCTAssertTrue(app.staticTexts["All six moves are open."].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["move-squats"].isSelected)
         keep("bought")
@@ -38,8 +45,9 @@ final class WalkthroughTests: PretendAppCase {
         keep("following")
     }
 
-    func testLockHoursCostASetAndAreSaved() async throws {
-        try await open(9)
+    func testLockHoursCostASetAndAreSaved() {
+        app.launchArguments = ["-pretend", "-demo", "9"]
+        app.launch()
         tap("Settings")
         tap("hours")
         tap("Set times")
@@ -113,6 +121,8 @@ final class WalkthroughTests: PretendAppCase {
         for screen in Self.screens {
             try await open(screen)
             try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { issue in
+                // A button that is off is dim on purpose.
+                if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
                 // The big count is drawn with tight edges, and nothing of it is cut off.
                 if issue.auditType == .textClipped, screen == 21, issue.element?.label.hasSuffix("push-ups") == true { return true }
                 problems.append("screen \(screen): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")

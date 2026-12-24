@@ -450,13 +450,12 @@ final class PurchaseTests: XCTestCase {
         try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
         guard case .failed = await shop.buy() else { return XCTFail("a failed payment must say so") }
         XCTAssertFalse(shop.isPaid)
+        // Taking the pretend failure away isn't enough: Apple's test store goes on refusing until it is started afresh.
         try await store.setSimulatedError(nil, forAPI: .purchase)
-        // The test store keeps failing for a moment after it is told to stop.
-        var result = await shop.buy()
-        for _ in 0..<8 where result != .bought {
-            try await Task.sleep(for: .milliseconds(500))
-            result = await shop.buy()
-        }
+        store = try SKTestSession(configurationFileNamed: "PalmsDown")
+        store.resetToDefaultState()
+        store.disableDialogs = true
+        let result = await shop.buy()
         XCTAssertEqual(result, .bought, "trying again must work")
     }
 
