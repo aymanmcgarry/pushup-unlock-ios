@@ -1,7 +1,7 @@
 import StoreKit
 import StoreKitTest
 import XCTest
-@testable import LockIn
+@testable import PalmsDown
 
 @MainActor
 private final class FakeScreenTime: ScreenTime {
@@ -118,7 +118,7 @@ final class FlowTests: XCTestCase {
 @MainActor
 final class PurchaseTests: XCTestCase {
     func testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack() async throws {
-        let store = try SKTestSession(configurationFileNamed: "LockIn")
+        let store = try SKTestSession(configurationFileNamed: "PalmsDown")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true

@@ -8,7 +8,7 @@ final class WalkthroughTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "LockIn")
+        store = try SKTestSession(configurationFileNamed: "PalmsDown")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
@@ -60,7 +60,7 @@ final class WalkthroughTests: XCTestCase {
             if screen == 21 { for _ in 0..<4 { app.buttons["Nose here"].tap(); try await Task.sleep(for: .seconds(0.5)) } }
             keep(String(format: "screen-%02d", screen))
         }
-        try await store.buyProduct(identifier: "app.lockinpushups.moves")
+        try await store.buyProduct(identifier: "app.palmsdown.moves")
         app.launchArguments = ["-pretend", "-demo", "18"]
         app.launch()
         try await Task.sleep(for: .seconds(2))

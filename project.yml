@@ -1,7 +1,7 @@
 # The Xcode project is made from this file: `xcodegen generate`
-name: LockIn
+name: PalmsDown
 options:
-  bundleIdPrefix: app.lockinpushups
+  bundleIdPrefix: app.palmsdown
   deploymentTarget: { iOS: "26.5" }
   createIntermediateGroups: true
 settings:
@@ -16,7 +16,7 @@ settings:
     # The released app needs 26.5, where the lock's button can open the app.
     Debug: { IPHONEOS_DEPLOYMENT_TARGET: "26.2" }
 targets:
-  LockIn:
+  PalmsDown:
     type: application
     platform: iOS
     sources: [App, Shared, Core/Sources]
@@ -26,18 +26,18 @@ targets:
       - target: ShieldFace
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.lockinpushups.ios
+        PRODUCT_BUNDLE_IDENTIFIER: app.palmsdown.ios
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
     entitlements: &rights
-      path: Shared/LockIn.entitlements
+      path: Shared/PalmsDown.entitlements
       properties:
         com.apple.developer.family-controls: true
-        com.apple.security.application-groups: [group.app.lockinpushups]
+        com.apple.security.application-groups: [group.app.palmsdown]
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Lock In
+        CFBundleDisplayName: Palms Down
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.healthcare-fitness
@@ -53,12 +53,12 @@ targets:
     type: app-extension
     platform: iOS
     sources: [Extensions/Monitor, Shared, Core/Sources]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.lockinpushups.ios.monitor } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.palmsdown.ios.monitor } }
     entitlements: *rights
     info:
       path: Extensions/Monitor/Info.plist
       properties:
-        CFBundleDisplayName: Lock In
+        CFBundleDisplayName: Palms Down
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -68,12 +68,12 @@ targets:
     type: app-extension
     platform: iOS
     sources: [Extensions/ShieldAction, Shared, Core/Sources]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.lockinpushups.ios.shieldaction, PRODUCT_MODULE_NAME: LockButtons } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.palmsdown.ios.shieldaction, PRODUCT_MODULE_NAME: LockButtons } }
     entitlements: *rights
     info:
       path: Extensions/ShieldAction/Info.plist
       properties:
-        CFBundleDisplayName: Lock In
+        CFBundleDisplayName: Palms Down
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -83,31 +83,31 @@ targets:
     type: app-extension
     platform: iOS
     sources: [Extensions/ShieldFace, Shared, Core/Sources]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.lockinpushups.ios.shieldface, PRODUCT_MODULE_NAME: LockLook } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.palmsdown.ios.shieldface, PRODUCT_MODULE_NAME: LockLook } }
     entitlements: *rights
     info:
       path: Extensions/ShieldFace/Info.plist
       properties:
-        CFBundleDisplayName: Lock In
+        CFBundleDisplayName: Palms Down
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).LockFaceSource
-  LockInTests:
+  PalmsDownTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests, { path: LockIn.storekit, buildPhase: resources }]
-    dependencies: [{ target: LockIn }]
+    sources: [Tests, { path: PalmsDown.storekit, buildPhase: resources }]
+    dependencies: [{ target: PalmsDown }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
-  LockInUITests:
+  PalmsDownUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests, { path: LockIn.storekit, buildPhase: resources }]
-    dependencies: [{ target: LockIn }]
+    sources: [UITests, { path: PalmsDown.storekit, buildPhase: resources }]
+    dependencies: [{ target: PalmsDown }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:
-  LockIn:
-    build: { targets: { LockIn: all, LockInTests: [test], LockInUITests: [test] } }
-    run: { storeKitConfiguration: LockIn.storekit }
-    test: { targets: [LockInTests, LockInUITests] }
+  PalmsDown:
+    build: { targets: { PalmsDown: all, PalmsDownTests: [test], PalmsDownUITests: [test] } }
+    run: { storeKitConfiguration: PalmsDown.storekit }
+    test: { targets: [PalmsDownTests, PalmsDownUITests] }

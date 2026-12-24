@@ -1,5 +1,5 @@
 import XCTest
-@testable import LockInCore
+@testable import PalmsDownCore
 
 /// Bodies drawn from numbers, so the counting rules can be checked without a camera.
 private enum Body {

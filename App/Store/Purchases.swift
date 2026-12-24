@@ -8,7 +8,7 @@ final class Purchases {
     enum Shelf { case loading, ready, failed }
     enum Outcome: Equatable { case bought, cancelled, waiting, failed(String) }
 
-    nonisolated static let movesID = "app.lockinpushups.moves"
+    nonisolated static let movesID = "app.palmsdown.moves"
 
     private(set) var isPaid = false
     private(set) var moves: Product?

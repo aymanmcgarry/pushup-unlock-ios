@@ -9,7 +9,7 @@ on:
         options: [build, test]
         default: test
       only:
-        description: "Tests to run, separated by spaces, like LockInUITests/WalkthroughTests/testPicturesOfEveryScreen. Empty runs all"
+        description: "Tests to run, separated by spaces, like PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen. Empty runs all"
         default: ""
       device:
         description: "Kind of iPhone, like iPhone SE (3rd generation). Empty uses a recent one"
@@ -34,14 +34,14 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          xcodebuild build-for-testing -project LockIn.xcodeproj -scheme LockIn -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*LockIn|\*\*" || (grep -E "error" build.log | head -60; exit 1)
+          xcodebuild build-for-testing -project PalmsDown.xcodeproj -scheme PalmsDown -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*PalmsDown|\*\*" || (grep -E "error" build.log | head -60; exit 1)
       - name: Test
         if: inputs.what == 'test'
         env: { WANTED: "${{ inputs.only }}" }
         run: |
           set -o pipefail
           ONLY=(); for t in $WANTED; do ONLY+=("-only-testing:$t"); done
-          xcodebuild test-without-building -project LockIn.xcodeproj -scheme LockIn -destination "id=$SIM" -derivedDataPath build ${ONLY[@]+"${ONLY[@]}"} -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured"
+          xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -destination "id=$SIM" -derivedDataPath build ${ONLY[@]+"${ONLY[@]}"} -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured"
       - name: Take out the pictures
         if: always() && inputs.what == 'test'
         run: xcrun xcresulttool export attachments --path out.xcresult --output-path pictures || true

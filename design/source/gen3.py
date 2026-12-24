@@ -1,6 +1,6 @@
-"""All 23 steps of Lock In in the chosen look (3, Rings). Writes screens.json, which shot.js photographs."""
+"""All 23 steps of Palms Down in the chosen look (3, Rings). Writes screens.json, which shot.js photographs."""
 from gen import *
-LIME='#B6FF3C';SOFT='#B9B6CC';PANEL='#1A1828';EDGE='#4a4668';NAME='Lock In'
+LIME='#B6FF3C';SOFT='#B9B6CC';PANEL='#1A1828';EDGE='#4a4668';NAME='Palms Down'
 S=lambda x:scr(x,BK,'#fff',F3)
 pp=lambda t,s=17,st='':p(t,s,f'color:{SOFT};font-weight:400;'+st)
 box=lambda y,x,st='':ab(f'left:26px;right:26px;top:{y}px;{st}',x)

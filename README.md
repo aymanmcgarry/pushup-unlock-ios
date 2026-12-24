@@ -1,4 +1,4 @@
-# Lock In
+# Palms Down
 
 An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1 minute.
 

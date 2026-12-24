@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct LockInApp: App {
+struct PalmsDownApp: App {
     @State private var model = AppModel.start()
     @State private var purchases = Purchases()
 

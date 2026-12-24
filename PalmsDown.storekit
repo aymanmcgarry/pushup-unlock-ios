@@ -1,5 +1,5 @@
 {
-  "identifier" : "LOCKINST",
+  "identifier" : "PALMSDWN",
   "nonRenewingSubscriptions" : [],
   "products" : [
     {
@@ -9,7 +9,7 @@
       "localizations" : [
         { "description" : "Squats, lunges, jacks, sit-ups and plank", "displayName" : "Five more moves", "locale" : "en_US" }
       ],
-      "productID" : "app.lockinpushups.moves",
+      "productID" : "app.palmsdown.moves",
       "referenceName" : "Five more moves",
       "type" : "NonConsumable"
     }

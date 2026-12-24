@@ -1,6 +1,6 @@
 # App Store page (draft, not submitted)
 
-- **Name (30 max):** Lock In: Push-Ups to Unlock
+- **Name (30 max):** Palms Down: Push-Up Unlock
 - **Subtitle (30 max):** Earn your screen time
 - **Category:** Health & Fitness. Second: Productivity
 - **Keywords (100 max):** app blocker,screen time,pushup,counter,workout,limit,focus,habit,squat,plank,scroll,detox
@@ -9,7 +9,7 @@
 
 **Description**
 
-Pick the apps that eat your day. Lock In keeps them locked until you do push-ups.
+Pick the apps that eat your day. Palms Down keeps them locked until you do push-ups.
 
 1 push-up is 1 minute. Lean your phone on a wall, get down, and the camera counts for you. Do 10 and your apps open for 10 minutes. Time only runs down while you use them.
 

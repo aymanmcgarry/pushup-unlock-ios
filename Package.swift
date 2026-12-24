@@ -3,10 +3,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "LockInCore",
+    name: "PalmsDownCore",
     targets: [
-        .target(name: "LockInCore", path: "Core/Sources"),
-        .testTarget(name: "LockInCoreTests", dependencies: ["LockInCore"], path: "Core/Tests"),
+        .target(name: "PalmsDownCore", path: "Core/Sources"),
+        .testTarget(name: "PalmsDownCoreTests", dependencies: ["PalmsDownCore"], path: "Core/Tests"),
     ],
     swiftLanguageModes: [.v5]
 )

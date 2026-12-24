@@ -3,7 +3,7 @@ import Foundation
 
 /// The one place the app and its three add-ons meet. Everything stays on the phone.
 struct SharedStore {
-    static let group = "group.app.lockinpushups"
+    static let group = "group.app.palmsdown"
     static let main = SharedStore(UserDefaults(suiteName: group) ?? .standard)
 
     private let defaults: UserDefaults

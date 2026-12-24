@@ -1,5 +1,5 @@
 import XCTest
-@testable import LockInCore
+@testable import PalmsDownCore
 
 final class RulesTests: XCTestCase {
     private let noon = Date(timeIntervalSince1970: 1_798_113_600)
