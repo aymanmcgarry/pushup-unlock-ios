@@ -1,6 +1,6 @@
 import Foundation
 
-/// The six exercises. Push-ups are free, the other five come with the one-time purchase.
+/// The six exercises. Push-ups are free, the other five come with the monthly plan.
 enum Move: String, Codable, CaseIterable, Identifiable {
     case pushUps, squats, lunges, jumpingJacks, sitUps, plank
 
@@ -11,12 +11,12 @@ enum Move: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .pushUps: "Push-ups"
-        case .squats: "Squats"
-        case .lunges: "Lunges"
-        case .jumpingJacks: "Jumping jacks"
-        case .sitUps: "Sit-ups"
-        case .plank: "Plank"
+        case .pushUps: String(localized: "Push-ups")
+        case .squats: String(localized: "Squats")
+        case .lunges: String(localized: "Lunges")
+        case .jumpingJacks: String(localized: "Jumping jacks")
+        case .sitUps: String(localized: "Sit-ups")
+        case .plank: String(localized: "Plank")
         }
     }
 
@@ -34,28 +34,44 @@ enum Move: String, Codable, CaseIterable, Identifiable {
     /// "10 push-ups", "1 lunge", "40-second plank"
     func phrase(_ amount: Int) -> String {
         switch self {
-        case .plank: "\(amount)-second plank"
-        default: "\(amount) \(amount == 1 ? String(title.lowercased().dropLast()) : title.lowercased())"
+        case .pushUps: amount == 1 ? String(localized: "1 push-up") : String(localized: "\(amount) push-ups")
+        case .squats: amount == 1 ? String(localized: "1 squat") : String(localized: "\(amount) squats")
+        case .lunges: amount == 1 ? String(localized: "1 lunge") : String(localized: "\(amount) lunges")
+        case .jumpingJacks: amount == 1 ? String(localized: "1 jumping jack") : String(localized: "\(amount) jumping jacks")
+        case .sitUps: amount == 1 ? String(localized: "1 sit-up") : String(localized: "\(amount) sit-ups")
+        case .plank: String(localized: "\(amount)-second plank")
         }
     }
 
-    /// The words on a button that starts a set.
-    func call(_ amount: Int) -> String { (isHeld ? "Hold a " : "Do ") + phrase(amount) }
+    /// The words on a button that starts a set. Whole sentences, because other languages order the words differently.
+    func call(_ amount: Int) -> String {
+        switch self {
+        case .pushUps: String(localized: "Do \(amount) push-ups")
+        case .squats: String(localized: "Do \(amount) squats")
+        case .lunges: String(localized: "Do \(amount) lunges")
+        case .jumpingJacks: String(localized: "Do \(amount) jumping jacks")
+        case .sitUps: String(localized: "Do \(amount) sit-ups")
+        case .plank: String(localized: "Hold a \(amount)-second plank")
+        }
+    }
+
+    /// The words on a button that adds another set.
+    func more(_ amount: Int) -> String { isHeld ? String(localized: "Hold \(amount) more") : String(localized: "Do \(amount) more") }
 
     var placing: String {
         switch self {
-        case .pushUps: "Face the phone"
-        case .squats, .lunges, .jumpingJacks: "Face the phone, whole body in view"
-        case .sitUps, .plank: "Turn sideways to the phone"
+        case .pushUps: String(localized: "Face the phone")
+        case .squats, .lunges, .jumpingJacks: String(localized: "Face the phone, whole body in view")
+        case .sitUps, .plank: String(localized: "Turn sideways to the phone")
         }
     }
 
     /// What to say when the camera has lost the person.
     var lostTitle: String {
         switch self {
-        case .pushUps: "I can’t see your elbows"
-        case .squats, .lunges, .jumpingJacks: "I can’t see your legs"
-        case .sitUps, .plank: "I can’t see your hips"
+        case .pushUps: String(localized: "I can’t see your elbows")
+        case .squats, .lunges, .jumpingJacks: String(localized: "I can’t see your legs")
+        case .sitUps, .plank: String(localized: "I can’t see your hips")
         }
     }
 }

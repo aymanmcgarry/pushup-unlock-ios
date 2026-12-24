@@ -60,11 +60,11 @@ final class Purchases {
     }
 
     var nothingFound: String {
-        plan == .paymentProblem ? "Apple couldn’t renew your plan. Update your payment in iPhone Settings, and the moves open again." : "No running plan was found for this Apple Account."
+        plan == .paymentProblem ? String(localized: "Apple couldn’t renew your plan. Update your payment in iPhone Settings, and the moves open again.") : String(localized: "No running plan was found for this Apple Account.")
     }
 
     func buy() async -> Outcome {
-        guard let product else { return .failed("The App Store can’t be reached right now. Try again in a moment.") }
+        guard let product else { return .failed(String(localized: "The App Store can’t be reached right now. Try again in a moment.")) }
         do {
             switch try await product.purchase() {
             case .success(.verified(let transaction)):
@@ -72,12 +72,12 @@ final class Purchases {
                 await refresh()
                 return .bought
             case .success(.unverified):
-                return .failed("Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute.")
+                return .failed(String(localized: "Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute."))
             case .userCancelled: return .cancelled
             case .pending: return .waiting
             @unknown default: return .cancelled
             }
-        } catch StoreKitError.userCancelled { return .cancelled } catch { return .failed("The purchase didn’t go through. Try again in a moment.") }
+        } catch StoreKitError.userCancelled { return .cancelled } catch { return .failed(String(localized: "The purchase didn’t go through. Try again in a moment.")) }
     }
 
     /// Returns true when the purchase was found.

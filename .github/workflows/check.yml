@@ -45,7 +45,7 @@ jobs:
         env: { PLANS: "${{ inputs.plans }}", MAC: "${{ matrix.mac }}" }
         run: |
           if [ -n "$PLANS" ]; then IFS=',' read -ra list <<< "$PLANS"
-          elif [ "$MAC" = macos-26 ]; then list=("iPhone 17|26-2|" "iPhone SE (3rd generation)|26-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen PalmsDownUITests/WalkthroughTests/testPicturesWithTheLargestText PalmsDownUITests/WalkthroughTests/testFirstOpenToOpenAppsToPaidMove")
+          elif [ "$MAC" = macos-26 ]; then list=("iPhone 17|26-2|" "iPhone SE (3rd generation)|26-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen PalmsDownUITests/WalkthroughTests/testPicturesWithTheLargestText PalmsDownUITests/WalkthroughTests/testPicturesWithDoubleLengthWords PalmsDownUITests/WalkthroughTests/testFirstOpenToOpenAppsToPaidMove")
           else list=("iPhone 17|27-2|" "iPhone 18 Pro Max|27-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen" "iPad (A16)|27-2|PalmsDownUITests/WalkthroughTests/testFirstOpenToOpenAppsToPaidMove PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen" "iPhone Duo|27-2|PalmsDownUITests/WalkthroughTests/testPicturesOfEveryScreen"); fi
           bash tools/check.sh "${list[@]}"
       - name: Save the results on their own branch

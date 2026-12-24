@@ -128,6 +128,17 @@ final class FlowTests: XCTestCase {
         XCTAssertEqual(model.settings.run(of: program).finished(in: program), 1, "stopping must not lose progress")
     }
 
+    func testRatingIsAskedOnceAndNotEarly() {
+        let model = model { _ in }
+        for back in 0..<4 { model.finishSet(.earn, move: .pushUps, amount: 10, now: .now.addingTimeInterval(Double(-back) * 86_400)) }
+        XCTAssertFalse(model.shouldAskToRate())
+        XCTAssertFalse(model.settings.wasAskedToRate)
+        model.finishSet(.earn, move: .pushUps, amount: 10, now: .now.addingTimeInterval(-4 * 86_400))
+        _ = model.shouldAskToRate()
+        XCTAssertTrue(model.settings.wasAskedToRate)
+        XCTAssertFalse(model.shouldAskToRate())
+    }
+
     func testWhenThePlanEndsPushUpsStillOpenTheApps() {
         let model = model { $0.lockedCount = 3 }, program = Program.all[0]
         model.follow(program)

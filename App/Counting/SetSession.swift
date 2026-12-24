@@ -112,7 +112,9 @@ final class Voice {
 
     func say(_ words: String) {
         speaker.stopSpeaking(at: .immediate)
-        speaker.speak(AVSpeechUtterance(string: words))
+        let line = AVSpeechUtterance(string: words)
+        line.voice = Bundle.main.preferredLocalizations.first.flatMap { AVSpeechSynthesisVoice(language: $0) }
+        speaker.speak(line)
     }
 
     func stop() {

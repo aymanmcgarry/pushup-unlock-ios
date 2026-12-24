@@ -18,6 +18,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 
 ## How the code is laid out
 - `Core/` the rules: counting, minutes, the lock's words, history. Test on any computer: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`
+- Every sentence is ready for translation: words go through `String(localized:)` or a SwiftUI text, and end up in `Shared/Localizable.xcstrings`. Fill it with `xcodebuild -exportLocalizations`. Write whole sentences, never pieces glued together.
 - `App/` the screens, camera and purchase. `Shared/` what the app and its add-ons both use.
 - `Extensions/` `Monitor` locks the apps when the minutes are used, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
 - `project.yml` makes the Xcode project (`xcodegen generate`).

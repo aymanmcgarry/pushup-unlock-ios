@@ -12,6 +12,7 @@ struct Settings: Codable, Equatable {
     var warnsAtOneMinute = false
     var countsWithoutCamera = false
     var readsAloud = true
+    var wasAskedToRate = false
     /// How many apps, categories and sites are locked.
     var lockedCount = 0
     /// False when a whole category is locked, because then the number of apps isn't known.
@@ -37,7 +38,11 @@ struct Settings: Codable, Equatable {
     var moveInUse: Move { move(on: Day.key(.now)) }
     var amount: Int { moveInUse.amount(forMinutes: setSize) }
 
-    var lockedPhrase: String { countsApps && lockedCount > 0 ? (lockedCount == 1 ? "Your 1 app is" : "Your \(lockedCount) apps are") : "Your apps are" }
+    func headline(isLocked: Bool) -> String {
+        guard countsApps, lockedCount > 0 else { return isLocked ? String(localized: "Your apps are locked") : String(localized: "Your apps are open") }
+        if lockedCount == 1 { return isLocked ? String(localized: "Your 1 app is locked") : String(localized: "Your 1 app is open") }
+        return isLocked ? String(localized: "Your \(lockedCount) apps are locked") : String(localized: "Your \(lockedCount) apps are open")
+    }
 }
 
 /// The words on the lock, which Apple draws. Both the lock and its buttons read this, so they always agree.
@@ -45,19 +50,18 @@ struct LockFace: Equatable {
     enum Second: Equatable { case skip, close }
     var title: String, text: String, button: String, second: Second
 
-    var secondButton: String { second == .skip ? "Skip once today" : "Close" }
+    var secondButton: String { second == .skip ? String(localized: "Skip once today") : String(localized: "Close") }
 
     init(settings: Settings, bank: TimeBank, now: Date, calendar: Calendar = .current) {
         let move = settings.move(on: Day.key(now, calendar: calendar)), amount = move.amount(forMinutes: settings.setSize)
-        let phrase = move.phrase(amount), verb = move.isHeld ? "Hold a" : "Do"
         button = move.call(amount)
         if let ranOut = bank.ranOutAt, now.timeIntervalSince(ranOut) < 120 {
-            title = "Time’s up"
-            text = "\(verb) \(phrase) for\n\(settings.setSize) more minutes."
+            title = String(localized: "Time’s up")
+            text = String(localized: "\(button) for\n\(settings.setSize) more minutes.")
             second = .close
         } else {
-            title = "This app is locked"
-            text = "\(verb) \(phrase) to open it\nfor \(settings.setSize) minutes."
+            title = String(localized: "This app is locked")
+            text = String(localized: "\(button) to open it\nfor \(settings.setSize) minutes.")
             second = bank.canSkip(on: Day.key(now, calendar: calendar)) ? .skip : .close
         }
     }

@@ -13,11 +13,11 @@ struct Program: Identifiable, Equatable {
     var sessions: [Session] { weeks.flatMap { $0 } }
 
     /// Weeks are written as one letter and one number for each day: S2 is two sets of squats.
-    init(_ id: String, _ name: String, _ line: String, _ weeks: String...) {
+    init(_ id: String, _ name: String.LocalizationValue, _ line: String.LocalizationValue, _ weeks: String...) {
         let letters: [Character: Move] = ["P": .pushUps, "S": .squats, "L": .lunges, "J": .jumpingJacks, "U": .sitUps, "K": .plank]
         self.id = id
-        self.name = name
-        self.line = line
+        self.name = String(localized: name)
+        self.line = String(localized: line)
         self.weeks = weeks.map { week in week.split(separator: " ").map { Session(move: letters[$0.first!]!, sets: Int($0.dropFirst())!) } }
     }
 
@@ -50,7 +50,7 @@ struct Program: Identifiable, Equatable {
     /// "February"
     var month: String {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = Locale(identifier: "en_US")
+        calendar.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
         return calendar.monthSymbols[Int(id.suffix(2))! - 1]
     }
 }

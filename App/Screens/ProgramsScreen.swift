@@ -31,7 +31,7 @@ struct ProgramsScreen: View {
                 }
                 if !coming.isEmpty {
                     Text("Coming").font(.lexend(19, .semibold)).accessibilityAddTraits(.isHeader).padding(.leading, 12).padding(.top, 22)
-                    ForEach(coming) { row($0, "Opens \($0.month) 1") }
+                    ForEach(coming) { row($0, String(localized: "Opens \($0.month) 1"), isOpen: false) }
                 }
             }.padding(.horizontal, 14).padding(.vertical, 8)
         }
@@ -46,19 +46,19 @@ struct ProgramsScreen: View {
 
     private func state(_ program: Program, _ today: String) -> String {
         let run = model.settings.run(of: program), done = run.finished(in: program)
-        if model.settings.program == program { return "Following, day \(run.position(on: today, in: program).index + 1)" }
-        if run.isComplete(in: program) { return "Finished" }
-        if done > 0 { return "\(done) of \(program.sessions.count) days done" }
-        return program.isNew(on: today) ? "New this month" : "Open"
+        if model.settings.program == program { return String(localized: "Following, day \(run.position(on: today, in: program).index + 1)") }
+        if run.isComplete(in: program) { return String(localized: "Finished") }
+        if done > 0 { return String(localized: "\(done) of \(program.sessions.count) days done") }
+        return program.isNew(on: today) ? String(localized: "New this month") : String(localized: "Open")
     }
 
-    private func row(_ program: Program, _ state: String) -> some View {
+    private func row(_ program: Program, _ state: String, isOpen: Bool = true) -> some View {
         HStack(spacing: 16) {
             ProgramRing(program: program, run: model.settings.runs[program.id]).frame(width: 82, height: 82)
             VStack(alignment: .leading, spacing: 3) {
                 Text(program.name).font(.lexend(21, .semibold)).tracking(-0.4)
                 Text(program.line).font(.lexend(16)).foregroundStyle(Style.soft).fixedSize(horizontal: false, vertical: true)
-                Text(state).font(.lexend(15, .medium)).foregroundStyle(state.hasPrefix("Opens") ? Style.soft : Style.lime)
+                Text(state).font(.lexend(15, .medium)).foregroundStyle(isOpen ? Style.lime : Style.soft)
             }
             Spacer(minLength: 0)
         }
@@ -97,7 +97,7 @@ private struct ProgramScreen: View {
             if isFollowing {
                 Button("Stop following") { model.choose(.pushUps); dismiss() }.buttonStyle(MainButton(fill: .white))
             } else {
-                Button(run.isComplete(in: program) ? "Start again" : done > 0 ? "Go on" : "Start this program") {
+                Button((run.isComplete(in: program) ? "Start again" : done > 0 ? "Go on" : "Start this program") as LocalizedStringKey) {
                     if purchases.isPaid { start() } else { paying = true }
                 }.buttonStyle(MainButton()).disabled(model.settings.countsWithoutCamera).opacity(model.settings.countsWithoutCamera ? 0.45 : 1).accessibilityIdentifier("follow")
                 if model.settings.countsWithoutCamera { Text("Programs need the camera. Turn it on in Settings.").font(.lexend(14)).foregroundStyle(Style.soft) }
@@ -121,6 +121,6 @@ private struct ProgramScreen: View {
         .foregroundStyle(isDone ? Style.dark : session.move.color)
         .padding(.horizontal, 5).frame(maxWidth: .infinity, minHeight: 62).background(isDone ? session.move.color : Style.panel, in: .rect(cornerRadius: 12))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(session.move.title), \(session.sets) \(session.sets == 1 ? "set" : "sets")\(isDone ? ", done" : "")")
+        .accessibilityLabel(session.sets == 1 ? "\(session.move.title), 1 set" : "\(session.move.title), \(session.sets) sets").accessibilityValue(isDone ? "Done" : "")
     }
 }

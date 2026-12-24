@@ -49,3 +49,10 @@ If the usage timer fails its test, remove "Time only runs down while you use a l
 Locking apps, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a new 4-week program every month. Nothing from Screen Time is sold.
 To see it: Moves, then Squats opens the plan. Moves, then 4-week programs shows every program, including the ones that open later and their dates.
 The coming programs are already in this version and open by date on the first of each month. Nothing is downloaded and nothing else changes by date. Later versions add more.
+
+**Countries and languages**
+
+- Launch: separate US, UK, Australia and Canada pages, each with its own search words from that country's App Store.
+- First real update: Spanish (Mexico), Portuguese (Brazil), Japanese. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
+- Apple's picture order: the first one shows an app being locked, with about five words.
+- Send Apple a feature nomination at least 3 weeks before launch.

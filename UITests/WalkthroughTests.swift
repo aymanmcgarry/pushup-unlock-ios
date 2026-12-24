@@ -87,6 +87,14 @@ final class WalkthroughTests: XCTestCase {
         }
     }
 
+    /// Every sentence twice as long. Shows where a longer language won't fit, and which words can't be translated yet.
+    func testPicturesWithDoubleLengthWords() async throws {
+        for screen in Self.screens where ![4, 11].contains(screen) {
+            try await open(screen, ["-NSDoubleLocalizedStrings", "YES"])
+            keep(String(format: "double-%02d", screen))
+        }
+    }
+
     /// Apple's own check for weak contrast, small buttons, cut-off words and buttons without a name.
     func testAccessibilityOfEveryScreen() async throws {
         var problems: [String] = []

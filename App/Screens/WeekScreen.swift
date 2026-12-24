@@ -22,10 +22,10 @@ struct WeekScreen: View {
 
     private func summary(_ totals: [(move: Move, amount: Int)], _ minutes: Int) -> String {
         switch totals.count {
-        case 0: "Your first set will show up here."
-        case 1 where !totals[0].move.isHeld: "\(totals[0].move.title.lowercased()), \(minutes) minutes earned"
-        case 1: "seconds of plank, \(minutes) minutes earned"
-        default: "minutes earned\n" + totals.map { $0.move.isHeld ? "\($0.amount) sec plank" : $0.move.phrase($0.amount) }.joined(separator: ", ")
+        case 0: String(localized: "Your first set will show up here.")
+        case 1 where !totals[0].move.isHeld: String(localized: "\(totals[0].move.title.lowercased()), \(minutes) minutes earned")
+        case 1: String(localized: "seconds of plank, \(minutes) minutes earned")
+        default: String(localized: "minutes earned") + "\n" + totals.map { $0.move.phrase($0.amount) }.joined(separator: ", ")
         }
     }
 

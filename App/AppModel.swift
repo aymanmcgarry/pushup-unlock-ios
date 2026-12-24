@@ -99,7 +99,7 @@ final class AppModel {
     func finishedPicking() {
         let single = picked.applicationTokens.count
         guard single <= Locks.mostSingleApps else {
-            alert = "Apple lets an app lock up to \(Locks.mostSingleApps) apps picked one by one. Tick whole groups instead to lock more."
+            alert = String(localized: "Apple lets an app lock up to \(Locks.mostSingleApps) apps picked one by one. Tick whole groups instead to lock more.")
             picked = store.selection
             return
         }
@@ -161,8 +161,8 @@ final class AppModel {
         if let program = settings.program, settings.move(on: today) == move {
             change { $0.runs[program.id, default: ProgramRun()].addSet(on: today, in: program) }
             let run = settings.run(of: program), (index, sets) = run.position(on: today, in: program)
-            if run.isComplete(in: program) { lastSession = "\(program.name) is finished." }
-            else if sets == program.sessions[index].sets { lastSession = "Day \(index + 1) of \(program.sessions.count) is done." }
+            if run.isComplete(in: program) { lastSession = String(localized: "\(program.name) is finished.") }
+            else if sets == program.sessions[index].sets { lastSession = String(localized: "Day \(index + 1) of \(program.sessions.count) is done.") }
         }
         if hasLocks, !settings.isPaused {
             bank = store.bank
@@ -179,7 +179,7 @@ final class AppModel {
             bank.needsTimer = false
         } catch {
             bank.needsTimer = true
-            alert = "Your iPhone couldn’t start the timer, so the apps are still locked. Your minutes are saved. Tap “Open my apps” to try again."
+            alert = String(localized: "Your iPhone couldn’t start the timer, so the apps are still locked. Your minutes are saved. Tap “Open my apps” to try again.")
         }
         store.bank = bank
         screenTime.refreshLocks()
@@ -187,6 +187,13 @@ final class AppModel {
 
     /// For when the timer didn't start the first time.
     func retryTimer() { saveBankAndStartTimer() }
+
+    /// Apple's own rating question, once, after a set on the fifth day of use. Apple decides whether it really shows.
+    func shouldAskToRate() -> Bool {
+        guard !settings.wasAskedToRate, history.days.count >= 5 else { return false }
+        change { $0.wasAskedToRate = true }
+        return !isPretend
+    }
 
     // MARK: Paid moves
 
@@ -207,7 +214,8 @@ final class AppModel {
     func programLine(now: Date = .now) -> String? {
         guard let program = settings.program else { return nil }
         let (index, sets) = settings.run(of: program).position(on: Day.key(now), in: program), session = program.sessions[index]
-        return "Day \(index + 1) of \(program.sessions.count): \(session.move.title.lowercased()), \(min(sets, session.sets)) of \(session.sets) \(session.sets == 1 ? "set" : "sets")"
+        let day = index + 1, days = program.sessions.count, move = session.move.title.lowercased(), done = min(sets, session.sets)
+        return session.sets == 1 ? String(localized: "Day \(day) of \(days): \(move), \(done) of 1 set") : String(localized: "Day \(day) of \(days): \(move), \(done) of \(session.sets) sets")
     }
 
     // MARK: Settings
@@ -216,6 +224,6 @@ final class AppModel {
         guard isOn else { return change { $0.warnsAtOneMinute = false } }
         let isAllowed = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
         change { $0.warnsAtOneMinute = isAllowed }
-        if !isAllowed { alert = "Notifications are turned off for \(AppInfo.name). You can turn them on in iPhone Settings." }
+        if !isAllowed { alert = String(localized: "Notifications are turned off for \(AppInfo.name). You can turn them on in iPhone Settings.") }
     }
 }

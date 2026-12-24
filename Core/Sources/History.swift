@@ -17,7 +17,7 @@ struct History: Codable, Equatable {
             guard let date = calendar.date(byAdding: .day, value: -back, to: today) else { return nil }
             let key = Day.key(date, calendar: calendar)
             let name = calendar.shortWeekdaySymbols[calendar.component(.weekday, from: date) - 1]
-            return Bar(id: key, label: back == 0 ? "Today" : name, minutes: days[key]?.minutes ?? 0, isToday: back == 0)
+            return Bar(id: key, label: back == 0 ? String(localized: "Today") : name, minutes: days[key]?.minutes ?? 0, isToday: back == 0)
         }
     }
 

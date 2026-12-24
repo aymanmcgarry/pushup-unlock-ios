@@ -44,8 +44,8 @@ final class TimerMonitor: DeviceActivityMonitor {
 
     private func warn() {
         let note = UNMutableNotificationContent()
-        note.title = "1 minute left"
-        note.body = "Your apps lock again soon."
+        note.title = String(localized: "1 minute left")
+        note.body = String(localized: "Your apps lock again soon.")
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "oneMinute", content: note, trigger: nil))
     }
 }

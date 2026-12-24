@@ -24,7 +24,7 @@ struct PayScreen: View {
                 ForEach(locked) { move in
                     VStack(spacing: 6) {
                         Image("figure-\(move.rawValue)").resizable().renderingMode(.template).scaledToFit().foregroundStyle(move.color).frame(width: 50 * fit, height: 44 * fit)
-                        Text(move == .jumpingJacks ? "Jacks" : move.title).font(.lexend(14, .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(move == .jumpingJacks ? String(localized: "Jacks") : move.title).font(.lexend(14, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                     }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
                 }
             }.padding(.top, 22 * fit).padding(.horizontal, -10)
@@ -57,7 +57,7 @@ struct PayScreen: View {
         }
     }
 
-    private var buttonText: String {
+    private var buttonText: LocalizedStringKey {
         switch purchases.shelf {
         case .ready: "Open all moves for \(purchases.product?.displayPrice ?? "") a month"
         case .loading: "Checking the price"
@@ -70,7 +70,7 @@ struct PayScreen: View {
     private func buy() async {
         guard purchases.shelf == .ready else {
             await purchases.load()
-            if purchases.shelf == .failed { message = "The App Store can’t be reached right now. Push-ups still work." }
+            if purchases.shelf == .failed { message = String(localized: "The App Store can’t be reached right now. Push-ups still work.") }
             return
         }
         isBusy = true
@@ -78,7 +78,7 @@ struct PayScreen: View {
         switch await purchases.buy() {
         case .bought: finish()
         case .cancelled: break
-        case .waiting: message = "This purchase is waiting for approval. The moves open by themselves once it’s approved."
+        case .waiting: message = String(localized: "This purchase is waiting for approval. The moves open by themselves once it’s approved.")
         case .failed(let reason): message = reason
         }
     }

@@ -30,8 +30,8 @@ struct MovesScreen: View {
             HStack(spacing: 16) {
                 ProgramRing(program: program, run: model.settings.run(of: program)).frame(width: 82, height: 82)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(model.settings.program?.name ?? "4-week programs").font(.lexend(21, .semibold)).tracking(-0.4)
-                    Text(model.programLine() ?? "A new one every month").font(.lexend(16)).foregroundStyle(Style.soft)
+                    Text(model.settings.program?.name ?? String(localized: "4-week programs")).font(.lexend(21, .semibold)).tracking(-0.4)
+                    Text(model.programLine() ?? String(localized: "A new one every month")).font(.lexend(16)).foregroundStyle(Style.soft)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft).frame(width: 32)
@@ -49,7 +49,7 @@ struct MovesScreen: View {
                 MoveBadge(move: move, width: 82)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(move.title).font(.lexend(21, .semibold)).tracking(-0.4)
-                    Text("\(amount)\(move.isHeld ? " sec" : "") for \(size) min").font(.lexend(16)).foregroundStyle(Style.soft)
+                    Text(move.isHeld ? "\(amount) sec for \(size) min" : "\(amount) for \(size) min").font(.lexend(16)).foregroundStyle(Style.soft)
                 }
                 Spacer(minLength: 0)
                 if isChosen {
@@ -63,7 +63,7 @@ struct MovesScreen: View {
         .buttonStyle(.plain)
         .disabled(model.settings.countsWithoutCamera && !move.isFree)
         .opacity(model.settings.countsWithoutCamera && !move.isFree ? 0.45 : 1)
-        .accessibilityLabel("\(move.title), \(amount)\(move.isHeld ? " seconds" : "") for \(size) minutes\(isOwned ? "" : ", locked")")
+        .accessibilityLabel(isOwned ? "\(move.title), \(move.phrase(amount)) for \(size) minutes" : "\(move.title), \(move.phrase(amount)) for \(size) minutes, locked")
         .accessibilityAddTraits(isChosen ? .isSelected : [])
         .accessibilityIdentifier("move-\(move.rawValue)")
     }

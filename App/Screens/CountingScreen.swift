@@ -54,17 +54,20 @@ struct CountingScreen: View {
     }
 
     private var saved: String {
-        session.counter.count == 0 ? "" : session.move.isHeld ? "Your \(session.counter.count) seconds are saved." : "Your \(session.move.phrase(session.counter.count)) \(session.counter.count == 1 ? "is" : "are") saved."
+        let count = session.counter.count, phrase = session.move.phrase(count)
+        if count == 0 { return "" }
+        if session.move.isHeld { return String(localized: "Your \(count) seconds are saved.") }
+        return count == 1 ? String(localized: "Your \(phrase) is saved.") : String(localized: "Your \(phrase) are saved.")
     }
 
     private var hint: String {
         if !session.hasSeenSomeone { return session.move.placing }
-        let left = session.move.isHeld ? "\(session.left) more seconds" : "\(session.left) more"
+        let left = session.move.isHeld ? String(localized: "\(session.left) more seconds") : String(localized: "\(session.left) more")
         return switch purpose {
-        case .test: "\(left) to test it"
-        case .earn: model.hasLocks ? "\(left) to open" : "\(left) to go"
-        case .changeApps: "\(left) to change your apps"
-        case .pause: "\(left) to pause"
+        case .test: String(localized: "\(left) to test it")
+        case .earn: model.hasLocks ? String(localized: "\(left) to open") : String(localized: "\(left) to go")
+        case .changeApps: String(localized: "\(left) to change your apps")
+        case .pause: String(localized: "\(left) to pause")
         }
     }
 }

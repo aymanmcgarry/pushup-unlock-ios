@@ -43,20 +43,22 @@ extension Font {
 }
 
 struct Title: View {
-    let text: String
-    var size: CGFloat = 40
-    init(_ text: String, size: CGFloat = 40) { self.text = text; self.size = size }
+    let text: Text
+    let size: CGFloat
+    init(_ words: LocalizedStringKey, size: CGFloat = 40) { text = Text(words); self.size = size }
+    @_disfavoredOverload init(_ words: String, size: CGFloat = 40) { text = Text(verbatim: words); self.size = size }
 
     var body: some View {
-        Text(text).font(.lexend(size, .semibold, relativeTo: .largeTitle)).tracking(-size * 0.045).lineSpacing(-2)
+        text.font(.lexend(size, .semibold, relativeTo: .largeTitle)).tracking(-size * 0.045).lineSpacing(-2)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }
 
 struct Note: View {
-    let text: String
-    init(_ text: String) { self.text = text }
-    var body: some View { Text(text).font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true) }
+    let text: Text
+    init(_ words: LocalizedStringKey) { text = Text(words) }
+    @_disfavoredOverload init(_ words: String) { text = Text(verbatim: words) }
+    var body: some View { text.font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true) }
 }
 
 struct MainButton: ButtonStyle {
@@ -87,7 +89,7 @@ struct CloseButton: View {
 
 /// A title on the left and something on the right.
 struct TopBar<Side: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder var side: Side
     var body: some View {
         HStack(spacing: 12) {

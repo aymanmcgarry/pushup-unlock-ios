@@ -1,4 +1,5 @@
 import FamilyControls
+import StoreKit
 import SwiftUI
 
 struct HomeScreen: View {
@@ -9,10 +10,10 @@ struct HomeScreen: View {
         let minutes = model.bank.minutesLeft, size = model.settings.setSize
         VStack(spacing: 0) {
             Page {
-                TopBar(title: AppInfo.name) {
+                TopBar(title: "\(AppInfo.name)") {
                     if model.hasLocks { Label(status, systemImage: model.isLocked ? "lock" : "lock.open").font(.lexend(16, .medium)) }
                 }
-                NumberRing(number: minutes, unit: minutes == 1 ? "minute" : "minutes", lit: min(minutes, size), pieces: size, width: 304 * fit).frame(maxWidth: .infinity).padding(.top, 28 * fit)
+                NumberRing(number: minutes, unit: minutes == 1 ? String(localized: "minute") : String(localized: "minutes"), lit: min(minutes, size), pieces: size, width: 304 * fit).frame(maxWidth: .infinity).padding(.top, 28 * fit)
                 VStack(spacing: 18) {
                     Title(headline, size: 30).multilineTextAlignment(.center)
                     if model.hasLocks { LockedIcons() }
@@ -24,7 +25,7 @@ struct HomeScreen: View {
                 } else if model.settings.isPaused {
                     Button("Turn locks back on") { model.change { $0.isPaused = false } }.buttonStyle(MainButton())
                 } else {
-                    Button(model.bank.isOpen ? "\(model.settings.moveInUse.isHeld ? "Hold" : "Do") \(model.settings.amount) more" : model.settings.moveInUse.call(model.settings.amount)) { model.startSet(.earn) }
+                    Button(model.bank.isOpen ? model.settings.moveInUse.more(model.settings.amount) : model.settings.moveInUse.call(model.settings.amount)) { model.startSet(.earn) }
                         .buttonStyle(MainButton())
                 }
                 if !model.hasLocks { Button("Choose apps to lock") { Task { await model.chooseApps() } }.buttonStyle(QuietButton()) }
@@ -37,23 +38,26 @@ struct HomeScreen: View {
         }
     }
 
-    private var status: String { "\(model.settings.countsApps ? "\(model.settings.lockedCount) " : "")\(model.isLocked ? "locked" : "open")" }
+    private var status: LocalizedStringKey {
+        let count = model.settings.lockedCount
+        return if model.settings.countsApps { model.isLocked ? "\(count) locked" : "\(count) open" } else { model.isLocked ? "locked" : "open" }
+    }
 
     private var headline: String {
-        if !model.hasLocks { return "Nothing is locked yet" }
-        if model.settings.isPaused { return "Your locks are paused" }
-        if model.timerFailed { return "Your minutes are ready" }
-        if model.bank.isOpen, model.bank.isSkip { return "Skip used" }
-        return "\(model.settings.lockedPhrase) \(model.isLocked ? "locked" : "open")"
+        if !model.hasLocks { return String(localized: "Nothing is locked yet") }
+        if model.settings.isPaused { return String(localized: "Your locks are paused") }
+        if model.timerFailed { return String(localized: "Your minutes are ready") }
+        if model.bank.isOpen, model.bank.isSkip { return String(localized: "Skip used") }
+        return model.settings.headline(isLocked: model.isLocked)
     }
 
     private var note: String? {
         if !model.hasLocks || model.settings.isPaused || model.timerFailed { return nil }
-        if model.bank.isOpen { return model.bank.isSkip ? "Your next skip is tomorrow." : "Time stops when you put the phone down." }
+        if model.bank.isOpen { return model.bank.isSkip ? String(localized: "Your next skip is tomorrow.") : String(localized: "Time stops when you put the phone down.") }
         return model.programLine()
     }
 
-    private func tab(_ title: String, _ icon: String, _ page: AppModel.Page) -> some View {
+    private func tab(_ title: LocalizedStringKey, _ icon: String, _ page: AppModel.Page) -> some View {
         Button { model.page = page } label: {
             VStack(spacing: 5) {
                 Image(systemName: icon).font(.system(size: 20, weight: .medium)).frame(height: 25)
@@ -79,12 +83,13 @@ private struct LockedIcons: View {
 }
 
 struct DoneScreen: View {
+    @Environment(\.requestReview) private var askToRate
     @Environment(AppModel.self) private var model
     @Environment(\.fit) private var fit
     var body: some View {
         let minutes = model.bank.minutesLeft, size = model.settings.setSize, opened = model.bank.isOpen && !model.timerFailed
         Page {
-            NumberRing(number: opened ? minutes : size, unit: opened ? "minutes" : model.settings.moveInUse.isHeld ? "done" : model.settings.moveInUse.title.lowercased(), lit: size, pieces: size, width: 326 * fit)
+            NumberRing(number: opened ? minutes : size, unit: opened ? String(localized: "minutes") : model.settings.moveInUse.isHeld ? String(localized: "done") : model.settings.moveInUse.title.lowercased(), lit: size, pieces: size, width: 326 * fit)
                 .frame(maxWidth: .infinity).padding(.top, 54 * fit).padding(.bottom, 40 * fit)
             if let done = model.lastSession { Text(done).font(.lexend(18, .medium)).foregroundStyle(Style.lime).padding(.bottom, 8) }
             Title(opened ? "Your apps are open" : model.timerFailed ? "Your minutes are saved" : "Set counted")
@@ -92,8 +97,9 @@ struct DoneScreen: View {
                  : model.timerFailed ? "Your iPhone couldn’t start the timer, so your apps are still locked." : "It’s in your week. No apps are locked right now.").padding(.top, 14)
         } buttons: {
             if model.timerFailed { Button("Open my apps") { model.retryTimer() }.buttonStyle(MainButton()) }
-            else { Button("Done") { model.stage = .home }.buttonStyle(MainButton()) }
-            Button("\(model.settings.moveInUse.isHeld ? "Hold" : "Do") \(model.settings.amount) more\(opened ? ", get \(size) more" : "")") { model.startSet(.earn) }.buttonStyle(QuietButton())
+            else { Button("Done") { model.stage = .home; if model.shouldAskToRate() { askToRate() } }.buttonStyle(MainButton()) }
+            let more = model.settings.moveInUse.more(model.settings.amount)
+            Button(opened ? String(localized: "\(more), get \(size) more") : more) { model.startSet(.earn) }.buttonStyle(QuietButton())
         }
     }
 }

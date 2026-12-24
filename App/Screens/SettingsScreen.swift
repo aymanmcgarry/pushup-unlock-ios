@@ -14,7 +14,7 @@ struct SettingsScreen: View {
             VStack(alignment: .leading, spacing: 0) {
                 TopBar(title: "Settings") { CloseButton { model.page = nil } }.padding(.bottom, 12)
                 button("Locked apps", costsASet ? "Changing these costs one set" : nil) { model.startGuarded(.changeApps) } side: {
-                    Text(settings.countsApps ? "\(settings.lockedCount)" : "Groups").foregroundStyle(Style.soft)
+                    Text(settings.countsApps ? "\(settings.lockedCount)" : "Groups" as LocalizedStringKey).foregroundStyle(Style.soft)
                 }
                 row("Set size") {
                     Picker("Set size", selection: Binding { settings.setSize } set: { size in model.change { $0.setSize = size } }) {
@@ -32,7 +32,7 @@ struct SettingsScreen: View {
                     button("Pause all locks", "Also costs one set") { model.startGuarded(.pause) } side: { arrow }
                 }
                 if purchases.plan != .none { button("Manage subscription", planLine) { managesPlan = true } side: { arrow } }
-                button("Restore purchase") { Task { message = await purchases.restore() ? "All your moves are open." : purchases.nothingFound } } side: { arrow }
+                button("Restore purchase") { Task { message = await purchases.restore() ? String(localized: "All your moves are open.") : purchases.nothingFound } } side: { arrow }
                 Link(destination: AppInfo.helpURL) { row("Help and contact") { arrow } }.buttonStyle(.plain)
                 button("Privacy and terms") { showsPrivacy = true } side: { arrow }
                 Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
@@ -45,7 +45,7 @@ struct SettingsScreen: View {
         .manageSubscriptionsSheet(isPresented: $managesPlan)
     }
 
-    private var planLine: String {
+    private var planLine: LocalizedStringKey {
         switch purchases.plan {
         case .none: ""
         case .renews(let date): "Renews \(date.formatted(date: .abbreviated, time: .omitted))"
@@ -56,11 +56,11 @@ struct SettingsScreen: View {
 
     private var arrow: some View { Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft) }
 
-    private func toggle(_ name: String, _ isOn: Bool, change: @escaping (Bool) -> Void) -> some View {
+    private func toggle(_ name: LocalizedStringKey, _ isOn: Bool, change: @escaping (Bool) -> Void) -> some View {
         Toggle(name, isOn: Binding { isOn } set: { change($0) }).labelsHidden().tint(Style.lime)
     }
 
-    private func row(_ title: String, _ text: String? = nil, @ViewBuilder side: () -> some View) -> some View {
+    private func row(_ title: LocalizedStringKey, _ text: LocalizedStringKey? = nil, @ViewBuilder side: () -> some View) -> some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
@@ -73,14 +73,14 @@ struct SettingsScreen: View {
         .overlay(alignment: .bottom) { Style.line.frame(height: 1) }
     }
 
-    private func button(_ title: String, _ text: String? = nil, action: @escaping () -> Void, @ViewBuilder side: () -> some View) -> some View {
+    private func button(_ title: LocalizedStringKey, _ text: LocalizedStringKey? = nil, action: @escaping () -> Void, @ViewBuilder side: () -> some View) -> some View {
         Button(action: action) { row(title, text, side: side) }.buttonStyle(.plain)
     }
 }
 
 struct PrivacyScreen: View {
     @Environment(\.dismiss) private var dismiss
-    private let parts = [
+    private let parts: [(title: LocalizedStringKey, text: LocalizedStringKey)] = [
         ("Nothing leaves your iPhone", "\(AppInfo.name) has no account, no server, no ads and no tracking. We collect nothing."),
         ("The camera", "The camera only counts your moves. Pictures are checked on this iPhone as they arrive and thrown away at once. They are never saved or sent."),
         ("Your locked apps", "Apple gives the app sealed codes instead of names, so it never knows which apps you lock. Your choices, minutes and history are kept on this iPhone and go away when you delete the app."),
@@ -92,10 +92,10 @@ struct PrivacyScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 TopBar(title: "Privacy and terms") { CloseButton { dismiss() } }
-                ForEach(parts, id: \.0) { title, text in
+                ForEach(parts.indices, id: \.self) { part in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(title).font(.lexend(19, .semibold)).accessibilityAddTraits(.isHeader)
-                        Note(text)
+                        Text(parts[part].title).font(.lexend(19, .semibold)).accessibilityAddTraits(.isHeader)
+                        Note(parts[part].text)
                     }
                 }
                 VStack(alignment: .leading, spacing: 0) {
