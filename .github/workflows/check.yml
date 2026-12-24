@@ -14,14 +14,24 @@ on:
       device:
         description: "Kind of iPhone, like iPhone SE (3rd generation). Empty uses a recent one"
         default: ""
-concurrency: { group: check, cancel-in-progress: true }
+      machine:
+        description: macos-15 starts sooner, but can't build the one line that needs the iOS 26.5 SDK, so it leaves it out
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
+concurrency: { group: "check-${{ inputs.machine }}-${{ inputs.device }}", cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
-    runs-on: macos-26
+    runs-on: ${{ inputs.machine }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Use Xcode 26.2 and leave out the iOS 26.5 line
+        if: inputs.machine == 'macos-15'
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.2.app
+          sed -i '' '/openParentalControlsApp/d' Extensions/ShieldAction/LockButtonHandler.swift
       - name: Make the project
         run: brew install xcodegen --quiet && xcodegen generate
       - name: Pick an iPhone
@@ -52,4 +62,4 @@ jobs:
           cp ./*.log "$RUNNER_TEMP/r/" 2>/dev/null || true
           cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "check-results:${{ inputs.device && 'check-results-other-phone' || 'check-results' }}"
