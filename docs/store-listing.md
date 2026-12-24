@@ -25,7 +25,7 @@ Tap a locked app and you get a pause instead of a feed. When the minutes you ear
 You earn minutes with push-ups: 1 push-up is 1 minute. Lean your phone on a wall, get down, and the camera counts for you. Do 10 and your apps open for 10 minutes.
 
 FREE
-- Lock single apps or whole groups, as many as you need
+- Lock single apps or whole groups
 - Set how long each unlock lasts: 5, 10, 15 or 20 minutes
 - One 5-minute skip a day
 - Push-ups, knee push-ups included
@@ -35,7 +35,7 @@ FREE
 ALL MOVES, $4.99 A MONTH
 - Squats, lunges, jumping jacks, sit-ups and plank, for days when your arms are done
 - A 4-week program that picks the move for each day, and a new one with an app update every month
-Renews every month until you cancel in iPhone Settings. If you stop, push-ups still open your apps.
+Renews automatically every month until you cancel in iPhone Settings. If you stop, push-ups still open your apps.
 
 PRIVATE
 Counting happens on your iPhone. Pictures are never saved or sent, and we never know which apps you lock.

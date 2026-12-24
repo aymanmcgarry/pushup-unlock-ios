@@ -32,12 +32,12 @@ Captions are set in bold, with the key word larger or underlined.
 
 Pasa menos tiempo en el teléfono. Elige las apps que se comen tu día y Palms Down las mantiene bloqueadas hasta que decidas ganarte unos minutos.
 
-Al tocar una app bloqueada, ves una pausa en vez de más contenido. Cuando usas los minutos que ganaste, el bloqueo regresa solo. El tiempo solo baja mientras usas una app bloqueada.
+Al tocar una app bloqueada, ves una pausa en vez de más contenido. Cuando usas los minutos que ganaste, el bloqueo regresa solo. El tiempo solo corre mientras usas una app bloqueada.
 
 Ganas minutos con lagartijas: 1 lagartija es 1 minuto. Apoya el teléfono en la pared, ponte en posición y la cámara cuenta por ti. Haz 10 y tus apps se abren por 10 minutos.
 
 GRATIS
-- Bloquea apps sueltas o grupos completos, todas las que necesites
+- Bloquea apps sueltas o grupos completos
 - Elige cuánto dura cada desbloqueo: 5, 10, 15 o 20 minutos
 - Un pase de 5 minutos al día
 - Lagartijas, también de rodillas
@@ -47,7 +47,7 @@ GRATIS
 TODOS LOS EJERCICIOS, PRICE AL MES
 - Sentadillas, desplantes, saltos de tijera, abdominales y plancha, para cuando tus brazos ya no puedan
 - Un programa de 4 semanas que elige el ejercicio de cada día, y uno nuevo cada mes con una actualización de la app
-Se renueva cada mes hasta que canceles en la Configuración del iPhone. Si lo dejas, las lagartijas siguen abriendo tus apps.
+Se renueva automáticamente cada mes hasta que canceles en la Configuración del iPhone. Si lo dejas, las lagartijas siguen abriendo tus apps.
 
 PRIVADO
 El conteo se hace en tu iPhone. Las imágenes nunca se guardan ni se envían, y nunca sabemos qué apps bloqueas.
@@ -82,7 +82,7 @@ Ao tocar em um app bloqueado, você vê uma pausa em vez de mais conteúdo. Quan
 Você ganha minutos com flexões: 1 flexão vale 1 minuto. Apoie o celular na parede, fique em posição e a câmera conta por você. Faça 10 e seus apps abrem por 10 minutos.
 
 GRÁTIS
-- Bloqueie apps avulsos ou grupos inteiros, quantos precisar
+- Bloqueie apps avulsos ou grupos inteiros
 - Escolha quanto dura cada desbloqueio: 5, 10, 15 ou 20 minutos
 - Um passe de 5 minutos por dia
 - Flexões, inclusive de joelhos
@@ -92,7 +92,7 @@ GRÁTIS
 TODOS OS EXERCÍCIOS, PRICE POR MÊS
 - Agachamentos, afundos, polichinelos, abdominais e prancha, para quando os braços não aguentarem mais
 - Um programa de 4 semanas que escolhe o exercício de cada dia, e um novo por mês com uma atualização do app
-Renova todo mês até você cancelar nos Ajustes do iPhone. Se você parar, as flexões continuam abrindo seus apps.
+Renova automaticamente todo mês até você cancelar nos Ajustes do iPhone. Se você parar, as flexões continuam abrindo seus apps.
 
 PRIVADO
 A contagem acontece no seu iPhone. As imagens nunca são salvas nem enviadas, e nunca sabemos quais apps você bloqueia.
@@ -127,7 +127,7 @@ Termos: https://jobcatcherapp.com/terms
 時間は腕立て伏せで獲得します。1回で1分。iPhoneを壁に立てかけて始めれば、カメラが回数を数えます。10回でアプリを10分間使えます。
 
 無料
-・アプリ単位でもグループ単位でも、必要なだけロック
+・アプリ単位でもグループ単位でもロック
 ・1回のロック解除で使える時間は5分、10分、15分、20分から選択
 ・1日1回、5分間のパス
 ・腕立て伏せ（膝つきも可）
@@ -172,7 +172,7 @@ Tippst du auf eine gesperrte App, siehst du eine Pause statt neuer Inhalte. Sind
 Minuten verdienst du mit Liegestützen: 1 Liegestütz ist 1 Minute. Lehne dein iPhone an eine Wand, geh in Position, und die Kamera zählt für dich. Nach 10 Liegestützen sind deine Apps 10 Minuten offen.
 
 KOSTENLOS
-- Einzelne Apps oder ganze Gruppen sperren, so viele du brauchst
+- Einzelne Apps oder ganze Gruppen sperren
 - Wähle, wie lange die Apps offen bleiben: 5, 10, 15 oder 20 Minuten
 - Ein Joker für 5 Minuten pro Tag
 - Liegestütze, auch auf den Knien
@@ -182,7 +182,7 @@ KOSTENLOS
 ALLE ÜBUNGEN, PRICE IM MONAT
 - Kniebeugen, Ausfallschritte, Hampelmänner, Sit-ups und Plank für Tage, an denen die Arme nicht mehr können
 - Ein 4-Wochen-Programm, das die Übung für jeden Tag aussucht. Jeden Monat bringt ein App-Update ein neues
-Verlängert sich jeden Monat, bis du in den iPhone-Einstellungen kündigst. Danach öffnen Liegestütze weiterhin deine Apps.
+Verlängert sich automatisch jeden Monat, bis du in den iPhone-Einstellungen kündigst. Danach öffnen Liegestütze weiterhin deine Apps.
 
 PRIVAT
 Gezählt wird auf deinem iPhone. Bilder werden nie gespeichert oder gesendet, und wir wissen nie, welche Apps du sperrst.
@@ -201,9 +201,9 @@ Nutzungsbedingungen: https://jobcatcherapp.com/terms
 
 ## French (France and Canada)
 
-- **Name (30 max):** Bloquer App : Palms Down
+- **Name (30 max):** Bloquer Apps : Palms Down
 - **Subtitle (30 max):** Pompes pour du temps d’écran
-- **Keywords (100 max):** bloqueur,application,compteur,limite,téléphone,sport,maison,squat,gainage,abdos,exercice,détox
+- **Keywords (100 max):** app,bloqueur,application,compteur,limite,téléphone,sport,maison,squat,gainage,abdos,exercice,détox
 - **Searches to aim for:** bloquer app, bloqueur application, temps d’écran, compteur de pompes
 - **Plan name (30 max):** Tous les exercices
 - **Plan description (45 max):** 5 exercices de plus, 1 programme par mois
@@ -217,7 +217,7 @@ Quand tu touches une app bloquée, tu vois une pause au lieu de nouveaux contenu
 Tu gagnes des minutes avec des pompes : 1 pompe vaut 1 minute. Appuie ton téléphone contre un mur, mets-toi en position, et la caméra compte pour toi. Fais-en 10 et tes apps s’ouvrent pendant 10 minutes.
 
 GRATUIT
-- Bloque des apps une par une ou par groupes entiers, autant que tu veux
+- Bloque des apps une par une ou par groupes entiers
 - Choisis la durée de chaque ouverture : 5, 10, 15 ou 20 minutes
 - Un joker de 5 minutes par jour
 - Les pompes, y compris sur les genoux
@@ -227,7 +227,7 @@ GRATUIT
 TOUS LES EXERCICES, PRICE PAR MOIS
 - Squats, fentes, jumping jacks, abdos et gainage, pour les jours où tes bras n’en peuvent plus
 - Un programme de 4 semaines qui choisit l’exercice de chaque jour, et un nouveau chaque mois avec une mise à jour de l’app
-Se renouvelle chaque mois jusqu’à l’annulation dans les Réglages de l’iPhone. Si tu arrêtes, les pompes ouvrent toujours tes apps.
+Se renouvelle automatiquement chaque mois jusqu’à l’annulation dans les Réglages de l’iPhone. Si tu arrêtes, les pompes ouvrent toujours tes apps.
 
 PRIVÉ
 Le comptage se fait sur ton iPhone. Les images ne sont jamais enregistrées ni envoyées, et nous ne savons jamais quelles apps tu bloques.
@@ -259,12 +259,12 @@ Canada needs its own French page in App Store Connect. The text can be the same.
 
 Pasa menos tiempo con el móvil. Elige las apps que se comen tu día y Palms Down las mantiene bloqueadas hasta que decidas ganarte unos minutos.
 
-Al tocar una app bloqueada, ves una pausa en vez de más contenido. Cuando gastas los minutos que has ganado, el bloqueo vuelve solo. El tiempo solo baja mientras usas una app bloqueada.
+Al tocar una app bloqueada, ves una pausa en vez de más contenido. Cuando gastas los minutos que has ganado, el bloqueo vuelve solo. El tiempo solo corre mientras usas una app bloqueada.
 
 Ganas minutos con flexiones: 1 flexión es 1 minuto. Apoya el móvil en la pared, ponte en posición y la cámara cuenta por ti. Haz 10 y tus apps se abren durante 10 minutos.
 
 GRATIS
-- Bloquea apps sueltas o grupos completos, todas las que necesites
+- Bloquea apps sueltas o grupos completos
 - Elige cuánto dura cada desbloqueo: 5, 10, 15 o 20 minutos
 - Un pase de 5 minutos al día
 - Flexiones, también de rodillas
@@ -274,7 +274,7 @@ GRATIS
 TODOS LOS EJERCICIOS, PRICE AL MES
 - Sentadillas, zancadas, saltos de tijera, abdominales y plancha, para cuando tus brazos ya no puedan más
 - Un programa de 4 semanas que elige el ejercicio de cada día, y uno nuevo cada mes con una actualización de la app
-Se renueva cada mes hasta que canceles en los Ajustes del iPhone. Si lo dejas, las flexiones siguen abriendo tus apps.
+Se renueva automáticamente cada mes hasta que canceles en los Ajustes del iPhone. Si lo dejas, las flexiones siguen abriendo tus apps.
 
 PRIVADO
 El recuento se hace en tu iPhone. Las imágenes nunca se guardan ni se envían, y nunca sabemos qué apps bloqueas.
@@ -294,8 +294,8 @@ Términos: https://jobcatcherapp.com/terms
 ## Italian
 
 - **Name (30 max):** Blocco App: Palms Down
-- **Subtitle (30 max):** Flessioni per tempo schermo
-- **Keywords (100 max):** blocca,utilizzo,contatore,telefono,limite,allenamento,casa,squat,plank,addominali,esercizi,focus
+- **Subtitle (30 max):** Flessioni per sbloccare le app
+- **Keywords (100 max):** blocca,tempo,utilizzo,schermo,contatore,telefono,limite,allenamento,casa,squat,plank,addominali
 - **Searches to aim for:** blocco app, blocca app, tempo di utilizzo, contatore flessioni
 - **Plan name (30 max):** Tutti gli esercizi
 - **Plan description (45 max):** 5 esercizi in più, ogni mese un programma
@@ -309,7 +309,7 @@ Quando tocchi un’app bloccata, vedi una pausa invece di altri contenuti. Finit
 I minuti si guadagnano con le flessioni: 1 flessione vale 1 minuto. Appoggia il telefono a una parete, mettiti in posizione e la fotocamera conta per te. Fanne 10 e le tue app restano aperte per 10 minuti.
 
 GRATIS
-- Blocca singole app o interi gruppi, quante ne vuoi
+- Blocca singole app o interi gruppi
 - Scegli quanto dura ogni sblocco: 5, 10, 15 o 20 minuti
 - Un pass da 5 minuti al giorno
 - Flessioni, anche sulle ginocchia
@@ -319,7 +319,7 @@ GRATIS
 TUTTI GLI ESERCIZI, PRICE AL MESE
 - Squat, affondi, jumping jack, addominali e plank, per i giorni in cui le braccia non ce la fanno più
 - Un programma di 4 settimane che sceglie l’esercizio di ogni giorno, e uno nuovo ogni mese con un aggiornamento dell’app
-Si rinnova ogni mese finché non annulli nelle Impostazioni dell’iPhone. Se smetti, le flessioni aprono ancora le tue app.
+Si rinnova automaticamente ogni mese finché non annulli nelle Impostazioni dell’iPhone. Se smetti, le flessioni aprono ancora le tue app.
 
 PRIVATO
 Il conteggio avviene sul tuo iPhone. Le immagini non vengono mai salvate né inviate, e non sappiamo mai quali app blocchi.
@@ -339,8 +339,8 @@ Termini: https://jobcatcherapp.com/terms
 ## Korean
 
 - **Name (30 max):** 앱 잠금·푸쉬업: Palms Down
-- **Subtitle (30 max):** 운동으로 얻는 스크린타임
-- **Keywords (100 max):** 앱차단,팔굽혀펴기,카운터,사용시간,제한,핸드폰,스마트폰,폰잠금,홈트,스쿼트,플랭크,집중,디지털디톡스,습관
+- **Subtitle (30 max):** 운동으로 얻는 스크린 타임
+- **Keywords (100 max):** 앱차단,스크린타임,푸시업,팔굽혀펴기,카운터,사용시간,제한,핸드폰,스마트폰,폰잠금,홈트,스쿼트,플랭크,집중,디지털디톡스,습관
 - **Searches to aim for:** 앱 잠금, 앱 차단, 푸쉬업 카운터, 스크린타임 제한
 - **Plan name (30 max):** 모든 운동
 - **Plan description (45 max):** 운동 5가지 추가, 매달 새 4주 프로그램
@@ -354,7 +354,7 @@ Termini: https://jobcatcherapp.com/terms
 시간은 푸쉬업으로 얻습니다. 1회가 1분입니다. 휴대폰을 벽에 기대 두고 자세를 잡으면 카메라가 횟수를 셉니다. 10회를 하면 앱이 10분 동안 열립니다.
 
 무료
-- 앱 하나씩 또는 그룹 전체를 필요한 만큼 잠금
+- 앱 하나씩 또는 그룹 전체 잠금
 - 한 번에 열리는 시간 선택: 5분, 10분, 15분, 20분
 - 하루 한 번 5분 패스
 - 푸쉬업(무릎 대고 하기 포함)
@@ -399,7 +399,7 @@ iOS 26.5 이상이 필요합니다. 앱은 한국어로 제공되며, 도움말,
 用伏地挺身賺分鐘：1 下換 1 分鐘。把手機靠在牆上，擺好姿勢，相機就會替你計數。做 10 下，你的 App 就能使用 10 分鐘。
 
 免費
-- 逐一鎖定 App 或鎖定整個群組，需要多少就鎖多少
+- 逐一鎖定 App，或鎖定整個群組
 - 選擇每次可使用的時間：5、10、15 或 20 分鐘
 - 每天一次 5 分鐘通行證
 - 伏地挺身，跪姿也算

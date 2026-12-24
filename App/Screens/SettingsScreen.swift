@@ -105,7 +105,7 @@ struct PrivacyScreen: View {
         ("Nothing leaves your iPhone", "\(AppInfo.name) has no account, no server, no ads and no tracking. We collect nothing."),
         ("The camera", "The camera only counts your moves. Pictures are checked on this iPhone as they arrive and thrown away at once. They are never saved or sent."),
         ("Your locked apps", "Apple gives the app sealed codes instead of names, so it never knows which apps you lock. Your choices, minutes and history are kept on this iPhone and go away when you delete the app."),
-        ("Buying", "Apple handles the payment. We never see your name or card. The plan renews every month until you cancel it in iPhone Settings. When it ends, push-ups still open your apps and your progress stays."),
+        ("Buying", "Apple handles the payment. We never see your name or card. The plan renews automatically every month until you cancel it in iPhone Settings. When it ends, push-ups still open your apps and your progress stays."),
         ("Your health", "This is not medical advice. Stop if anything hurts, and ask a doctor first if you aren’t sure exercise is safe for you."),
     ]
 
