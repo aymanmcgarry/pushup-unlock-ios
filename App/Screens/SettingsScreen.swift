@@ -1,0 +1,93 @@
+import SwiftUI
+
+struct SettingsScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Purchases.self) private var purchases
+    @State private var message: String?
+    @State private var showsPrivacy = false
+
+    var body: some View {
+        let settings = model.settings, costsASet = model.hasLocks && !settings.isPaused
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                TopBar(title: "Settings") { CloseButton { model.page = nil } }.padding(.bottom, 12)
+                button("Locked apps", costsASet ? "Changing these costs one set" : nil) { model.startGuarded(.changeApps) } side: {
+                    Text(settings.countsApps ? "\(settings.lockedCount)" : "Groups").foregroundStyle(Style.soft)
+                }
+                row("Set size") {
+                    Picker("Set size", selection: Binding { settings.setSize } set: { size in model.change { $0.setSize = size } }) {
+                        ForEach(Settings.setSizes, id: \.self) { Text("\($0)") }
+                    }.tint(Style.soft)
+                }
+                row("Warn me at 1 minute") { toggle("Warn me at 1 minute", settings.warnsAtOneMinute) { isOn in Task { await model.setWarning(isOn) } } }
+                row("Count without the camera", "Tap the screen with your nose") {
+                    toggle("Count without the camera", settings.countsWithoutCamera) { isOn in model.change { $0.countsWithoutCamera = isOn } }
+                }
+                row("Read the count aloud") { toggle("Read the count aloud", settings.readsAloud) { isOn in model.change { $0.readsAloud = isOn } } }
+                if settings.isPaused {
+                    button("Turn locks back on") { model.change { $0.isPaused = false } } side: { arrow }
+                } else if model.hasLocks {
+                    button("Pause all locks", "Also costs one set") { model.startGuarded(.pause) } side: { arrow }
+                }
+                button("Restore purchase") { Task { message = await purchases.restore() ? "Your five moves are open." : "No earlier purchase was found for this Apple Account." } } side: { arrow }
+                if let email = AppInfo.supportEmail, let url = URL(string: "mailto:\(email)") { row("Contact") { Link(email, destination: url).tint(Style.soft) } }
+                button("Privacy and terms") { showsPrivacy = true } side: { arrow }
+                Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
+                    .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 40)
+            }.padding(.horizontal, 26).padding(.vertical, 8)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
+        .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
+    }
+
+    private var arrow: some View { Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft) }
+
+    private func toggle(_ name: String, _ isOn: Bool, change: @escaping (Bool) -> Void) -> some View {
+        Toggle(name, isOn: Binding { isOn } set: { change($0) }).labelsHidden().tint(Style.lime)
+    }
+
+    private func row(_ title: String, _ text: String? = nil, @ViewBuilder side: () -> some View) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                if let text { Text(text).font(.lexend(15)).foregroundStyle(Style.soft) }
+            }
+            Spacer(minLength: 0)
+            side()
+        }
+        .font(.lexend(18, .medium)).padding(.vertical, 8).frame(minHeight: 66).contentShape(.rect)
+        .overlay(alignment: .bottom) { Style.line.frame(height: 1) }
+    }
+
+    private func button(_ title: String, _ text: String? = nil, action: @escaping () -> Void, @ViewBuilder side: () -> some View) -> some View {
+        Button(action: action) { row(title, text, side: side) }.buttonStyle(.plain)
+    }
+}
+
+struct PrivacyScreen: View {
+    @Environment(\.dismiss) private var dismiss
+    private let parts = [
+        ("Nothing leaves your iPhone", "\(AppInfo.name) has no account, no server, no ads and no tracking. We collect nothing."),
+        ("The camera", "The camera only counts your moves. Pictures are checked on this iPhone as they arrive and thrown away at once. They are never saved or sent."),
+        ("Your locked apps", "Apple gives the app sealed codes instead of names, so it never knows which apps you lock. Your choices, minutes and history are kept on this iPhone and go away when you delete the app."),
+        ("Buying", "Apple handles the payment. We never see your name or card."),
+        ("Your health", "This is not medical advice. Stop if anything hurts, and ask a doctor first if you aren’t sure exercise is safe for you."),
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                TopBar(title: "Privacy and terms") { CloseButton { dismiss() } }
+                ForEach(parts, id: \.0) { title, text in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(title).font(.lexend(19, .semibold)).accessibilityAddTraits(.isHeader)
+                        Note(text)
+                    }
+                }
+                Link("Terms of use (Apple’s standard terms)", destination: AppInfo.termsURL).font(.lexend(17, .medium)).tint(Style.lime).frame(minHeight: 44)
+                Text("Lettering: Lexend, © 2018 The Lexend Project Authors, SIL Open Font License 1.1.").font(.lexend(14)).foregroundStyle(Style.soft)
+            }.padding(26)
+        }.background(Style.dark)
+    }
+}

@@ -2,7 +2,7 @@
 
 An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1 minute.
 
-**Status:** design and plan only. The name Lock In and look 3 (Rings) are chosen. No app code until the owner approves the price and plan.
+**Status:** approved (look 3 Rings, logo C, $14.99 once) and being built. Not yet tried on a real iPhone.
 
 - Plan: https://claude.ai/artifact/QWDzRwBjZuKirHqJwxifyh
 - All 23 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
@@ -13,6 +13,15 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 - No server, account, tracking, ads or outside packages. Camera frames are never saved or sent.
 - iOS 26.5 or later, because the lock screen button opens the app with `ShieldActionResponse.openParentalControlsApp`.
 - Mac builds run by hand only, on GitHub's free minutes, which all the owner's apps share.
+
+## How the code is laid out
+- `Core/` the rules: counting, minutes, the lock's words, history. Test on any computer: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`
+- `App/` the screens, camera and purchase. `Shared/` what the app and its add-ons both use.
+- `Extensions/` `Monitor` locks the apps when the minutes are used, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
+- `project.yml` makes the Xcode project (`xcodegen generate`).
+- Mac checks: Actions > Check > Run workflow, by hand only. Logs and pictures land on the `check-results` branch.
+- Debug builds take `-pretend` (stand-in camera and Screen Time) and `-pretend -demo 13` (opens one of the 23 designed screens).
+- Apple allows 50 apps picked one by one. Whole categories don't count toward that.
 
 ## Prove first, on a real iPhone
 1. The lock screen button (`ShieldActionDelegate`), reported dead by one developer on iOS 27.2.1.

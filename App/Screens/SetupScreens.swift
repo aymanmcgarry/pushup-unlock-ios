@@ -1,0 +1,110 @@
+import SwiftUI
+
+struct OpeningScreen: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Page {
+            HStack(spacing: 11) {
+                Image("mark").resizable().frame(width: 40, height: 40).overlay { RoundedRectangle(cornerRadius: 9).stroke(Style.edge, lineWidth: 1) }
+                Text(AppInfo.name).font(.lexend(22, .semibold, relativeTo: .title2)).tracking(-0.6)
+            }.accessibilityElement(children: .combine)
+            Ring(lit: 10, thickness: 0.123).overlay { Image("figure-pushUps").resizable().scaledToFit().padding(72) }
+                .frame(maxWidth: 324).frame(maxWidth: .infinity).padding(.vertical, 34)
+            Title("Push-ups open your apps", size: 42)
+            Note("1 push-up is 1 minute. Locking apps is free, with no account.").padding(.top, 14)
+        } buttons: {
+            Button("Start") { model.stage = .placing }.buttonStyle(MainButton())
+        }
+    }
+}
+
+struct PlacingScreen: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Page {
+            Title("Lean your phone on a wall", size: 42).padding(.top, 14)
+            Note("Put it on the floor, screen facing you, about three steps away. The camera counts for you.").padding(.top, 16)
+            PlacingPicture().padding(.horizontal, -26).padding(.top, 60)
+        } buttons: {
+            Button("Turn on the camera") { model.startSet(.test) }.buttonStyle(MainButton())
+            Button("Test it later") { Task { await model.chooseApps() } }.buttonStyle(QuietButton())
+        }
+    }
+}
+
+/// The phone leaning on the wall, looking at someone doing a push-up.
+private struct PlacingPicture: View {
+    var body: some View {
+        Canvas { context, size in
+            let unit = size.width / 390, floor = 222 * unit
+            context.fill(Path(CGRect(x: 0, y: floor, width: size.width, height: 38 * unit)), with: .color(Style.panel))
+            context.fill(Path(CGRect(x: 354 * unit, y: 0, width: 36 * unit, height: floor)), with: .color(Style.panel))
+            var sight = Path()
+            for (from, to) in [((302.0, 168.0), (70.0, 62.0)), ((302, 190), (40, 204))] {
+                sight.move(to: CGPoint(x: from.0 * unit, y: from.1 * unit)); sight.addLine(to: CGPoint(x: to.0 * unit, y: to.1 * unit))
+            }
+            context.stroke(sight, with: .color(Style.lime), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [3, 9]))
+            var phone = context
+            phone.translateBy(x: 334 * unit, y: 220 * unit)
+            phone.rotate(by: .degrees(14))
+            phone.fill(Path(roundedRect: CGRect(x: -12 * unit, y: -92 * unit, width: 14 * unit, height: 92 * unit), cornerRadius: 5 * unit), with: .color(Style.lime))
+            let person = context.resolve(Image("figure-pushUps"))
+            let wide = 236 * unit, tall = wide * person.size.height / person.size.width
+            context.draw(person, in: CGRect(x: 30 * unit, y: floor - tall + 2 * unit, width: wide, height: tall))
+        }
+        .aspectRatio(390 / 260, contentMode: .fit).accessibilityHidden(true)
+    }
+}
+
+struct CounterWorksScreen: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Page {
+            Ring(lit: 3, pieces: 3).overlay { Image(systemName: "checkmark").font(.system(size: 76, weight: .semibold)) }
+                .frame(width: 298).frame(maxWidth: .infinity).padding(.vertical, 50)
+            Title("It counted all three", size: 42)
+            Note("You’ll never be stuck. Now pick the apps to lock.").padding(.top, 16)
+        } buttons: {
+            Button("Choose apps") { Task { await model.chooseApps() } }.buttonStyle(MainButton())
+        }
+    }
+}
+
+struct SetSizeScreen: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        let size = model.settings.setSize
+        Page {
+            Title("How many to open your apps?", size: 38).padding(.top, 10)
+            NumberRing(number: size, unit: "push-ups", lit: size, pieces: size, width: 266).frame(maxWidth: .infinity).padding(.vertical, 26)
+            Text("That opens them for \(size) minutes").font(.lexend(18, .medium)).frame(maxWidth: .infinity)
+            HStack(spacing: 10) {
+                ForEach(Settings.setSizes, id: \.self) { choice in
+                    Button { model.change { $0.setSize = choice } } label: {
+                        Text("\(choice)").font(.lexend(24, .semibold)).foregroundStyle(choice == size ? Style.dark : .white)
+                            .frame(maxWidth: .infinity, minHeight: 66).background(choice == size ? .white : Style.panel, in: .capsule)
+                    }.accessibilityAddTraits(choice == size ? .isSelected : [])
+                }
+            }.padding(.top, 20)
+            Note("Knee push-ups count too.").frame(maxWidth: .infinity).padding(.top, 22)
+        } buttons: {
+            Button("Lock my apps") { model.lockApps() }.buttonStyle(MainButton())
+        }
+    }
+}
+
+struct RefusedScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    var body: some View {
+        Page {
+            Ring(lit: 0).overlay { Image(systemName: "lock").font(.system(size: 76, weight: .medium)) }
+                .frame(width: 298).frame(maxWidth: .infinity).padding(.vertical, 46)
+            Title("Apps can’t lock yet")
+            Note("\(AppInfo.name) needs Screen Time access, and it is turned off. Turn it on in iPhone Settings, then come back here.").padding(.top, 14)
+        } buttons: {
+            Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }.buttonStyle(MainButton())
+            Button("Just count push-ups") { model.useWithoutLocks() }.buttonStyle(QuietButton())
+        }
+    }
+}

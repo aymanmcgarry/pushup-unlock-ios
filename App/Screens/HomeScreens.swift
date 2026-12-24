@@ -1,0 +1,96 @@
+import FamilyControls
+import SwiftUI
+
+struct HomeScreen: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let minutes = model.bank.minutesLeft, size = model.settings.setSize
+        VStack(spacing: 0) {
+            Page {
+                TopBar(title: AppInfo.name) {
+                    if model.hasLocks { Label(status, systemImage: model.isLocked ? "lock" : "lock.open").font(.lexend(16, .medium)) }
+                }
+                NumberRing(number: minutes, unit: minutes == 1 ? "minute" : "minutes", lit: min(minutes, size), pieces: size).frame(maxWidth: .infinity).padding(.top, 28)
+                VStack(spacing: 18) {
+                    Title(headline, size: 30).multilineTextAlignment(.center)
+                    if model.hasLocks { LockedIcons() }
+                    if let note { Note(note).multilineTextAlignment(.center) }
+                }.frame(maxWidth: .infinity).padding(.top, 34)
+            } buttons: {
+                if model.timerFailed {
+                    Button("Open my apps") { model.retryTimer() }.buttonStyle(MainButton())
+                } else if model.settings.isPaused {
+                    Button("Turn locks back on") { model.change { $0.isPaused = false } }.buttonStyle(MainButton())
+                } else {
+                    Button(model.bank.isOpen ? "\(model.settings.moveInUse.isHeld ? "Hold" : "Do") \(model.settings.amount) more" : model.settings.moveInUse.call(model.settings.amount)) { model.startSet(.earn) }
+                        .buttonStyle(MainButton())
+                }
+                if !model.hasLocks { Button("Choose apps to lock") { Task { await model.chooseApps() } }.buttonStyle(QuietButton()) }
+            }
+            HStack {
+                tab("Moves", "figure.strengthtraining.functional", .moves)
+                tab("Week", "chart.bar.fill", .week)
+                tab("Settings", "slider.horizontal.3", .settings)
+            }.padding(.horizontal, 24).padding(.top, 6)
+        }
+    }
+
+    private var status: String { "\(model.settings.countsApps ? "\(model.settings.lockedCount) " : "")\(model.isLocked ? "locked" : "open")" }
+
+    private var headline: String {
+        if !model.hasLocks { return "Nothing is locked yet" }
+        if model.settings.isPaused { return "Your locks are paused" }
+        if model.timerFailed { return "Your minutes are ready" }
+        if model.bank.isOpen, model.bank.isSkip { return "Skip used" }
+        return "\(model.settings.lockedPhrase) \(model.isLocked ? "locked" : "open")"
+    }
+
+    private var note: String? {
+        if !model.hasLocks || model.settings.isPaused || model.timerFailed { return nil }
+        if model.bank.isOpen { return model.bank.isSkip ? "Your next skip is tomorrow." : "Time stops when you put the phone down." }
+        return nil
+    }
+
+    private func tab(_ title: String, _ icon: String, _ page: AppModel.Page) -> some View {
+        Button { model.page = page } label: {
+            VStack(spacing: 5) {
+                Image(systemName: icon).font(.system(size: 20, weight: .medium)).frame(height: 25)
+                Text(title).font(.lexend(14, .medium))
+            }.frame(maxWidth: .infinity, minHeight: 50).contentShape(.rect)
+        }
+    }
+}
+
+/// The icons of the locked apps. Apple draws them, so the app never learns which they are.
+private struct LockedIcons: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        HStack(spacing: 10) {
+            #if DEBUG
+            if model.isPretend { SampleIcons() }
+            #endif
+            let apps = Array(model.picked.applicationTokens.prefix(6))
+            ForEach(apps, id: \.self) { Label($0).labelStyle(.iconOnly).scaleEffect(1.5).frame(width: 44, height: 44) }
+            ForEach(Array(model.picked.categoryTokens.prefix(6 - apps.count)), id: \.self) { Label($0).labelStyle(.iconOnly).scaleEffect(1.5).frame(width: 44, height: 44) }
+        }.accessibilityHidden(true)
+    }
+}
+
+struct DoneScreen: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        let minutes = model.bank.minutesLeft, size = model.settings.setSize, opened = model.bank.isOpen && !model.timerFailed
+        Page {
+            NumberRing(number: opened ? minutes : size, unit: opened ? "minutes" : model.settings.moveInUse.isHeld ? "done" : model.settings.moveInUse.title.lowercased(), lit: size, pieces: size, width: 326)
+                .frame(maxWidth: .infinity).padding(.top, 54).padding(.bottom, 40)
+            Title(opened ? "Your apps are open" : model.timerFailed ? "Your minutes are saved" : "Set counted")
+            Note(opened ? "Go back to what you were opening. Time only runs down while you use a locked app."
+                 : model.timerFailed ? "Your iPhone couldn’t start the timer, so your apps are still locked." : "It’s in your week. No apps are locked right now.").padding(.top, 14)
+        } buttons: {
+            if model.timerFailed { Button("Open my apps") { model.retryTimer() }.buttonStyle(MainButton()) }
+            else { Button("Done") { model.stage = .home }.buttonStyle(MainButton()) }
+            Button("\(model.settings.moveInUse.isHeld ? "Hold" : "Do") \(model.settings.amount) more\(opened ? ", get \(size) more" : "")") { model.startSet(.earn) }.buttonStyle(QuietButton())
+        }
+    }
+}

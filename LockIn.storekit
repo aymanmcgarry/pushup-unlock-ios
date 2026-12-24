@@ -1,0 +1,20 @@
+{
+  "identifier" : "LOCKINST",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : false,
+      "internalID" : "6710000001",
+      "localizations" : [
+        { "description" : "Squats, lunges, jacks, sit-ups and plank", "displayName" : "Five more moves", "locale" : "en_US" }
+      ],
+      "productID" : "app.lockinpushups.moves",
+      "referenceName" : "Five more moves",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}

@@ -1,0 +1,111 @@
+import SwiftUI
+
+enum Style {
+    static let dark = Color(red: 11 / 255, green: 10 / 255, blue: 20 / 255)
+    static let panel = Color(red: 38 / 255, green: 36 / 255, blue: 58 / 255)
+    static let edge = Color(red: 74 / 255, green: 70 / 255, blue: 104 / 255)
+    static let line = Color(red: 45 / 255, green: 42 / 255, blue: 66 / 255)
+    static let soft = Color(red: 185 / 255, green: 182 / 255, blue: 204 / 255)
+    static let lime = Color(red: 182 / 255, green: 1, blue: 60 / 255)
+
+    /// The ring's ten colors, clockwise from the top.
+    static let ring: [Color] = [0xB6FF3C, 0x7DFB5B, 0x3DF08A, 0x19E3C0, 0x1FC4F5, 0x3E93FF, 0x7A6BFF, 0xB455FF, 0xEE45D8, 0xFF4B9A].map(color)
+
+    private static func color(_ hex: Int) -> Color {
+        Color(red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
+    }
+}
+
+extension Move {
+    var color: Color {
+        switch self {
+        case .pushUps: Style.ring[0]
+        case .squats: Style.ring[3]
+        case .lunges: Style.ring[4]
+        case .jumpingJacks: Style.ring[6]
+        case .sitUps: Style.ring[8]
+        case .plank: Style.ring[9]
+        }
+    }
+}
+
+extension Font {
+    enum LexendWeight: String { case regular = "Lexend-Regular", medium = "Lexend-Medium", semibold = "Lexend-SemiBold" }
+
+    static func lexend(_ size: CGFloat, _ weight: LexendWeight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
+        .custom(weight.rawValue, size: size, relativeTo: style)
+    }
+}
+
+struct Title: View {
+    let text: String
+    var size: CGFloat = 40
+    init(_ text: String, size: CGFloat = 40) { self.text = text; self.size = size }
+
+    var body: some View {
+        Text(text).font(.lexend(size, .semibold, relativeTo: .largeTitle)).tracking(-size * 0.045).lineSpacing(-2)
+            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+    }
+}
+
+struct Note: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View { Text(text).font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true) }
+}
+
+struct MainButton: ButtonStyle {
+    var fill = Style.lime
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.lexend(18, .semibold)).foregroundStyle(Style.dark).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 58).background(fill, in: .capsule)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1).animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+}
+
+struct QuietButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.lexend(17, .medium)).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 48)
+            .contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+struct CloseButton: View {
+    var fill = Style.panel
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "xmark").font(.system(size: 16, weight: .semibold)).foregroundStyle(.white).frame(width: 44, height: 44).background(fill, in: .circle)
+        }.accessibilityLabel("Close")
+    }
+}
+
+/// A title on the left and something on the right.
+struct TopBar<Side: View>: View {
+    let title: String
+    @ViewBuilder var side: Side
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(title).font(.lexend(22, .semibold, relativeTo: .title2)).tracking(-0.6).accessibilityAddTraits(.isHeader)
+            Spacer()
+            side
+        }.frame(minHeight: 44)
+    }
+}
+
+/// A screen with its buttons fixed at the bottom. The rest scrolls only when it doesn't fit.
+struct Page<Content: View, Buttons: View>: View {
+    @ViewBuilder var content: Content
+    @ViewBuilder var buttons: Buttons
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 16)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 4) { buttons }.padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 8).background(Style.dark)
+        }
+        .background(Style.dark)
+    }
+}

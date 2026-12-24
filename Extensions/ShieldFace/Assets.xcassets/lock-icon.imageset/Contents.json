@@ -1,0 +1,13 @@
+{
+ "info": {
+  "author": "xcode",
+  "version": 1
+ },
+ "images": [
+  {
+   "idiom": "universal",
+   "filename": "lock-icon.png",
+   "scale": "3x"
+  }
+ ]
+}

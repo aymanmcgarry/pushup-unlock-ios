@@ -1,0 +1,121 @@
+import AVFoundation
+import Observation
+import UIKit
+
+/// One set from start to finish: watches or feels each repetition, counts aloud, and says when it's done.
+@MainActor
+@Observable
+final class SetSession {
+    enum Mode { case starting, camera, touch }
+
+    private(set) var counter: SetCounter
+    private(set) var mode: Mode = .starting
+    private(set) var hasSeenSomeone = false
+    private(set) var isLost = false
+    /// These switch to push-ups if the camera can't be used, because only push-ups can be counted by touch.
+    private(set) var move: Move
+    private(set) var goal: Int
+
+    var preview: AVCaptureSession? { eyes?.preview }
+
+    @ObservationIgnored private var eyes: PoseSource?
+    @ObservationIgnored private let voice: Voice?
+    @ObservationIgnored private let onDone: (Move, Int) -> Void
+    @ObservationIgnored private let pushUpGoal: Int
+    @ObservationIgnored private var startedAt: TimeInterval?
+    @ObservationIgnored private var hasEnded = false
+
+    /// Time to walk back from the phone before being told it can't see anyone.
+    private static let timeToGetReady: TimeInterval = 12
+
+    init(move: Move, goal: Int, pushUpGoal: Int, eyes: PoseSource?, readsAloud: Bool, onDone: @escaping (Move, Int) -> Void) {
+        self.move = move
+        self.goal = goal
+        self.pushUpGoal = pushUpGoal
+        self.eyes = eyes
+        self.onDone = onDone
+        voice = readsAloud ? Voice() : nil
+        counter = SetCounter(move: move, goal: goal)
+    }
+
+    var left: Int { goal - counter.count }
+
+    func start() async {
+        UIApplication.shared.isIdleTimerDisabled = true
+        guard let eyes else { return countByTouch() }
+        eyes.onPose = { [weak self] in self?.see($0) }
+        if await eyes.start() { mode = .camera } else { countByTouch() }
+        if hasEnded { eyes.stop() }
+    }
+
+    private func countByTouch() {
+        if move != .pushUps {
+            move = .pushUps
+            goal = pushUpGoal
+            counter = SetCounter(move: .pushUps, goal: pushUpGoal)
+        }
+        mode = .touch
+    }
+
+    func end() {
+        hasEnded = true
+        eyes?.stop()
+        eyes?.onPose = nil
+        voice?.stop()
+        UIApplication.shared.isIdleTimerDisabled = false
+    }
+
+    func touch() {
+        guard mode == .touch, counter.touch(at: ProcessInfo.processInfo.systemUptime) else { return }
+        counted()
+    }
+
+    private func see(_ pose: Pose) {
+        guard !hasEnded else { return }
+        let start = startedAt ?? pose.time
+        startedAt = start
+        let didCount = counter.see(pose)
+        if !hasSeenSomeone, counter.hasSeenSomeone {
+            hasSeenSomeone = true
+            voice?.say("Ready")
+        }
+        let lost = counter.isLost && (hasSeenSomeone || pose.time - start > Self.timeToGetReady)
+        if lost != isLost {
+            isLost = lost
+            if lost { voice?.say(move.lostTitle) }
+        }
+        if didCount { counted() }
+    }
+
+    private func counted() {
+        // Every second of a plank would be a lot of talking.
+        if !move.isHeld || counter.count % 10 == 0 || left <= 5 { voice?.say("\(counter.count)") }
+        guard counter.isDone else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(0.9))
+            guard !hasEnded else { return }
+            end()
+            onDone(move, goal)
+        }
+    }
+}
+
+/// Says the count out loud, over any music that is playing.
+@MainActor
+final class Voice {
+    private let speaker = AVSpeechSynthesizer()
+
+    init() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .voicePrompt, options: [.mixWithOthers, .duckOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+    }
+
+    func say(_ words: String) {
+        speaker.stopSpeaking(at: .immediate)
+        speaker.speak(AVSpeechUtterance(string: words))
+    }
+
+    func stop() {
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+}

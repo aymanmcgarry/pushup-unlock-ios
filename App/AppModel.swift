@@ -1,0 +1,191 @@
+import FamilyControls
+import Observation
+import SwiftUI
+import UserNotifications
+
+/// Why a set is being done, which decides what happens when it is finished.
+enum SetPurpose { case test, earn, changeApps, pause }
+
+/// What is happening in the app, and the only place that changes it.
+@MainActor
+@Observable
+final class AppModel {
+    enum Stage: Equatable { case opening, placing, counting(SetPurpose), counterWorks, setSize, home, done, refused }
+    enum Page: String, Identifiable { case moves, week, settings; var id: String { rawValue } }
+
+    var stage: Stage
+    var page: Page?
+    var isPicking = false
+    var picked: FamilyActivitySelection
+    var alert: String?
+
+    private(set) var settings: Settings
+    private(set) var bank: TimeBank
+    private(set) var history: History
+    private(set) var isAllowed: Bool
+    /// The phone refused to start the timer, so the apps stay locked until it works.
+    private(set) var timerFailed = false
+
+    @ObservationIgnored let screenTime: ScreenTime
+    @ObservationIgnored let makeEyes: () -> PoseSource
+    @ObservationIgnored private let store: SharedStore
+    /// True while the phone's Screen Time is a stand-in, so sample apps are shown.
+    @ObservationIgnored let isPretend: Bool
+
+    init(store: SharedStore, screenTime: ScreenTime, isPretend: Bool = false, makeEyes: @escaping () -> PoseSource) {
+        self.store = store
+        self.screenTime = screenTime
+        self.isPretend = isPretend
+        self.makeEyes = makeEyes
+        settings = store.settings
+        bank = store.bank
+        history = store.history
+        picked = store.selection
+        isAllowed = screenTime.isAllowed
+        stage = store.settings.isSetUp ? .home : .opening
+    }
+
+    static func start() -> AppModel {
+        #if DEBUG
+        if let pretend = Pretend.model() { return pretend }
+        #endif
+        return AppModel(store: .main, screenTime: PhoneScreenTime()) { PoseCamera() }
+    }
+
+    var hasLocks: Bool { isAllowed && settings.lockedCount > 0 }
+    var isLocked: Bool { hasLocks && !settings.isPaused && !bank.isOpen }
+
+    func change(_ edit: (inout Settings) -> Void) {
+        edit(&settings)
+        store.settings = settings
+        screenTime.refreshLocks()
+    }
+
+    // MARK: Coming back to the app
+
+    /// The add-ons may have used minutes, or the lock's button may have been tapped, while the app was away.
+    func returned(now: Date = .now) {
+        bank = store.bank
+        isAllowed = screenTime.isAllowed
+        if stage == .refused, isAllowed {
+            settings.lockedCount == 0 ? openPicker() : (stage = .home)
+        }
+        guard let asked = store.askedForSet else { return }
+        store.askedForSet = nil
+        guard now.timeIntervalSince(asked) < 120, settings.isSetUp, stage == .home || stage == .done else { return }
+        page = nil
+        startSet(.earn)
+    }
+
+    // MARK: Setting up
+
+    func chooseApps() async {
+        isAllowed = await screenTime.ask()
+        isAllowed ? openPicker() : (stage = .refused)
+    }
+
+    func openPicker() {
+        guard !isPretend else { return finishedPicking(count: 6, countsApps: true) }
+        picked = store.selection
+        isPicking = true
+    }
+
+    func finishedPicking() {
+        let single = picked.applicationTokens.count
+        guard single <= Locks.mostSingleApps else {
+            alert = "Apple lets an app lock up to \(Locks.mostSingleApps) apps picked one by one. Tick whole groups instead to lock more."
+            picked = store.selection
+            return
+        }
+        store.selection = picked
+        finishedPicking(count: single + picked.categoryTokens.count + picked.webDomainTokens.count,
+                        countsApps: picked.categoryTokens.isEmpty && picked.webDomainTokens.isEmpty)
+    }
+
+    private func finishedPicking(count: Int, countsApps: Bool) {
+        let isFirstTime = !settings.isSetUp || settings.lockedCount == 0
+        change { $0.lockedCount = count; $0.countsApps = countsApps }
+        // The timer watches particular apps, so it has to learn about the new ones.
+        if bank.isOpen { bank.restartTimer(now: .now); saveBankAndStartTimer() }
+        guard count > 0 else { return }
+        stage = isFirstTime ? .setSize : .home
+    }
+
+    func lockApps() {
+        change { $0.isSetUp = true; $0.isPaused = false }
+        stage = .home
+    }
+
+    /// Screen Time was refused. Sets still count, but nothing is locked.
+    func useWithoutLocks() {
+        change { $0.isSetUp = true }
+        stage = .home
+    }
+
+    // MARK: Sets
+
+    func startSet(_ purpose: SetPurpose) {
+        page = nil
+        stage = .counting(purpose)
+    }
+
+    /// Changing the apps or pausing costs one set, so a weak moment isn't enough. It's free when nothing is locked.
+    func startGuarded(_ purpose: SetPurpose) {
+        if hasLocks, !settings.isPaused { startSet(purpose) } else { page = nil; finishGuarded(purpose) }
+    }
+
+    private func finishGuarded(_ purpose: SetPurpose) {
+        stage = .home
+        if purpose == .pause { change { $0.isPaused = true } }
+        if purpose == .changeApps {
+            if isAllowed { openPicker() } else { Task { await chooseApps() } }
+        }
+    }
+
+    func leaveSet(_ purpose: SetPurpose) { stage = purpose == .test ? .placing : .home }
+
+    func finishSet(_ purpose: SetPurpose, move: Move, amount: Int, now: Date = .now) {
+        guard purpose != .test else { return stage = .counterWorks }
+        let earned = purpose == .earn ? settings.setSize : 0
+        history.add(move, amount: amount, minutes: earned, on: Day.key(now))
+        store.history = history
+        guard purpose == .earn else { return finishGuarded(purpose) }
+        if hasLocks, !settings.isPaused {
+            bank = store.bank
+            bank.add(minutes: earned, now: now)
+            saveBankAndStartTimer()
+        }
+        stage = .done
+    }
+
+    private func saveBankAndStartTimer() {
+        store.bank = bank
+        do {
+            try screenTime.startTimer()
+            screenTime.refreshLocks()
+            timerFailed = false
+        } catch {
+            timerFailed = true
+            alert = "Your iPhone couldn’t start the timer, so the apps are still locked. Your minutes are saved. Tap “Open my apps” to try again."
+        }
+    }
+
+    /// For when the timer didn't start the first time.
+    func retryTimer() { saveBankAndStartTimer() }
+
+    // MARK: Paid moves
+
+    func choose(_ move: Move) { change { $0.move = move } }
+
+    /// A refunded purchase puts the person back on push-ups.
+    func ownershipChanged(isPaid: Bool) { if !isPaid, !settings.move.isFree { choose(.pushUps) } }
+
+    // MARK: Settings
+
+    func setWarning(_ isOn: Bool) async {
+        guard isOn else { return change { $0.warnsAtOneMinute = false } }
+        let isAllowed = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        change { $0.warnsAtOneMinute = isAllowed }
+        if !isAllowed { alert = "Notifications are turned off for \(AppInfo.name). You can turn them on in iPhone Settings." }
+    }
+}
