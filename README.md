@@ -5,7 +5,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 **Status:** approved (look 3 Rings, logo C, $4.99 a month since Dec 24, replacing the earlier one-time price) and built. Tested in the iPhone simulator, not yet on a real iPhone.
 
 - Plan: https://claude.ai/artifact/QWDzRwBjZuKirHqJwxifyh
-- All 23 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
+- All 25 steps: https://claude.ai/artifact/Vw1dHN1JLCNPbceAUU7gFR
 
 - Next steps: [ask Apple for app-locking access](docs/apple-request.md), [first test on a real iPhone](docs/iphone-test.md), [App Store page draft](docs/store-listing.md)
 
@@ -18,7 +18,7 @@ An iPhone app that locks the apps you choose. Push-ups open them: 1 push-up is 1
 
 ## How the code is laid out
 - `Core/` the rules: counting, minutes, the lock's words, history. Test on any computer: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`
-- Every sentence is ready for translation: words go through `String(localized:)` or a SwiftUI text, and end up in `Shared/Localizable.xcstrings`. Fill it with `xcodebuild -exportLocalizations`. Write whole sentences, never pieces glued together.
+- Every sentence is translated into nine languages, which stay out of the first version: words go through `String(localized:)` or a SwiftUI text, and end up in `Shared/Localizable.xcstrings`. `python3 tools/words.py` fails when one is missing. Write whole sentences, never pieces glued together.
 - `App/` the screens, camera and purchase. `Shared/` what the app and its add-ons both use.
 - `Extensions/` `Monitor` locks the apps when the minutes are used, `ShieldAction` answers the lock's buttons, `ShieldFace` gives the lock its look.
 - `project.yml` makes the Xcode project (`xcodegen generate`).
