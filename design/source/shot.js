@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');const F=JSON.parse(fs.readFileSync('/tmp/w/d/screens.json'));const L=JSON.parse(fs.readFileSync('/tmp/w/d/logos.json'));
+const pat=new RegExp(process.argv[2]||'.');const S=+(process.argv[3]||1);
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});fs.mkdirSync('/tmp/w/d/o',{recursive:true});
+const J=Object.entries(F).filter(([k])=>pat.test(k)).map(([k,h])=>[k,h,390,844,S]).concat(Object.entries(L).filter(([k])=>pat.test('logo'+k)).map(([k,h])=>['logo'+k,h,1024,1024,1]));
+let i=0;await Promise.all([0,1,2].map(async w=>{const p={};while(i<J.length){const [k,h,W,H,s]=J[i++];const g=p[s]??=await b.newPage({deviceScaleFactor:s});await g.setViewportSize({width:W,height:H});fs.writeFileSync('/tmp/w/d/_'+k+'.html','<!doctype html><meta charset=utf8><link rel=stylesheet href=fonts.css><style>*{box-sizing:border-box}i{display:block;font-style:normal}body{margin:0}</style>'+h);await g.goto('file:///tmp/w/d/_'+k+'.html');await g.evaluate(()=>document.fonts.ready);await g.screenshot({path:'/tmp/w/d/o/'+k+'.png'})}}));await b.close()})()
