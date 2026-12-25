@@ -12,7 +12,7 @@ struct WeekScreen: View {
                 TopBar(title: "This week") { CloseButton { model.page = nil } }
                 // With push-ups alone the count leads. With several moves, only the minutes can be added up.
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(totals.count == 1 ? totals[0].amount : minutes)").font(.lexend(92, .semibold, relativeTo: .largeTitle)).tracking(-4.5).padding(.top, 18)
+                    Text("\(totals.count == 1 ? totals[0].amount : minutes)").font(.lexend(92, .semibold, relativeTo: .largeTitle)).tight(-4.5).padding(.top, 18)
                     Note(summary(totals, minutes))
                 }.accessibilityElement(children: .combine) // the sentence starts with the number
                 HStack(alignment: .bottom, spacing: 9) { ForEach(week) { column($0, most: best?.minutes ?? 0) } }.frame(height: 372, alignment: .bottom).padding(.top, 34)
@@ -29,7 +29,7 @@ struct WeekScreen: View {
         case 0: String(localized: "Your first set will show up here.")
         case 1 where !totals[0].move.isHeld: String(localized: "\(totals[0].move.titleInside), \(minutes) minutes earned")
         case 1: String(localized: "seconds of plank, \(minutes) minutes earned")
-        default: String(localized: "minutes earned") + "\n" + totals.map { $0.move.phrase($0.amount) }.joined(separator: ", ")
+        default: String(localized: "minutes earned") + "\n" + totals.map { $0.move.phrase($0.amount) }.formatted(.list(type: .and, width: .narrow))
         }
     }
 
@@ -42,9 +42,9 @@ struct WeekScreen: View {
     private func column(_ bar: History.Bar, most: Int) -> some View {
         let step = max(5, Int((Double(most) / 12).rounded(.up))), blocks = Int((Double(bar.minutes) / Double(step)).rounded(.up))
         return VStack(spacing: 5) {
-            Text("\(bar.minutes)").font(.custom("Lexend-SemiBold", fixedSize: 18)).padding(.bottom, 4).minimumScaleFactor(0.6).lineLimit(1)
+            Text("\(bar.minutes)").font(.fixedLexend(18, .semibold)).padding(.bottom, 4).minimumScaleFactor(0.6).lineLimit(1)
             ForEach((0..<blocks).reversed(), id: \.self) { RoundedRectangle(cornerRadius: 4).fill(Style.ring[min(9, $0)]).frame(height: 20) }
-            Text(bar.label).font(.custom(bar.isToday ? "Lexend-SemiBold" : "Lexend-Regular", fixedSize: 13)).foregroundStyle(bar.isToday ? .white : Style.soft).lineLimit(1).minimumScaleFactor(0.7)
+            Text(bar.label).font(.fixedLexend(13, bar.isToday ? .semibold : .regular)).foregroundStyle(bar.isToday ? .white : Style.soft).lineLimit(1).minimumScaleFactor(0.7)
                 .frame(width: 60).frame(width: 0).padding(.top, 6) // long words for today must not make the column wider
         }
         .frame(maxWidth: .infinity)

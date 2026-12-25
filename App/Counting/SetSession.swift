@@ -127,10 +127,15 @@ final class Voice {
         }
     }
 
+    /// Apple names some voices by region only, such as "ar-001" for Arabic.
+    static func voice(for language: String) -> AVSpeechSynthesisVoice? {
+        AVSpeechSynthesisVoice(language: language) ?? AVSpeechSynthesisVoice.speechVoices().first { $0.language.hasPrefix(language.prefix(2) + "-") }
+    }
+
     func say(_ words: String) {
         speaker.stopSpeaking(at: .immediate)
         let line = AVSpeechUtterance(string: words)
-        line.voice = Bundle.main.preferredLocalizations.first.flatMap { AVSpeechSynthesisVoice(language: $0) }
+        line.voice = Bundle.main.preferredLocalizations.first.flatMap(Self.voice)
         speaker.speak(line)
     }
 

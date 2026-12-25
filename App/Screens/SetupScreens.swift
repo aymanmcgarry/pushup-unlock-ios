@@ -7,7 +7,7 @@ struct OpeningScreen: View {
         Page {
             HStack(spacing: 11) {
                 Image("mark").resizable().frame(width: 40, height: 40).overlay { RoundedRectangle(cornerRadius: 9).stroke(Style.edge, lineWidth: 1) }
-                Text(AppInfo.name).font(.lexend(22, .semibold, relativeTo: .title2)).tracking(-0.6)
+                Text(AppInfo.name).font(.lexend(22, .semibold, relativeTo: .title2)).tight(-0.6)
             }.accessibilityElement(children: .combine)
             Ring(lit: 10, thickness: 0.123).overlay { Image("figure-pushUps").resizable().scaledToFit().padding(72 * fit) }
                 .frame(maxWidth: 324 * fit).frame(maxWidth: .infinity).padding(.vertical, 34 * fit)

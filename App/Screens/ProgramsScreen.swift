@@ -52,7 +52,7 @@ struct ProgramsScreen: View {
         HStack(spacing: 16) {
             ProgramRing(program: program, run: model.settings.runs[program.id]).frame(width: 82, height: 82)
             VStack(alignment: .leading, spacing: 3) {
-                Text(program.name).font(.lexend(21, .semibold)).tracking(-0.4)
+                Text(program.name).font(.lexend(21, .semibold)).tight(-0.4)
                 Text(program.line).font(.lexend(16)).foregroundStyle(Style.soft).fixedSize(horizontal: false, vertical: true)
                 Text(state).font(.lexend(15, .medium)).foregroundStyle(Style.lime)
             }
@@ -78,7 +78,7 @@ private struct ProgramScreen: View {
             HStack { Spacer(); CloseButton { dismiss() } }.padding(.trailing, -8)
             HStack(spacing: 20) {
                 ProgramRing(program: program, run: run).frame(width: 112, height: 112)
-                    .overlay { VStack(spacing: 0) { Text("\(done)").font(.custom("Lexend-SemiBold", fixedSize: 32)); Text("of \(program.sessions.count)").font(.custom("Lexend-Regular", fixedSize: 14)).foregroundStyle(Style.soft) } }
+                    .overlay { VStack(spacing: 0) { Text("\(done)").font(.fixedLexend(32, .semibold)); Text("of \(program.sessions.count)").font(.fixedLexend(14)).foregroundStyle(Style.soft) } }
                     .accessibilityElement(children: .ignore).accessibilityLabel("\(done) of \(program.sessions.count) days done")
                 VStack(alignment: .leading, spacing: 8) { Title(program.name, size: 34); Note(program.line) }
             }
@@ -112,7 +112,7 @@ private struct ProgramScreen: View {
     private func square(_ session: Program.Session, isDone: Bool) -> some View {
         VStack(spacing: 4) {
             Image("figure-\(session.move.rawValue)").resizable().renderingMode(.template).scaledToFit().frame(height: 26)
-            Text("\(session.sets)").font(.custom("Lexend-SemiBold", fixedSize: 15))
+            Text("\(session.sets)").font(.fixedLexend(15, .semibold))
         }
         .foregroundStyle(isDone ? Style.dark : session.move.color)
         .padding(.horizontal, 5).frame(maxWidth: .infinity, minHeight: 62).background(isDone ? session.move.color : Style.panel, in: .rect(cornerRadius: 12))

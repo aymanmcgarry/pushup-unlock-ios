@@ -16,7 +16,7 @@ struct PayScreen: View {
     var body: some View {
         Page {
             HStack {
-                Text("All Moves").font(.lexend(22, .semibold, relativeTo: .title2)).tracking(-0.6)
+                Text("All Moves").font(.lexend(22, .semibold, relativeTo: .title2)).tight(-0.6)
                 Spacer()
                 CloseButton { dismiss() }
             }.padding(.trailing, -8)
@@ -67,8 +67,8 @@ struct PayScreen: View {
     @ViewBuilder private var price: some View {
         if let product = purchases.product {
             VStack(spacing: 0) {
-                Text(product.displayPrice).font(.custom("Lexend-SemiBold", fixedSize: 46 * fit)).tracking(-2 * fit).lineLimit(1).minimumScaleFactor(0.4)
-                Text("a month").font(.custom("Lexend-Regular", fixedSize: 17 * max(0.85, fit))).foregroundStyle(Style.soft)
+                Text(product.displayPrice).font(.fixedLexend(46 * fit, .semibold)).tight(-2 * fit).lineLimit(1).minimumScaleFactor(0.4)
+                Text("a month").font(.fixedLexend(17 * max(0.85, fit))).foregroundStyle(Style.soft)
             }.padding(.horizontal, 36 * fit).accessibilityElement(children: .combine)
         }
     }

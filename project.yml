@@ -14,7 +14,7 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
   configs:
-    # Spanish, Portuguese and Japanese stay out of version 1. Delete the Release line to switch them on,
+    # The other languages stay out of version 1. Delete the Release line to switch them on,
     # after the steps in docs/store-listing-languages.md.
     Release: { EXCLUDED_SOURCE_FILE_NAMES: "Localizable.xcstrings InfoPlist.xcstrings" }
     # Test purchases are broken in the iOS 26.3 to 26.5 simulators, so tests run on 26.2.

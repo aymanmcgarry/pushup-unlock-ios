@@ -23,10 +23,11 @@ const title = text => text.replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '
   for (const language of wanted === 'all' ? Object.keys(captions) : [wanted]) {
     fs.mkdirSync(path.join(out, language), { recursive: true })
     for (const [i, draw] of pictures.entries()) {
-      await page.setContent(`<!doctype html><html lang="${language}"><meta charset="utf-8"><style>${font}
-        html{background:#0B0A14}        body{margin:0;width:1320px;height:2868px;overflow:hidden;position:relative;color:#fff;font-family:Lexend,'Noto Sans CJK JP','Noto Sans CJK KR','Noto Sans CJK TC',sans-serif}
+      await page.setContent(`<!doctype html><html lang="${language}" dir="${language === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><style>${font}
+        html{background:#0B0A14}        body{margin:0;width:1320px;height:2868px;overflow:hidden;position:relative;color:#fff;font-family:Lexend,'SF Arabic','Geeza Pro','Noto Sans CJK JP','Noto Sans CJK KR','Noto Sans CJK TC',sans-serif}
         h1{position:absolute;left:70px;right:70px;top:0;height:540px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:128px;line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
         p{position:absolute;left:0;right:0;top:505px;margin:0;text-align:center;font-size:44px;font-weight:500;color:#CFCDDE}
+        html[lang=ar] h1{letter-spacing:0;line-height:1.3} /* Arabic letters are joined */
         em{font-style:normal;color:#B6FF3C;text-decoration:underline;text-decoration-thickness:10px;text-underline-offset:18px}
         .phone{position:absolute;box-sizing:border-box;background:#000;box-shadow:0 0 0 5px #55506f,0 40px 90px rgba(0,0,0,.6)}img{display:block;width:100%;height:100%;object-fit:cover}</style><h1><span>${title(captions[language][i])}</span></h1>${i === 4 ? `<p>${captions[language][5]}</p>` : ''}${draw()}`)
       await page.evaluate(() => document.fonts.ready)

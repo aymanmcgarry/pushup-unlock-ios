@@ -45,7 +45,7 @@ struct HoursScreen: View {
         return Button {
             if !isOn { hours.days.insert(day) } else if hours.days.count > 1 { hours.days.remove(day) }
         } label: {
-            Text(Calendar.current.veryShortStandaloneWeekdaySymbols[day - 1]).font(.custom("Lexend-SemiBold", fixedSize: 17)).foregroundStyle(isOn ? Style.dark : .white)
+            Text(Calendar.current.veryShortStandaloneWeekdaySymbols[day - 1]).font(.fixedLexend(17, .semibold)).foregroundStyle(isOn ? Style.dark : .white)
                 .frame(maxWidth: .infinity, minHeight: 46).background(isOn ? .white : Style.panel, in: .circle)
         }
         .accessibilityLabel(Calendar.current.standaloneWeekdaySymbols[day - 1]).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("day-\(day)")
@@ -78,8 +78,8 @@ private struct DayRing: View {
         .aspectRatio(1, contentMode: .fit)
         .overlay {
             VStack(spacing: 2) {
-                Text(hours.lengthText).font(.custom("Lexend-SemiBold", fixedSize: 44)).tracking(-1.5).lineLimit(1).minimumScaleFactor(0.4)
-                Text("a day").font(.custom("Lexend-Regular", fixedSize: 16)).foregroundStyle(Style.soft)
+                Text(hours.lengthText).font(.fixedLexend(44, .semibold)).tight(-1.5).lineLimit(1).minimumScaleFactor(0.4)
+                Text("a day").font(.fixedLexend(16)).foregroundStyle(Style.soft)
             }.padding(.horizontal, 40)
         }
         .accessibilityElement(children: .combine)

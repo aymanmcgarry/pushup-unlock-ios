@@ -62,7 +62,7 @@ The recording shows the plan appearing by itself after the first earned minutes.
 **Countries and languages**
 
 - Launch: separate US, UK, Australia and Canada pages, each with its own search words. Drafts: `store-listing-uk-au-ca.md`.
-- Nine more languages are translated but left out of version 1. Four go live in the first update after 4 weeks of English results, if the English page gets downloads, and five in the next. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
+- Ten more languages are translated but left out of version 1. Four go live in the first update after 4 weeks of English results, if the English page gets downloads, and six in the next. Drafts: `store-listing-languages.md`. A language goes live only when the page, the pictures, the paid screen and the app are all in it.
 - Captions, in bold with the key word larger or underlined: 1 Push-ups first, then your apps. 2 One push-up is one minute. 3 Didn't count? It says why. 4 Locking apps is free. 5 Arms tired? Use your legs (All Moves).
 - Apple's picture order: the first one shows a locked app and the push-ups that open it, with "Go lower" on the counting screen.
 - Send Apple a feature nomination at least 3 weeks before launch.

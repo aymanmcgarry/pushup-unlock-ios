@@ -28,11 +28,29 @@ def literals(line):
 CATALOG = json.load(open("Shared/Localizable.xcstrings"))["strings"]
 LANGUAGES = sorted({language for entry in CATALOG.values() for language in entry["localizations"]})
 # Same in every language, or never read by people.
-NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|de|legs-first|hold-steady|quick-feet|floor-work|all-six|long-days|buy|camera|bell|hourglass|demo|follow|hours|lock|save-hours|mark|miss|nose|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%(@|lld)|lock-icon|https://\S+|\S+@jobcatcherapp\.com|mailto|subject|CFBundle\w+|Palms Down\.csv|u\{FEFF\}|%@ %@ \(%@\), iOS %@|[a-z]+(\.[a-z0-9]+)+)$")
+NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|de|ar|legs-first|hold-steady|quick-feet|floor-work|all-six|long-days|buy|camera|bell|hourglass|demo|follow|hours|lock|save-hours|mark|miss|nose|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%(@|lld)|lock-icon|https://\S+|\S+@jobcatcherapp\.com|mailto|subject|CFBundle\w+|Palms Down\.csv|u\{FEFF\}|%@ %@ \(%@\), iOS %@|[a-z]+(\.[a-z0-9]+)+)$")
 
 def blanks(text):
     found = re.findall(r"%(?:(\d)\$)?(lld|@)", text)
     return sorted((int(place) if place else n, kind) for n, (place, kind) in enumerate(found, 1))
+
+FORMS = {"zero", "one", "two", "few", "many", "other"} # Arabic has a word form for each
+
+def readings(entry, count):
+    """Every way one translation can read. A form may leave the number out: "one minute"."""
+    if "variations" in entry:
+        forms = entry["variations"]["plural"]
+        if set(forms) != FORMS: yield ""
+        for form in forms.values():
+            said = form["stringUnit"]["value"]
+            yield said if "%lld" in said or count != 1 else said + "%lld"
+        return
+    said = entry.get("stringUnit", {}).get("value", "")
+    for name, piece in entry.get("substitutions", {}).items():
+        forms = piece["variations"]["plural"]
+        if set(forms) != FORMS or f"%#@{name}@" not in said or any(blanks(form["stringUnit"]["value"].replace("%arg", "")) for form in forms.values()): yield ""
+        said = said.replace(f"%#@{name}@", f"%{piece['argNum']}$lld")
+    yield said
 
 def in_code():
     for f in glob.glob("App/**/*.swift", recursive=True) + glob.glob("Core/Sources/*.swift") + glob.glob("Extensions/**/*.swift", recursive=True):
@@ -66,8 +84,10 @@ if __name__ == "__main__":
     problems += [f"no longer used: {t!r}" for t in sorted(CATALOG.keys() - used)]
     for text, entry in CATALOG.items():
         for language in LANGUAGES:
-            said = entry["localizations"].get(language, {}).get("stringUnit", {}).get("value", "")
-            if not said or blanks(said) != blanks(text): problems.append(f"{language} is missing or has other blanks: {text!r}")
+            for said in readings(entry["localizations"].get(language, {}), len([b for b in blanks(text) if b[1] == "lld"])):
+                if not said or blanks(said) != blanks(text): problems.append(f"{language} is missing or has other blanks: {text!r}")
+                # Saudi iPhones write other digits, so a number typed into a sentence would not match the rest.
+                if language == "ar" and re.search("[0-9]", re.sub(r"%\d\$|© 2018|1\.1", "", said)): problems.append(f"ar has a typed number: {text!r}")
     if built:
         app = glob.glob(built + "/Build/Products/Debug-iphonesimulator/PalmsDown.app")[0]
         for place in [app, *glob.glob(app + "/PlugIns/Monitor.appex"), *glob.glob(app + "/PlugIns/Shield*.appex")]:

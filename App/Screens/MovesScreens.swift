@@ -30,11 +30,11 @@ struct MovesScreen: View {
             HStack(spacing: 16) {
                 ProgramRing(program: program, run: model.settings.run(of: program)).frame(width: 82, height: 82)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(model.settings.program?.name ?? String(localized: "4-week programs")).font(.lexend(21, .semibold)).tracking(-0.4)
+                    Text(model.settings.program?.name ?? String(localized: "4-week programs")).font(.lexend(21, .semibold)).tight(-0.4)
                     Text(model.programLine() ?? String(localized: "They pick the move for each day")).font(.lexend(16)).foregroundStyle(Style.soft)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft).frame(width: 32)
+                Image(systemName: "chevron.forward").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft).frame(width: 32)
             }
             .padding(.leading, 12).padding(.trailing, 18).frame(minHeight: 96)
             .background(model.settings.program == nil ? .clear : Style.panel, in: .rect(cornerRadius: 26)).contentShape(.rect)
@@ -48,7 +48,7 @@ struct MovesScreen: View {
             HStack(spacing: 16) {
                 MoveBadge(move: move, width: 82)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(move.title).font(.lexend(21, .semibold)).tracking(-0.4)
+                    Text(move.title).font(.lexend(21, .semibold)).tight(-0.4)
                     Text(move.isHeld ? "\(amount) sec for \(size) min" : "\(amount) for \(size) min").font(.lexend(16)).foregroundStyle(Style.soft)
                 }
                 Spacer(minLength: 0)

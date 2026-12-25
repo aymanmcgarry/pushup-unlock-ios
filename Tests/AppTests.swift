@@ -422,6 +422,28 @@ private final class RefusedCamera: PoseSource {
 
 /// Every way a purchase can go, with Apple's test store.
 @MainActor
+final class ArabicTests: XCTestCase {
+    /// Arabic has six word forms, picked by the number.
+    func testNumbersPickTheRightWord() throws {
+        let folder = try XCTUnwrap(Bundle.main.path(forResource: "ar", ofType: "lproj")), arabic = try XCTUnwrap(Bundle(path: folder)), region = Locale(identifier: "ar_AE@numbers=latn")
+        func pushUps(_ count: Int) -> String { String(localized: "\(count) push-ups", bundle: arabic, locale: region) }
+        XCTAssertEqual([0, 1, 2, 3, 11, 100].map(pushUps), ["0 تمرين ضغط", "تمرين ضغط واحد", "تمرينا ضغط", "3 تمارين ضغط", "11 تمرين ضغط", "100 تمرين ضغط"])
+        // Two numbers in one sentence, and only the second decides its word.
+        func offer(_ seconds: Int, _ minutes: Int) -> String { String(localized: "\(seconds) sec for \(minutes) min", bundle: arabic, locale: region) }
+        XCTAssertEqual(offer(40, 10), "40 ثانية مقابل 10 دقائق")
+        XCTAssertEqual(offer(4, 1), "4 ثوانٍ مقابل دقيقة واحدة")
+        let saudi = String(localized: "\(10) push-ups", bundle: arabic, locale: Locale(identifier: "ar_SA@numbers=arab"))
+        XCTAssertEqual(saudi, "١٠ تمارين ضغط")
+    }
+
+    @MainActor
+    func testAnArabicVoiceIsFound() throws {
+        let voice = try XCTUnwrap(Voice.voice(for: "ar"), "no Arabic voice on this phone")
+        print("ARABIC VOICE \(voice.name) \(voice.language)")
+        XCTAssertTrue(voice.language.hasPrefix("ar"))
+    }
+}
+
 final class PurchaseTests: XCTestCase {
     private var store: SKTestSession!
 

@@ -45,6 +45,10 @@
       "es-ES": [
         "Mantente firme",
         "Plancha casi todos los días, con abdominales y flexiones intercaladas."
+      ],
+      "ar": [
+        "ثبات تام",
+        "بلانك في معظم الأيام، وبينها تمارين البطن والضغط."
       ]
     }
   },
@@ -94,6 +98,10 @@
       "es-ES": [
         "Pies rápidos",
         "Saltos de tijera para despertar, piernas para terminar."
+      ],
+      "ar": [
+        "قدمان سريعتان",
+        "جامبينج جاك للنشاط، ثم الساقان للختام."
       ]
     }
   },
@@ -143,6 +151,10 @@
       "es-ES": [
         "En el suelo",
         "Aquí todo se hace en el suelo."
+      ],
+      "ar": [
+        "تمارين أرضية",
+        "كل التمارين هنا على الأرض."
       ]
     }
   },
@@ -192,6 +204,10 @@
       "es-ES": [
         "Los seis",
         "Los seis ejercicios, todas las semanas."
+      ],
+      "ar": [
+        "التمارين الستة",
+        "التمارين الستة كلها، في كل أسبوع."
       ]
     }
   },
@@ -241,6 +257,10 @@
       "es-ES": [
         "Días largos",
         "Menos ejercicios, más series de cada uno."
+      ],
+      "ar": [
+        "أيام طويلة",
+        "تمارين أقل، وجولات أكثر من كل تمرين."
       ]
     }
   }

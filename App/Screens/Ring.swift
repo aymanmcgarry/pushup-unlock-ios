@@ -29,6 +29,9 @@ struct RingPiece: Shape {
 
     init(index: Int, of: Int, thickness: Double) { self.index = index; self.of = of; self.thickness = thickness }
 
+    /// Rings run clockwise in every language, like a clock.
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     func path(in rect: CGRect) -> Path {
         let width = min(rect.width, rect.height), step = 360 / Double(of), start = -90 + (Double(index) + 0.09) * step
         var line = Path()
@@ -50,9 +53,9 @@ struct NumberRing: View {
     var body: some View {
         Ring(lit: lit, pieces: pieces, off: off).overlay {
             VStack(spacing: 0) {
-                Text("\(number)").font(.custom("Lexend-SemiBold", fixedSize: width * 0.4)).tracking(-width * 0.02).monospacedDigit()
+                Text("\(number)").font(.fixedLexend(width * 0.4, .semibold)).tight(-width * 0.02).monospacedDigit()
                     .contentTransition(.numericText(value: Double(number))).animation(.easeOut(duration: 0.2), value: number)
-                if let unit { Text(unit).font(.custom("Lexend-Regular", fixedSize: 17)).foregroundStyle(Style.soft).padding(.top, -width * 0.05) }
+                if let unit { Text(unit).font(.fixedLexend(17)).foregroundStyle(Style.soft).padding(.top, -width * 0.05) }
             }
         }
         .frame(width: width, height: width)

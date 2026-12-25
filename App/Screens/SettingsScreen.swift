@@ -68,7 +68,7 @@ struct SettingsScreen: View {
         }
     }
 
-    private var arrow: some View { Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft) }
+    private var arrow: some View { Image(systemName: "chevron.forward").font(.system(size: 15, weight: .semibold)).foregroundStyle(Style.soft) }
 
     private func toggle(_ name: LocalizedStringKey, _ isOn: Bool, change: @escaping (Bool) -> Void) -> some View {
         Toggle(name, isOn: Binding { isOn } set: { change($0) }).labelsHidden().tint(Style.lime)

@@ -8,6 +8,9 @@ enum Style {
     static let soft = Color(red: 185 / 255, green: 182 / 255, blue: 204 / 255)
     static let lime = Color(red: 182 / 255, green: 1, blue: 60 / 255)
 
+    /// Written in Arabic, whatever region the phone is set to.
+    static let isArabic = Bundle.main.preferredLocalizations.first?.hasPrefix("ar") == true
+
     /// The ring's ten colors, clockwise from the top.
     static let ring: [Color] = [0xB6FF3C, 0x7DFB5B, 0x3DF08A, 0x19E3C0, 0x1FC4F5, 0x3E93FF, 0x7A6BFF, 0xB455FF, 0xEE45D8, 0xFF4B9A].map(color)
 
@@ -38,8 +41,37 @@ extension Font {
     enum LexendWeight: String { case regular = "Lexend-Regular", medium = "Lexend-Medium", semibold = "Lexend-SemiBold" }
 
     static func lexend(_ size: CGFloat, _ weight: LexendWeight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
-        .custom(weight.rawValue, size: size, relativeTo: style)
+        guard Style.isArabic else { return .custom(weight.rawValue, size: size, relativeTo: style) }
+        // Lexend has no Arabic letters. Apple's own do, in these sizes, and they still grow with the phone's text size.
+        let nearest: Font.TextStyle = switch size {
+        case ..<12: .caption2
+        case ..<14: .caption
+        case ..<16: .subheadline
+        case ..<17: .callout
+        case ..<19: .body
+        case ..<21: .title3
+        case ..<25: .title2
+        case ..<33: .title
+        default: .largeTitle
+        }
+        return size > 60 ? .system(size: size, weight: weight.system) : .system(nearest, weight: weight.system)
     }
+
+    /// For numbers and words inside rings, which don't grow.
+    static func fixedLexend(_ size: CGFloat, _ weight: LexendWeight = .regular) -> Font {
+        Style.isArabic ? .system(size: size, weight: weight.system) : .custom(weight.rawValue, fixedSize: size)
+    }
+}
+
+private extension Font.LexendWeight {
+    var system: Font.Weight {
+        switch self { case .regular: .regular; case .medium: .medium; case .semibold: .semibold }
+    }
+}
+
+extension Text {
+    /// Moves large letters closer together. Arabic letters are joined, and this would break them.
+    func tight(_ amount: CGFloat) -> Text { Style.isArabic ? self : tracking(amount) }
 }
 
 struct Title: View {
@@ -49,7 +81,7 @@ struct Title: View {
     @_disfavoredOverload init(_ words: String, size: CGFloat = 40) { text = Text(verbatim: words); self.size = size }
 
     var body: some View {
-        text.font(.lexend(size, .semibold, relativeTo: .largeTitle)).tracking(-size * 0.045).lineSpacing(-2)
+        text.font(.lexend(size, .semibold, relativeTo: .largeTitle)).tight(-size * 0.045).lineSpacing(Style.isArabic ? 3 : -2)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }
@@ -93,7 +125,7 @@ struct TopBar<Side: View>: View {
     @ViewBuilder var side: Side
     var body: some View {
         HStack(spacing: 12) {
-            Text(title).font(.lexend(22, .semibold, relativeTo: .title2)).tracking(-0.6).accessibilityAddTraits(.isHeader)
+            Text(title).font(.lexend(22, .semibold, relativeTo: .title2)).tight(-0.6).accessibilityAddTraits(.isHeader)
             Spacer()
             side
         }.frame(minHeight: 44)

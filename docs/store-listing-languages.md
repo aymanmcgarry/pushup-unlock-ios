@@ -4,7 +4,7 @@ The app, the paid screen and these pages are translated, and switched off: `proj
 They go live in two steps, if the English page is getting downloads:
 
 1. The first update after 4 weeks of English results: Spanish (Mexico), Portuguese (Brazil), Japanese, German.
-2. The next update: French, Spanish (Spain), Italian, Korean, Chinese (Traditional).
+2. The next update: French, Spanish (Spain), Italian, Korean, Chinese (Traditional), Arabic.
 
 **To switch them on:** delete the `EXCLUDED_SOURCE_FILE_NAMES` line in `project.yml` and change the language check in `.github/workflows/check.yml`. For step 1, make the release from a branch where `python3 tools/words.py --only es-MX,pt-BR,ja,de` has taken the other languages out. Keep all of them on `main`. Add the pages below in App Store Connect and submit it all as one update.
 
@@ -434,3 +434,55 @@ iOS 26.5 이상이 필요합니다. 앱은 한국어로 제공되며, 도움말,
 3. 沒計入？會告訴你原因
 4. 鎖定 App免費
 5. 手臂痠了？換腿來 (需訂閱每月方案)
+
+## Arabic
+
+App Store Connect code ar-SA. Apple shows this page in 16 Arab stores and in the US store too.
+
+- **Name (30 max):** قفل التطبيقات: Palms Down
+- **Subtitle (30 max):** تمارين ضغط لكسب وقت الشاشة
+- **Keywords (100 max):** تطبيقات,البرامج,للايفون,الجوال,منزلية,رياضة,عداد,سكوات,بلانك,البطن,عضلات,تركيز,حظر,لياقة,عادات,وقت
+- **Searches to aim for:** قفل التطبيقات, قفل التطبيقات للايفون, قفل البرامج, تمارين منزلية. All four were suggested by the Saudi or UAE store on Dec 24, 2026. Never aim for ضغط alone: it brings up file compression and blood pressure
+- **Plan name (30 max):** كل التمارين
+- **Plan description (45 max):** خمسة تمارين أخرى وبرنامج جديد كل شهر
+
+**Description**
+
+وقت أقل على الهاتف. يمكن اختيار التطبيقات التي تلتهم اليوم، ويبقيها Palms Down مقفلة حتى كسب بعض الدقائق.
+
+عند النقر على تطبيق مقفل، تظهر وقفة قصيرة بدلًا من المحتوى. وعندما تُستهلك الدقائق المكتسبة، يعود القفل تلقائيًا. لا ينقص الوقت إلا أثناء استخدام تطبيق مقفل.
+
+تُكسب الدقائق بتمارين الضغط: تكرار ضغط واحد يساوي دقيقة واحدة. يُسند الهاتف إلى الحائط، وتتولى الكاميرا العد. عشرة تكرارات تفتح التطبيقات لمدة عشر دقائق.
+
+لم يُحتسب التكرار؟ يوضح Palms Down السبب على الشاشة وبالصوت: «إلى الأسفل أكثر» أو «إلى الأعلى بالكامل».
+
+مجانًا
+- قفل تطبيقات محددة أو فئات كاملة
+- القفل طوال اليوم أو في أوقات محددة فقط، مثل من التاسعة إلى الخامسة في أيام العمل
+- مدة كل فتح: 5 أو 10 أو 15 أو 20 دقيقة
+- تخطٍ واحد لمدة 5 دقائق كل يوم
+- تمارين الضغط، بما فيها الضغط على الركبتين
+- نظرة سريعة على الأسبوع، وسجل يمكن تصديره كملف في أي وقت
+- بدون حساب وبدون إعلانات
+
+كل التمارين، PRICE شهريًا
+- القرفصاء والاندفاع وجامبينج جاك والبطن والبلانك، للأيام التي تتعب فيها الذراعان
+- برنامج من أربعة أسابيع يختار تمرين كل يوم، وبرنامج جديد كل شهر مع تحديث للتطبيق
+يتجدد الاشتراك تلقائيًا كل شهر حتى إلغائه في إعدادات iPhone. وبعد الإلغاء تظل تمارين الضغط تفتح التطبيقات.
+
+الخصوصية
+يتم العد على الـ iPhone. لا تُحفظ الصور ولا تُرسل أبدًا، ولا نعرف أبدًا أي التطبيقات تم قفلها.
+
+يتطلب iOS 26.5 أو أحدث. التطبيق متوفر بالعربية، أما صفحات المساعدة والخصوصية والشروط فهي بالإنجليزية.
+
+الخصوصية: https://jobcatcherapp.com/privacy/palms-down
+الشروط: https://jobcatcherapp.com/terms
+
+**Picture captions**
+1. الضغط أولًا، ثم التطبيقات
+2. تكرار واحد يساوي دقيقة واحدة
+3. لم يُحتسب؟ يظهر السبب
+4. قفل التطبيقات مجاني
+5. الذراعان متعبتان؟ حان دور الساقين (مع الاشتراك الشهري)
+
+**What's new, for the update that brings it:** التطبيق متوفر الآن باللغة العربية.

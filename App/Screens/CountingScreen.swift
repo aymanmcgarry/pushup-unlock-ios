@@ -92,7 +92,7 @@ private struct TouchCounting: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack { Spacer(); CloseButton(action: close) }
-            Text("\(session.counter.count)").font(.custom("Lexend-SemiBold", fixedSize: 130)).tracking(-6).monospacedDigit().accessibilityLabel("\(session.counter.count) push-ups")
+            Text("\(session.counter.count)").font(.fixedLexend(130, .semibold)).tight(-6).monospacedDigit().accessibilityLabel("\(session.counter.count) push-ups")
             Ring(lit: session.counter.count, pieces: session.goal).overlay {
                 Circle().fill(isTouching ? Style.lime : .white).padding(63)
                     .overlay { Text("Nose here").font(.lexend(23, .semibold)).foregroundStyle(Style.dark) }
