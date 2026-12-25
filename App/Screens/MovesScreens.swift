@@ -13,7 +13,7 @@ struct MovesScreen: View {
                 ForEach(Move.allCases) { row($0) }
                 Note(model.settings.countsWithoutCamera ? "Without the camera, only push-ups can be counted." : purchases.isPaid ? "All six moves are open." : "Push-ups are free, always.")
                     .multilineTextAlignment(.center).padding(.top, 14)
-            }.padding(.horizontal, 14).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 14).padding(.vertical, 8)
         }
         .scrollBounceBehavior(.basedOnSize)
         .fullScreenCover(item: $wanted) { move in

@@ -20,7 +20,7 @@ struct WeekScreen: View {
                     Text("Best day: \(dayName(best)), \(best.minutes) min").font(.lexend(17, .medium)).frame(maxWidth: .infinity).padding(.top, 34)
                 }
                 if inARow > 1 { Text("Days in a row: \(inARow)").font(.lexend(17)).foregroundStyle(Style.soft).frame(maxWidth: .infinity).padding(.top, 6) }
-            }.padding(.horizontal, 26).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 26).padding(.vertical, 8)
         }.scrollBounceBehavior(.basedOnSize)
     }
 

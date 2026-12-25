@@ -57,6 +57,7 @@ final class WalkthroughTests: PretendAppCase {
         XCTAssertTrue(app.buttons["day-2"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["day-2"].isSelected)
         XCTAssertFalse(app.buttons["day-7"].isSelected)
+        XCTAssertEqual((1...7).map { app.buttons["day-\($0)"].label }, ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"])
         tap("day-7")
         XCTAssertTrue(app.buttons["day-7"].isSelected)
         keep("hours-chosen")
@@ -106,6 +107,101 @@ final class WalkthroughTests: PretendAppCase {
         app.activate()
         try await Task.sleep(for: .seconds(2))
         XCTAssertFalse(app.buttons["buy"].exists, "once ever")
+    }
+
+    /// Someone who hasn't paid can look at everything, but each paid move and each program leads to the plan.
+    func testEveryPaidMoveAndProgramAsksForThePlan() async throws {
+        try await open(9)
+        tap("Moves")
+        for move in ["squats", "lunges", "jumpingJacks", "sitUps", "plank"] {
+            tap("move-\(move)")
+            XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10), "\(move) opened without the plan")
+            app.buttons["Close"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["buy"].waitForNonExistence(timeout: 5))
+            XCTAssertFalse(app.buttons["move-\(move)"].isSelected, move)
+        }
+        XCTAssertTrue(app.buttons["move-pushUps"].isSelected)
+        tap("programs")
+        tap("program-legs-first")
+        tap("follow")
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10), "the program started without the plan")
+        for _ in 0..<3 {
+            app.buttons["Close"].firstMatch.tap()
+            try await Task.sleep(for: .seconds(1))
+        }
+        tap("Moves")
+        XCTAssertTrue(app.buttons["move-pushUps"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["move-pushUps"].isSelected, "still on push-ups")
+    }
+
+    func testTheEndOfEveryPageIsAboveTheButtons() async throws { try await lookAtEveryEnd([]) }
+    func testTheEndOfEveryPageWithTheLargestText() async throws {
+        try await lookAtEveryEnd(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+    }
+
+    /// Scrolls each page to its end. Nothing may be behind the buttons, off the screen or on top of something else.
+    private func lookAtEveryEnd(_ words: [String]) async throws {
+        executionTimeAllowance = 900
+        var problems: [String] = []
+        // Counting has no page. 26 is the price that opens by itself.
+        for screen in Self.screens.filter({ ![4, 11, 21, 22, 28].contains($0) }) + [26] {
+            try await open(screen, words)
+            if screen == 26 { XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15)) }
+            problems += try await end(of: "screen \(screen)", hasButtons: ![16, 19, 20, 24].contains(screen))
+        }
+        try await open(20, words)
+        for _ in 0..<5 where !app.buttons["Privacy and terms"].firstMatch.isHittable { app.swipeUp() }
+        tap("Privacy and terms")
+        try await Task.sleep(for: .seconds(1))
+        problems += try await end(of: "privacy", hasButtons: false)
+        print(problems.map { "END " + $0 }.joined(separator: "\n"))
+        XCTAssertEqual(problems.count, 0, "the list is above, each line starts with END")
+    }
+
+    private struct Piece { let path: [Int], name: String, kind: XCUIElement.ElementType, frame: CGRect, scrolls: Bool }
+
+    private func pieces() throws -> [Piece] {
+        var found: [Piece] = []
+        func look(_ element: any XCUIElementSnapshot, _ path: [Int], _ scrolls: Bool) {
+            let scrolls = scrolls || element.identifier == "content"
+            if [.button, .staticText, .link, .switch, .image, .datePicker].contains(element.elementType) || (element.children.isEmpty && element.elementType == .other), !element.label.isEmpty, element.frame.height > 0 {
+                found.append(Piece(path: path, name: element.label.replacingOccurrences(of: "\n", with: " "), kind: element.elementType, frame: element.frame, scrolls: scrolls))
+            }
+            for (number, child) in element.children.enumerated() { look(child, path + [number], scrolls) }
+        }
+        look(try app.snapshot(), [], false)
+        return found.filter { !$0.name.contains("scroll bar") }
+    }
+
+    private func end(of page: String, hasButtons: Bool) async throws -> [String] {
+        var all = try pieces()
+        func last(_ pieces: [Piece]) -> CGFloat { pieces.filter(\.scrolls).map(\.frame.maxY).max() ?? 0 }
+        for _ in 0..<12 {
+            let before = last(all)
+            app.swipeUp()
+            try await Task.sleep(for: .seconds(0.7))
+            all = try pieces()
+            if abs(last(all) - before) < 1 { break }
+        }
+        keep("end-" + page.replacingOccurrences(of: "screen ", with: ""))
+        let screen = app.frame, content = all.filter(\.scrolls), fixed = all.filter { !$0.scrolls && [.button, .staticText, .link].contains($0.kind) && $0.frame.intersects(screen) }
+        guard !content.isEmpty else { return ["\(page): nothing is marked as content"] }
+        var problems: [String] = []
+        if hasButtons, !fixed.contains(where: { $0.kind == .button }) { problems.append("\(page): no buttons at the bottom") }
+        // Phones without a home button need the last 20 points for the bar at the bottom.
+        let bottom = screen.maxY - (screen.height > 700 ? 20 : 0)
+        for piece in all where piece.frame.maxY > bottom + 1 { problems.append("\(page): off the screen: \(piece.name) \(piece.frame)") }
+        for piece in content {
+            for button in fixed where piece.frame.maxY > button.frame.minY + 1 { problems.append("\(page): \(piece.name) \(piece.frame) is behind \(button.name) \(button.frame)") }
+        }
+        for (number, one) in all.enumerated() {
+            for other in all[(number + 1)...] where one.kind == .button || other.kind == .button {
+                guard !other.path.starts(with: one.path), !one.path.starts(with: other.path) else { continue }
+                let both = one.frame.intersection(other.frame)
+                if !both.isNull, both.width > 6, both.height > 6 { problems.append("\(page): \(one.name) \(one.frame) and \(other.name) \(other.frame) overlap") }
+            }
+        }
+        return problems
     }
 
     /// Someone who counts by touch can still find the plan, and reads there that the other moves need the camera.

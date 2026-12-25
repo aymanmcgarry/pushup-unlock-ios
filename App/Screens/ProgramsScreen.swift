@@ -29,7 +29,7 @@ struct ProgramsScreen: View {
                 ForEach(Program.newestFirst) { program in
                     Button { shown = program } label: { row(program, state(program, today)) }.buttonStyle(.plain).accessibilityIdentifier("program-\(program.id)")
                 }
-            }.padding(.horizontal, 14).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 14).padding(.vertical, 8)
         }
         .scrollBounceBehavior(.basedOnSize)
         .fullScreenCover(item: $shown) { program in

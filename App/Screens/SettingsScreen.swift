@@ -48,7 +48,7 @@ struct SettingsScreen: View {
                 button("Privacy and terms") { showsPrivacy = true } side: { arrow }
                 Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 40)
-            }.padding(.horizontal, 26).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 26).padding(.vertical, 8)
         }
         .scrollBounceBehavior(.basedOnSize)
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
@@ -129,7 +129,7 @@ struct PrivacyScreen: View {
                     Link("Terms of use", destination: AppInfo.termsURL).frame(minHeight: 44)
                 }.font(.lexend(17, .medium)).tint(Style.lime)
                 Text("Lettering: Lexend, © 2018 The Lexend Project Authors, SIL Open Font License 1.1.").font(.lexend(14)).foregroundStyle(Style.soft)
-            }.padding(26)
+            }.scrollingContent().padding(26)
         }.background(Style.dark)
     }
 }
