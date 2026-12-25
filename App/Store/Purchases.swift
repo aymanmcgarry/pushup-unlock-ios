@@ -21,6 +21,7 @@ final class Purchases {
     private(set) var isChecking = true
 
     @ObservationIgnored private var updates: [Task<Void, Never>] = []
+    @ObservationIgnored private var ending: Task<Void, Never>?
 
     init() {
         updates = [
@@ -37,7 +38,7 @@ final class Purchases {
         ]
     }
 
-    deinit { updates.forEach { $0.cancel() } }
+    deinit { updates.forEach { $0.cancel() }; ending?.cancel() }
 
     func load() async {
         await refresh()
@@ -50,11 +51,31 @@ final class Purchases {
     func refresh() async {
         var paidUntil: Date?
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil { paidUntil = transaction.expirationDate }
+            if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil, await !wasRefused(transaction) {
+                paidUntil = transaction.expirationDate
+            }
         }
         plan = await plan(paidUntil: paidUntil)
-        isPaid = isPaid || paidUntil != nil
+        isPaid = paidUntil != nil
         isChecking = false
+        lookAgain(at: paidUntil)
+    }
+
+    /// On iOS 27 a purchase that a parent refused stays in Apple's list as if it were paid. Only its state shows it: 0, while real ones start at 1.
+    /// Without an answer from Apple, for example offline, paid people stay paid.
+    private func wasRefused(_ transaction: Transaction) async -> Bool {
+        guard let group = transaction.subscriptionGroupID, let state = try? await Product.SubscriptionInfo.status(for: group).first?.state else { return false }
+        return state.rawValue == 0
+    }
+
+    /// Apple sends nothing at the moment a plan runs out, so an open app looks for itself.
+    private func lookAgain(at end: Date?) {
+        ending?.cancel()
+        guard let wait = end?.timeIntervalSinceNow, wait > 0 else { return }
+        ending = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(wait + 2))
+            if !Task.isCancelled { await self?.refresh() }
+        }
     }
 
     private func plan(paidUntil: Date?) async -> Plan {

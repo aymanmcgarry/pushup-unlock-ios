@@ -116,6 +116,17 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(history.weekTotals(endingOn: noon, calendar: utc).map(\.amount), [40, 10])
     }
 
+    func testTheWeekHasTheRightNamesOverTheNewYear() {
+        // January 2, 2027 is a Saturday.
+        let names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+        for later in 0..<7 {
+            let today = utc.date(from: DateComponents(year: 2027, month: 1, day: 2 + later, hour: 23, minute: 59))!
+            let week = History().week(endingOn: today, calendar: utc)
+            XCTAssertEqual(week.map(\.label), (0..<6).map { names[(later + $0) % 7] } + ["Today"])
+            if later == 0 { XCTAssertEqual(week.map(\.id), ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]) }
+        }
+    }
+
     func testEverythingSurvivesBeingSaved() throws {
         var bank = TimeBank(), history = History()
         bank.add(minutes: 10, now: noon)

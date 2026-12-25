@@ -158,6 +158,18 @@ final class FlowTests: XCTestCase {
         XCTAssertEqual(store.bank.minutesLeft, 10)
     }
 
+    func testTheHoursAreWrittenWithTheRightDays() {
+        for (number, name) in ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].enumerated() {
+            let words = LockHours(isOn: true, days: [number + 1]).summary
+            XCTAssertTrue(words.hasPrefix("\(name), 9:00"), words)
+            let day = Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 3 + number, hour: 9))!
+            XCTAssertTrue(LockHours.moment(day).hasPrefix(name), LockHours.moment(day))
+        }
+        XCTAssertTrue(LockHours(isOn: true).summary.hasPrefix("Mon – Fri, 9:00"), LockHours(isOn: true).summary)
+        XCTAssertTrue(LockHours(isOn: true, days: Set(1...7)).summary.hasPrefix("Every day, 9:00"))
+        XCTAssertFalse(LockHours(isOn: true, days: [2, 3, 5]).summary.contains("Mon – "), "Wednesday is missing")
+    }
+
     func testRefusedHoursChangeNothing() {
         let model = model()
         phone.refusesHours = true
@@ -511,6 +523,18 @@ final class PurchaseTests: XCTestCase {
         try store.declineAskToBuyTransaction(identifier: try XCTUnwrap(store.allTransactions().first).identifier)
         try await Task.sleep(for: .seconds(1))
         await shop.refresh()
+        XCTAssertFalse(shop.isPaid)
+        let reopened = Purchases()
+        await reopened.load()
+        XCTAssertFalse(reopened.isPaid, "also after opening the app again")
+    }
+
+    /// Nobody asks the app to look: it must notice by itself.
+    func testAPlanThatRunsOutWhileTheAppIsOpenCloses() async throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        let (shop, id) = try await buy()
+        try store.disableAutoRenewForTransaction(identifier: id)
+        for _ in 0..<90 where shop.isPaid { try await Task.sleep(for: .seconds(1)) }
         XCTAssertFalse(shop.isPaid)
     }
 

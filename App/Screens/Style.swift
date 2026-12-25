@@ -109,7 +109,7 @@ struct Note: View {
     let text: Text
     init(_ words: LocalizedStringKey) { text = Text(words) }
     @_disfavoredOverload init(_ words: String) { text = Text(verbatim: words) }
-    var body: some View { text.font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true) }
+    var body: some View { text.font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).lineLimit(2) }
 }
 
 struct MainButton: ButtonStyle {
@@ -166,6 +166,11 @@ enum WindowButtons {
     }()
 }
 
+extension View {
+    /// Marks what scrolls, so that the tests can check that its end is never behind the buttons.
+    func scrollingContent() -> some View { accessibilityElement(children: .contain).accessibilityIdentifier("content") }
+}
+
 /// A screen with its buttons fixed at the bottom. The rest scrolls only when it doesn't fit.
 struct Page<Content: View, Buttons: View>: View {
     @ViewBuilder var content: Content
@@ -173,10 +178,10 @@ struct Page<Content: View, Buttons: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 16)
+            VStack(alignment: .leading, spacing: 0) { content }.scrollingContent().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .overlay(alignment: .bottom) {
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 4) { buttons }.padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 8).background(Style.dark)
         }
         .background(Style.dark)

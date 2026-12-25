@@ -20,29 +20,29 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | One 5-minute skip a day | `testOneSkipADay`, Phone 5 |
 | Sets of 5, 10, 15 or 20 | `testTheLockNeverSells` goes through each |
 | Lock single apps or whole groups | Phone 1 and 7. Apple allows 50 single apps, and the app says so |
-| Lock around the clock or at set times, on chosen days, also over midnight and when the clocks change | `LockHoursTests`, `testLockHoursCostASetAndAreSaved`, Phone 20 to 22 |
+| Lock around the clock or at set times, on chosen days, also over midnight and when the clocks change | `LockHoursTests` with each night of the week written out, `testLockHoursCostASetAndAreSaved`, Phone 20 to 22 |
 | Minutes earned outside the lock hours wait | `testMinutesEarnedOutsideTheHoursWait`, Phone 21 |
 | Changing apps, changing the hours or pausing costs one set. Going back to "Always" is free | `testPausingCostsASetAndEarnsNothing`, `testNewHoursCostASetAndAlwaysIsFree` |
 | Count aloud, over music, without holding up the counting | `testSpeakingNeverHoldsUpTheScreen`, Phone 10 |
-| Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
+| Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce`, `testThePlanOpensWithoutTheCamera` |
 | Our own words explain the camera, Screen Time and notifications before Apple asks | `testOurWordsComeBeforeEveryQuestionFromApple`, `testAWarningIsExplainedBeforeAppleAsks` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
 | A set left halfway, by a call or a closed app, goes on from there for 10 minutes | `testASetLeftHalfwayGoesOnFromThere`, `testASetGoesOnWhereItWasLeft`, Phone 17 |
 | Taking Screen Time access away loses nothing, and the timer starts again | `testAccessTakenAwayKeepsMinutesAndStartsTheTimerAgain`, Phone 18 |
 | Counting follows the clock on a slow or warm phone | `testPlankFollowsTheClockOnASlowPhone`, `testCountsWhatAppleSawFromEveryAngle` at 8 pictures a second, Phone 15 and 16 |
-| Your history can be exported and deleted, free, also after the plan ends | `testHistoryAsATable`, `testHistoryCanBeDeletedAndMinutesStay` |
+| Your history can be exported and deleted, free, also after the plan ends | `testHistoryAsATable`, `testHistoryCanBeDeletedAndMinutesStay`, `testDeletingTheHistoryCanBeCancelled` |
 | An update opens everything an older version saved | `testVersion1OpensWithNothingLost`, `testAMissingOrUnknownPieceNeverErasesTheRest`, `testTheShapeOfSavedDataHasNotChanged` |
 | Days in a row, and today never breaks it before it is over | `testDaysInARow` |
-| Your week at a glance | `testWeekEndsToday`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |
+| Your week at a glance | `testWeekEndsToday`, `testTheWeekHasTheRightNamesOverTheNewYear`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |
 | $4.99 a month, no trial, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
-| It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds` |
+| It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds`, `testAPlanThatRunsOutWhileTheAppIsOpenCloses` |
 | A failed card is explained, and nothing closes during Apple's grace period | `testFailedCardClosesTheMovesAndSaysWhy`, `testFailedCardKeepsTheMovesOpenInApplesGracePeriod` |
 | When the plan ends, push-ups still open the apps and progress stays | `testWhenThePlanEndsPushUpsStillOpenTheApps` |
 | An ended plan can be started again | `testEndedPlanCanBeStartedAgain` |
 | A 4-week program from day one, and a new one with an update each month | `testEachProgramIsFourFullWeeksAndNew`, and `tools/programs.py` fails when fewer than two are waiting |
 | The program chooses the move and waits when you miss a day | `testFollowingAProgramChoosesTheMoveAndEverySetCounts`, `testOneSessionADayAndMissedDaysWait` |
 | Paying opens five moves at once and chooses the one you tapped | `testFirstOpenToOpenAppsToPaidMove` |
-| Ask to Buy, interrupted, cancelled and failed payments are safe | The other tests in `PurchaseTests` |
+| Ask to Buy, interrupted, cancelled and failed payments are safe. A refused one never opens the moves, also on iOS 27 | `testAskToBuyRefusedChangesNothing`. The other tests in `PurchaseTests` |
 | Restore works, and says kindly when there is nothing | `testRestoreFindsAnOldPurchaseAndSaysWhenThereIsNone` |
 | Paid people stay paid without internet | `testStoreOutOfReachKeepsPaidPeoplePaid` |
 | A refund keeps your data and puts you back on push-ups | `testRefundPutsPeopleBackOnPushUps` |
@@ -50,8 +50,11 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | No account, ads, tracking or server | `testWebPagesAreOurOwn`, and the customer build prints every web address inside it |
 | Pictures are never saved or sent | Reading the code: only `PoseCamera` sees them, and it keeps joints, not pictures |
 
+## Layout
+The end of every page is above its buttons, on the screen and under nothing else, also with the largest text: `testTheEndOfEveryPageIsAboveTheButtons`, `testTheEndOfEveryPageWithTheLargestText`. A new page needs `scrollingContent()`, or the test fails.
+
 ## Free and paid
-Free forever: locks, lock hours, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens from tapping one of the five other moves or "Start this program". It also opens by itself once ever, on a visit after the first earned minutes were used (`testPriceShowsItselfOnceAfterTheFirstMinutesAreUsed`). It never stands between a set and the opened apps.
+Free forever: locks, lock hours, push-ups, sets, skip, week. There is no counted limit. Everyone can look at every program. The paid screen opens from tapping one of the five other moves or "Start this program" (`testEveryPaidMoveAndProgramAsksForThePlan`). It also opens by itself once ever, on a visit after the first earned minutes were used (`testPriceShowsItselfOnceAfterTheFirstMinutesAreUsed`). It never stands between a set and the opened apps.
 Paid, $4.99 a month: the five other moves and all the programs. Locking and anything from Screen Time is never sold (App Store rule 4.10).
 
 ## Why each setup step is there

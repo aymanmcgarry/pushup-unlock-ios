@@ -28,6 +28,10 @@ struct PayScreen: View {
                 moves(size: 11, mayShrink: true)
             }.padding(.top, 22 * fit).padding(.horizontal, -10)
             Title("Arms tired? Let your legs open your apps.", size: 31).padding(.top, 22 * fit)
+            // First, so that nobody has to scroll to know this before paying.
+            if model.settings.countsWithoutCamera || (PoseCamera.isRefused && !model.isPretend) {
+                Note("Without the camera, only push-ups can be counted.").padding(.top, 10).accessibilityIdentifier("needs-camera")
+            }
             Note("Five more moves, and a 4-week program that picks the move for you. An app update brings a new program every month. Locking and push-ups stay free.").padding(.top, 10)
         } buttons: {
             Button(buttonText) { Task { await buy() } }.buttonStyle(MainButton(fill: .white)).disabled(isBusy || purchases.shelf == .loading).opacity(isBusy ? 0.6 : 1).accessibilityIdentifier("buy")

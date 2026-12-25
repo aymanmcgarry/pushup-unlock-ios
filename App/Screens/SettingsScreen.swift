@@ -48,11 +48,13 @@ struct SettingsScreen: View {
                 button("Privacy and terms") { showsPrivacy = true } side: { arrow }
                 Text("Stop if anything hurts. Keep Phone, Maps and work apps unlocked.").font(.lexend(14)).foregroundStyle(Style.soft)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 40)
-            }.padding(.horizontal, 26).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 26).padding(.vertical, 8)
         }
         .scrollBounceBehavior(.basedOnSize)
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
-        .confirmationDialog("Delete my history?", isPresented: $isDeleting, titleVisibility: .visible) {
+        // An alert, because iOS 26 shows a confirmation dialog without its Cancel button.
+        .alert("Delete my history?", isPresented: $isDeleting) {
+            Button("Cancel", role: .cancel) {}
             Button("Delete", role: .destructive) { model.deleteHistory() }
         } message: { Text("Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes, locked apps and lock hours stay.") }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
@@ -127,7 +129,7 @@ struct PrivacyScreen: View {
                     Link("Terms of use", destination: AppInfo.termsURL).frame(minHeight: 44)
                 }.font(.lexend(17, .medium)).tint(Style.lime)
                 Text("Lettering: Lexend, © 2018 The Lexend Project Authors, SIL Open Font License 1.1.").font(.lexend(14)).foregroundStyle(Style.soft)
-            }.padding(26)
+            }.scrollingContent().padding(26)
         }.background(Style.dark)
     }
 }

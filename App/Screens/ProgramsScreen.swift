@@ -29,7 +29,7 @@ struct ProgramsScreen: View {
                 ForEach(Program.newestFirst) { program in
                     Button { shown = program } label: { row(program, state(program, today)) }.buttonStyle(.plain).accessibilityIdentifier("program-\(program.id)")
                 }
-            }.padding(.horizontal, 14).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 14).padding(.vertical, 8)
         }
         .scrollBounceBehavior(.basedOnSize)
         .fullScreenCover(item: $shown) { program in
@@ -74,6 +74,7 @@ private struct ProgramScreen: View {
 
     var body: some View {
         let run = model.settings.run(of: program), done = run.finished(in: program), isFollowing = model.settings.program == program
+        let needsCamera = purchases.isPaid && model.settings.countsWithoutCamera
         Page {
             HStack { Spacer(); CloseButton { dismiss() } }.padding(.trailing, -8)
             HStack(spacing: 20) {
@@ -94,8 +95,8 @@ private struct ProgramScreen: View {
                 Button("Stop following") { model.choose(.pushUps); dismiss() }.buttonStyle(MainButton(fill: .white))
             } else {
                 Button((run.isComplete(in: program) ? "Start again" : done > 0 ? "Go on" : "Start this program") as LocalizedStringKey) {
-                    start()
-                }.buttonStyle(MainButton()).disabled(model.settings.countsWithoutCamera).opacity(model.settings.countsWithoutCamera ? 0.45 : 1).accessibilityIdentifier("follow")
+                    if purchases.isPaid || done > 0 { start() } else { paying = true }
+                }.buttonStyle(MainButton()).disabled(needsCamera).opacity(needsCamera ? 0.45 : 1).accessibilityIdentifier("follow")
                 if model.settings.countsWithoutCamera { Text("Programs need the camera. Turn off “Count without the camera” in Settings.").font(.lexend(14)).foregroundStyle(Style.soft) }
             }
         }

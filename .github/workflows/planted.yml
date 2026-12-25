@@ -1,5 +1,5 @@
 name: Planted bugs
-# Throwaway branch: five bugs put in on purpose, to see whether the tests catch them. Never merge it.
+# Throwaway branch: bugs put in on purpose, to see whether the tests catch them. Never merge it.
 on: { push: { branches: [claude/planted-bugs] } }
 permissions: { contents: read }
 concurrency: { group: planted, cancel-in-progress: false }
@@ -12,14 +12,15 @@ jobs:
       - run: swift test
   phone:
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/words.py && python3 tools/programs.py && (which xcodegen || brew install xcodegen --quiet) && xcodegen generate
       # Every test except the ones that only take pictures or tap at random.
       - run: |
           w=PalmsDownUITests/WalkthroughTests
-          bash tools/check.sh "iPhone 17|26-2|PalmsDownTests $w/testFirstOpenToOpenAppsToPaidMove $w/testLockHoursCostASetAndAreSaved $w/testAWarningIsExplainedBeforeAppleAsks $w/testAPushUpThatDoesntCountSaysWhy $w/testThePriceShowsItselfAndClosesBackToTheApp $w/testMinutesAreExplainedInOneWay $w/testTheLargestNumberIsWhole $w/testAccessibilityOfEveryScreen"
+          tests=$(grep -oE "func test[A-Za-z]+" UITests/WalkthroughTests.swift | cut -c6- | grep -vE "^testPictures|^testTappingAround" | sed "s#^#$w/#" | tr '\n' ' ')
+          bash tools/check.sh "iPhone 17|26-2|PalmsDownTests $tests" "iPhone SE (3rd generation)|26-2|$w/testTheEndOfEveryPageIsAboveTheButtons $w/testTheEndOfEveryPageWithTheLargestText"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out-planted, path: results, retention-days: 7 }

@@ -63,6 +63,7 @@ extension Settings {
         isPaused = saved.piece(.isPaused, or: start.isPaused)
         warnsAtOneMinute = saved.piece(.warnsAtOneMinute, or: start.warnsAtOneMinute)
         countsWithoutCamera = saved.piece(.countsWithoutCamera, or: start.countsWithoutCamera)
+        readsAloud = saved.piece(.readsAloud, or: start.readsAloud)
         wasAskedToRate = saved.piece(.wasAskedToRate, or: start.wasAskedToRate)
         hasSeenPrice = saved.piece(.hasSeenPrice, or: start.hasSeenPrice)
         lockedCount = saved.piece(.lockedCount, or: start.lockedCount)

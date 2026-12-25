@@ -20,7 +20,7 @@ struct WeekScreen: View {
                     Text("Best day: \(dayName(best)), \(best.minutes) min").font(.lexend(17, .medium)).frame(maxWidth: .infinity).padding(.top, 34)
                 }
                 if inARow > 1 { Text("Days in a row: \(inARow)").font(.lexend(17)).foregroundStyle(Style.soft).frame(maxWidth: .infinity).padding(.top, 6) }
-            }.padding(.horizontal, 26).padding(.vertical, 8)
+            }.scrollingContent().padding(.horizontal, 26).padding(.vertical, 8)
         }.scrollBounceBehavior(.basedOnSize)
     }
 
@@ -35,7 +35,7 @@ struct WeekScreen: View {
 
     private func dayName(_ bar: History.Bar) -> String {
         guard !bar.isToday, let index = Calendar.current.shortWeekdaySymbols.firstIndex(of: bar.label) else { return bar.label.lowercased() }
-        return Calendar.current.weekdaySymbols[index]
+        return Calendar.current.weekdaySymbols[(index + 1) % 7]
     }
 
     /// One block for every five minutes, or more on a week with very long days so that it still fits.

@@ -42,6 +42,36 @@ final class LockHoursTests: XCTestCase {
         XCTAssertEqual(night.hoursOfTheDay.filter { $0 }.count, 9)
     }
 
+    /// Each night of a week that also crosses into a new year, written out by hand instead of worked out by the same code.
+    func testEachNightOfTheWeekLastsUntilMorning() {
+        let c = calendar(), names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+        for day in 1...7 {
+            // December 27, 2026 is a Sunday. Days after the 31st run on into January.
+            func at(_ later: Int, _ hour: Int, _ minute: Int = 0) -> Date { c.date(from: DateComponents(year: 2026, month: 12, day: 26 + day + later, hour: hour, minute: minute))! }
+            let hours = LockHours(isOn: true, days: [day], start: 22 * 60, end: 7 * 60)
+            func locks(_ d: Date) -> Bool { hours.isLocking(at: d, calendar: c) }
+            XCTAssertEqual([locks(at(0, 0)), locks(at(0, 6, 59)), locks(at(0, 21, 59)), locks(at(0, 22)), locks(at(0, 23, 59))], [false, false, false, true, true], names[day - 1])
+            XCTAssertEqual([locks(at(1, 0)), locks(at(1, 6, 59)), locks(at(1, 7)), locks(at(1, 22)), locks(at(2, 3))], [true, true, false, false, false], "after \(names[day - 1])")
+            XCTAssertEqual(hours.nextChange(after: at(0, 23), calendar: c), at(1, 7), names[day - 1])
+            XCTAssertEqual(hours.nextChange(after: at(1, 7), calendar: c), at(7, 22), "a week after \(names[day - 1])")
+        }
+    }
+
+    /// Every hour of a week, for every single day and many times, against a second way of counting: minutes since Sunday midnight.
+    func testEveryHourOfTheWeekCountedInAnotherWay() {
+        let c = calendar(), week = 7 * 1440
+        for day in 1...7 {
+            for (start, end) in [(540, 1020), (1320, 420), (0, 0), (720, 720), (1430, 5), (0, 1439), (1080, 0)] {
+                let hours = LockHours(isOn: true, days: [day], start: start, end: end), length = end > start ? end - start : end - start + 1440
+                for hour in 0..<168 {
+                    let now = date(3 + hour / 24, hour % 24, 2) // January 3, 2027 is a Sunday
+                    let since = (hour * 60 + 2 - (day - 1) * 1440 - start + 2 * week) % week
+                    XCTAssertEqual(hours.isLocking(at: now, calendar: c), since < length, "day \(day), \(start) to \(end), hour \(hour)")
+                }
+            }
+        }
+    }
+
     func testWholeDays() {
         let c = calendar(), weekend = LockHours(isOn: true, days: [1, 7], start: 0, end: 0)
         XCTAssertEqual(weekend.length, 24 * 60)
