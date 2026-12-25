@@ -437,9 +437,18 @@ final class ArabicTests: XCTestCase {
 
     @MainActor
     func testAnArabicVoiceIsFound() throws {
-        let voice = try XCTUnwrap(Voice.voice(for: "ar"), "no Arabic voice on this phone")
-        print("ARABIC VOICE \(voice.name) \(voice.language)")
+        let start = Date.now, voice = try XCTUnwrap(Voice.voice(for: "ar"), "no Arabic voice on this phone")
+        print("ARABIC VOICE \(voice.name) \(voice.language), found in \(Date.now.timeIntervalSince(start)) seconds")
         XCTAssertTrue(voice.language.hasPrefix("ar"))
+    }
+
+    /// A slow voice must not hold up the counting.
+    @MainActor
+    func testSpeakingNeverHoldsUpTheScreen() {
+        let start = Date.now, voice = Voice()
+        for count in 1...10 { voice.say("\(count)") }
+        voice.stop()
+        XCTAssertLessThan(Date.now.timeIntervalSince(start), 0.5)
     }
 }
 

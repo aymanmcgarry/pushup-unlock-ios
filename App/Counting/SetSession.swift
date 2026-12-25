@@ -112,36 +112,48 @@ final class SetSession {
 }
 
 /// Says the count out loud, over any music that is playing.
-@MainActor
-final class Voice {
-    private let speaker = AVSpeechSynthesizer()
+/// Works on its own thread: on a new phone the first voice can take a long time to load, and counting must not wait for it.
+final class Voice: @unchecked Sendable {
+    /// One for all sets, so that the end of one never silences the start of the next.
+    private static let thread = DispatchQueue(label: "voice", qos: .userInitiated)
+    // Only touched on that thread.
+    private lazy var speaker = AVSpeechSynthesizer()
+    private lazy var voice = Bundle.main.preferredLocalizations.first.flatMap(Self.voice)
     private var interruptions: NSObjectProtocol?
 
     init() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .voicePrompt, options: [.mixWithOthers, .duckOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
         // A phone call or Siri takes the sound away. Ask for it back afterwards.
-        interruptions = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+        interruptions = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: nil) { note in
             guard note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.ended.rawValue else { return }
+            Self.thread.async { try? AVAudioSession.sharedInstance().setActive(true) }
+        }
+        Self.thread.async { [self] in
+            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .voicePrompt, options: [.mixWithOthers, .duckOthers])
             try? AVAudioSession.sharedInstance().setActive(true)
+            _ = (speaker, voice)
         }
     }
 
-    /// Apple names some voices by region only, such as "ar-001" for Arabic.
+    /// Apple's Arabic voice is for the whole Arab world, "ar-001".
     static func voice(for language: String) -> AVSpeechSynthesisVoice? {
-        AVSpeechSynthesisVoice(language: language) ?? AVSpeechSynthesisVoice.speechVoices().first { $0.language.hasPrefix(language.prefix(2) + "-") }
+        AVSpeechSynthesisVoice(language: language == "ar" ? "ar-001" : language)
     }
 
     func say(_ words: String) {
-        speaker.stopSpeaking(at: .immediate)
-        let line = AVSpeechUtterance(string: words)
-        line.voice = Bundle.main.preferredLocalizations.first.flatMap(Self.voice)
-        speaker.speak(line)
+        Self.thread.async { [self] in
+            speaker.stopSpeaking(at: .immediate)
+            let line = AVSpeechUtterance(string: words)
+            line.voice = voice
+            speaker.speak(line)
+        }
     }
 
     func stop() {
         if let interruptions { NotificationCenter.default.removeObserver(interruptions) }
         interruptions = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        Self.thread.async { [self] in
+            speaker.stopSpeaking(at: .immediate)
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 }

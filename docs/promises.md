@@ -23,7 +23,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Lock around the clock or at set times, on chosen days, also over midnight and when the clocks change | `LockHoursTests`, `testLockHoursCostASetAndAreSaved`, Phone 20 to 22 |
 | Minutes earned outside the lock hours wait | `testMinutesEarnedOutsideTheHoursWait`, Phone 21 |
 | Changing apps, changing the hours or pausing costs one set. Going back to "Always" is free | `testPausingCostsASetAndEarnsNothing`, `testNewHoursCostASetAndAlwaysIsFree` |
-| Count aloud, over music | Phone 10 |
+| Count aloud, over music, without holding up the counting | `testSpeakingNeverHoldsUpTheScreen`, Phone 10 |
 | Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
 | Our own words explain the camera, Screen Time and notifications before Apple asks | `testOurWordsComeBeforeEveryQuestionFromApple`, `testAWarningIsExplainedBeforeAppleAsks` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
