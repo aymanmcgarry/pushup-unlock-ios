@@ -71,7 +71,26 @@ private extension Font.LexendWeight {
 
 extension Text {
     /// Moves large letters closer together. Arabic letters are joined, and this would break them.
-    func tight(_ amount: CGFloat) -> Text { Style.isArabic ? self : tracking(amount) }
+    @ViewBuilder func tight(_ amount: CGFloat) -> some View {
+        if Style.isArabic { self } else { tracking(amount).textRenderer(RoomAtTheEdge()) }
+    }
+
+    /// The same for a large number on one line. Only the gaps between the characters shrink, so it stays in the middle.
+    init(tight number: String, by amount: CGFloat) {
+        var text = AttributedString(number)
+        if !Style.isArabic, text.characters.count > 1 {
+            text[text.startIndex..<text.characters.index(before: text.endIndex)].swiftUI.tracking = amount
+        }
+        self.init(text)
+    }
+}
+
+/// Tighter letters also make the space for the words narrower, and iOS cuts the last letter off there.
+private struct RoomAtTheEdge: TextRenderer {
+    var displayPadding: EdgeInsets { EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 8) }
+    func draw(layout: Text.Layout, in context: inout GraphicsContext) {
+        for line in layout { context.draw(line) }
+    }
 }
 
 struct Title: View {

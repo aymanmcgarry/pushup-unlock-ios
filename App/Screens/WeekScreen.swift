@@ -12,7 +12,7 @@ struct WeekScreen: View {
                 TopBar(title: "This week") { CloseButton { model.page = nil } }
                 // With push-ups alone the count leads. With several moves, only the minutes can be added up.
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(totals.count == 1 ? totals[0].amount : minutes)").font(.lexend(92, .semibold, relativeTo: .largeTitle)).tight(-4.5).padding(.top, 18)
+                    Text(tight: (totals.count == 1 ? totals[0].amount : minutes).formatted(), by: -4.5).font(.lexend(92, .semibold, relativeTo: .largeTitle)).padding(.top, 18)
                     Note(summary(totals, minutes))
                 }.accessibilityElement(children: .combine) // the sentence starts with the number
                 HStack(alignment: .bottom, spacing: 9) { ForEach(week) { column($0, most: best?.minutes ?? 0) } }.frame(height: 372, alignment: .bottom).padding(.top, 34)

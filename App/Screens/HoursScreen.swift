@@ -78,7 +78,7 @@ private struct DayRing: View {
         .aspectRatio(1, contentMode: .fit)
         .overlay {
             VStack(spacing: 2) {
-                Text(hours.lengthText).font(.fixedLexend(44, .semibold)).tight(-1.5).lineLimit(1).minimumScaleFactor(0.4)
+                Text(tight: hours.lengthText, by: -1.5).font(.fixedLexend(44, .semibold)).lineLimit(1).minimumScaleFactor(0.4)
                 Text("a day").font(.fixedLexend(16)).foregroundStyle(Style.soft)
             }.padding(.horizontal, 40)
         }

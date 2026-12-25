@@ -53,7 +53,7 @@ struct NumberRing: View {
     var body: some View {
         Ring(lit: lit, pieces: pieces, off: off).overlay {
             VStack(spacing: 0) {
-                Text("\(number)").font(.fixedLexend(width * 0.4, .semibold)).tight(-width * 0.02).monospacedDigit()
+                Text(tight: number.formatted(), by: -width * 0.02).font(.fixedLexend(width * 0.4, .semibold)).monospacedDigit()
                     .contentTransition(.numericText(value: Double(number))).animation(.easeOut(duration: 0.2), value: number)
                 if let unit { Text(unit).font(.fixedLexend(17)).foregroundStyle(Style.soft).padding(.top, -width * 0.05) }
             }

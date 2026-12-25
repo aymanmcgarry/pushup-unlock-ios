@@ -117,6 +117,26 @@ final class WalkthroughTests: PretendAppCase {
         }
     }
 
+    /// iOS once cut a sliver off the right side of the largest numbers. Both sides of a 0 are equally thick.
+    func testTheLargestNumberIsWhole() async throws {
+        try await open(9)
+        let ring = app.descendants(matching: .any)["0 minutes"].firstMatch
+        XCTAssertTrue(ring.waitForExistence(timeout: 5))
+        let picture = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage), scale = CGFloat(picture.width) / app.frame.width
+        // The middle half of the ring, one pixel high.
+        let strip = CGRect(x: ring.frame.minX + ring.frame.width / 4, y: ring.frame.midY, width: ring.frame.width / 2, height: 1 / scale)
+        let row = try XCTUnwrap(picture.cropping(to: strip.applying(.init(scaleX: scale, y: scale)).integral))
+        var gray = [UInt8](repeating: 0, count: row.width)
+        gray.withUnsafeMutableBytes { bytes in
+            CGContext(data: bytes.baseAddress, width: row.width, height: 1, bitsPerComponent: 8, bytesPerRow: row.width,
+                      space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)?
+                .draw(row, in: CGRect(x: 0, y: 0, width: row.width, height: 1))
+        }
+        let sides = gray.split { $0 < 150 }.map(\.count)
+        guard sides.count == 2 else { return XCTFail("expected the two sides of a 0, found \(sides)") }
+        XCTAssertLessThanOrEqual(abs(sides[0] - sides[1]), 1, "\(sides)")
+    }
+
     func testPicturesOfEveryScreen() async throws {
         for screen in Self.screens {
             try await open(screen)

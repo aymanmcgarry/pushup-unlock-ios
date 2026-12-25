@@ -67,7 +67,7 @@ struct PayScreen: View {
     @ViewBuilder private var price: some View {
         if let product = purchases.product {
             VStack(spacing: 0) {
-                Text(product.displayPrice).font(.fixedLexend(46 * fit, .semibold)).tight(-2 * fit).lineLimit(1).minimumScaleFactor(0.4)
+                Text(tight: product.displayPrice, by: -2 * fit).font(.fixedLexend(46 * fit, .semibold)).lineLimit(1).minimumScaleFactor(0.4)
                 Text("a month").font(.fixedLexend(17 * max(0.85, fit))).foregroundStyle(Style.soft)
             }.padding(.horizontal, 36 * fit).accessibilityElement(children: .combine)
         }
