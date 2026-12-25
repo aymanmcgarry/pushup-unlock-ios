@@ -25,7 +25,11 @@ struct PlacingScreen: View {
         Page {
             Title("Lean your phone on a wall", size: 42).padding(.top, 14)
             Note("Put it on the floor, screen facing you, about three steps away. The camera counts for you.").padding(.top, 16)
-            PlacingPicture().padding(.horizontal, -26).padding(.top, 60)
+            PlacingPicture()
+                // The iPhone Duo keeps its clock beside the page. The wall goes on under it, to the edge of the screen.
+                .background(alignment: .trailing) { Style.panel.frame(width: 120).offset(x: 119) }
+                .environment(\.layoutDirection, .leftToRight) // the drawing doesn't turn around
+                .padding(.horizontal, -26).padding(.top, 60)
         } buttons: {
             Button("Continue") { model.startSet(.test) }.buttonStyle(MainButton())
             Button("Test it later") { Task { await model.chooseApps() } }.buttonStyle(QuietButton())
