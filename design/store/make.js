@@ -8,7 +8,7 @@ const fonts = path.join(__dirname, '../../App/Resources/Fonts')
 const data = file => `data:image/${path.extname(file).slice(1)};base64,${fs.readFileSync(file).toString('base64')}`
 const screen = name => data(['png', 'webp', 'jpg'].map(e => path.join(screens, `${name}.${e}`)).find(f => fs.existsSync(f)) ?? (() => { throw Error(`no screen called ${name}`) })())
 const font = ['Regular', 'Medium', 'SemiBold'].map((w, i) => `@font-face{font-family:Lexend;font-weight:${[400, 500, 600][i]};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(fonts, `Lexend-${w}.ttf`)).toString('base64')})}`).join('')
-const phone = (name, width, left, top) => `<div class="phone" style="width:${width}px;height:${width * 2.165}px;left:${left}px;top:${top}px;border-radius:${width * .16}px;padding:${width * .022}px"><img src="${screen(name)}" style="border-radius:${width * .14}px"></div>`
+const phone = (name, width, left, top) => `<div class="phone" style="width:${width}px;height:${width * 2.165}px;left:${left}px;top:${top}px;border-radius:${width * .16}px;padding:${width * .022}px"><img src="${screen(name)}" style="border-radius:${width * .14}px"><i style="width:${width * .286}px;height:${width * .084}px;top:${width * .054}px;border-radius:${width}px"></i></div>`
 const pictures = [
   () => phone('lock', 660, 50, 520) + phone('count', 710, 560, 1290),
   () => phone('open', 1000, 160, 620),
@@ -29,7 +29,8 @@ const title = text => text.replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '
         p{position:absolute;left:0;right:0;top:505px;margin:0;text-align:center;font-size:44px;font-weight:500;color:#CFCDDE}
         html[lang=ar] h1{letter-spacing:0;line-height:1.3} /* Arabic letters are joined */
         em{font-style:normal;color:#B6FF3C;text-decoration:underline;text-decoration-thickness:10px;text-underline-offset:18px}
-        .phone{position:absolute;box-sizing:border-box;background:#000;box-shadow:0 0 0 5px #55506f,0 40px 90px rgba(0,0,0,.6)}img{display:block;width:100%;height:100%;object-fit:cover}</style><h1><span>${title(captions[language][i])}</span></h1>${i === 4 ? `<p>${captions[language][5]}</p>` : ''}${draw()}`)
+        .phone{position:absolute;box-sizing:border-box;background:#000;box-shadow:0 0 0 5px #55506f,0 40px 90px rgba(0,0,0,.6)}i{position:absolute;left:50%;transform:translateX(-50%);background:#000} /* the black pill, which a simulator leaves out of its pictures */
+        img{display:block;width:100%;height:100%;object-fit:cover}</style><h1><span>${title(captions[language][i])}</span></h1>${i === 4 ? `<p>${captions[language][5]}</p>` : ''}${draw()}`)
       await page.evaluate(() => document.fonts.ready)
       const tooTall = await page.evaluate(() => { const h = document.querySelector('h1'), s = h.firstChild; let size = 128; while ((s.offsetHeight > 470 || s.scrollWidth > 1180) && size > 70) h.style.fontSize = (size -= 4) + 'px'; return s.offsetHeight > 470 })
       if (tooTall) throw Error(`caption ${i + 1} in ${language} doesn't fit`)
