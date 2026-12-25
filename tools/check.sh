@@ -12,7 +12,13 @@ for plan in "$@"; do
   IFS='|' read -r phone version tests <<< "$plan"
   name=$(echo "$phone-$version" | tr -c 'A-Za-z0-9\n' '-')
   [ -e "$name.xcresult" ] && name="$name-again" # the same phone twice keeps both results
-  sim=$(xcrun simctl create "$name" "$phone" "com.apple.CoreSimulator.SimRuntime.iOS-$version") || { echo "NO PHONE $name"; failed=1; continue; }
+  sim="" # Xcode 27 lists one iOS version several times, one of them only for the iPhone Duo, so each is tried
+  for runtime in $(xcrun simctl list runtimes --json | python3 -c 'import json, sys
+for r in json.load(sys.stdin)["runtimes"]:
+    if r.get("isAvailable") and r.get("platform") == "iOS" and (r["version"] + ".").startswith(sys.argv[1].replace("-", ".") + "."): print(r["identifier"])' "$version"); do
+    sim=$(xcrun simctl create "$name" "$phone" "$runtime" 2>/dev/null) && break
+  done
+  [ -n "$sim" ] || { echo "NO PHONE $name"; failed=1; continue; }
   xcrun simctl bootstatus "$sim" -b > /dev/null 2>&1 # wait until the phone has really started
   xcrun simctl status_bar "$sim" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 2>/dev/null # as in store pictures
   only=(); for t in $tests; do only+=("-only-testing:$t"); done
