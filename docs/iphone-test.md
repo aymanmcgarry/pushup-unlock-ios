@@ -28,4 +28,4 @@ Needs iOS 26.5 or later. These can't be tested in a simulator, so nothing here i
 | 22 | Hours from 10 PM to 7 AM: look at 9:59 PM, 10:01 PM, the next morning, and after a restart during the night | Follow the clock each time. Change the time zone by hand once and open Palms Down: the locks follow the new clock |
 
 Goal: 95 of 100 real push-ups counted, and no more than 2 false ones. `testers.md` in the project files says who tried it.
-If 4 fails, change to clock time and change the words "Time stops when you put the phone down."
+If 4 fails, change to clock time and change the words "Time only runs down while you use a locked app."

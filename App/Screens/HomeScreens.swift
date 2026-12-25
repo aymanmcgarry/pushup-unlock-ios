@@ -61,7 +61,7 @@ struct HomeScreen: View {
         if model.isOffHours, let next = model.nextChange {
             return String(localized: "Next lock: \(LockHours.moment(next))") + (model.bank.isOpen ? "\n" + String(localized: "Your minutes wait until then.") : "")
         }
-        if model.bank.isOpen { return model.bank.isSkip ? String(localized: "Your next skip is tomorrow.") : String(localized: "Time stops when you put the phone down.") }
+        if model.bank.isOpen { return model.bank.isSkip ? String(localized: "Your next skip is tomorrow.") : String(localized: "Time only runs down while you use a locked app.") }
         return model.programLine() ?? (model.isLocked ? model.nextChange.map { String(localized: "Locked until \(LockHours.moment($0))") } : nil)
     }
 

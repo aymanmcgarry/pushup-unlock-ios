@@ -83,12 +83,12 @@ private struct ProgramScreen: View {
                 VStack(alignment: .leading, spacing: 8) { Title(program.name, size: 34); Note(program.line) }
             }
             ForEach(program.weeks.indices, id: \.self) { week in
-                Text("Week \(week + 1)").font(.lexend(17, .medium)).padding(.top, 24).accessibilityAddTraits(.isHeader)
+                Text("Week \(week + 1)").font(.lexend(17, .medium)).padding(.top, 20).accessibilityAddTraits(.isHeader)
                 HStack(spacing: 6) {
                     ForEach(program.weeks[week].indices, id: \.self) { day in square(program.weeks[week][day], isDone: week * 7 + day < done) }
                 }.padding(.top, 10)
             }
-            Note("The number is how many sets to do that day. Miss a day and the program waits for you.").padding(.top, 24)
+            Note("Numbers show how many sets. Miss a day and the program waits.").padding(.top, 20)
         } buttons: {
             if isFollowing {
                 Button("Stop following") { model.choose(.pushUps); dismiss() }.buttonStyle(MainButton(fill: .white))

@@ -103,6 +103,15 @@ final class WalkthroughTests: PretendAppCase {
         XCTAssertFalse(app.buttons["buy"].exists, "once ever")
     }
 
+    /// The page after a set and the main page once told two different stories about when minutes run down.
+    func testMinutesAreExplainedInOneWay() async throws {
+        for screen in [12, 13] {
+            try await open(screen)
+            let sentence = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Time only runs down while you use a locked app.")).firstMatch
+            XCTAssertTrue(sentence.waitForExistence(timeout: 5), "screen \(screen)")
+        }
+    }
+
     func testPicturesOfEveryScreen() async throws {
         for screen in Self.screens {
             try await open(screen)

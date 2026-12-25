@@ -9764,6 +9764,71 @@
         }
       }
     },
+    "Numbers show how many sets. Miss a day and the program waits.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El número indica cuántas series tocan ese día. Si te saltas un día, el programa te espera."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O número mostra quantas séries fazer no dia. Se você faltar um dia, o programa espera por você."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字はその日のセット数です。休んだ日があっても、プログラムは続きから始められます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zahl zeigt, wie viele Sätze an dem Tag dran sind. Wenn du einen Tag auslässt, wartet das Programm auf dich."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le chiffre indique le nombre de séries à faire ce jour-là. Si tu sautes un jour, le programme t’attend."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il numero indica quante serie fare quel giorno. Se salti un giorno, il programma ti aspetta."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숫자는 그날 할 세트 수입니다. 하루를 빠져도 프로그램이 기다려 줘요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "數字代表當天要做幾組。漏掉一天也沒關係，課表會等你。"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El número indica cuántas series tocan ese día. Si te saltas un día, el programa te espera."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرقم هو عدد الجولات في ذلك اليوم. عند تفويت يوم، ينتظر البرنامج."
+          }
+        }
+      }
+    },
     "OK": {
       "extractionState": "manual",
       "localizations": {
@@ -13436,71 +13501,6 @@
         }
       }
     },
-    "The number is how many sets to do that day. Miss a day and the program waits for you.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El número indica cuántas series tocan ese día. Si te saltas un día, el programa te espera."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O número mostra quantas séries fazer no dia. Se você faltar um dia, o programa espera por você."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数字はその日のセット数です。休んだ日があっても、プログラムは続きから始められます。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Zahl zeigt, wie viele Sätze an dem Tag dran sind. Wenn du einen Tag auslässt, wartet das Programm auf dich."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le chiffre indique le nombre de séries à faire ce jour-là. Si tu sautes un jour, le programme t’attend."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il numero indica quante serie fare quel giorno. Se salti un giorno, il programma ti aspetta."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "숫자는 그날 할 세트 수입니다. 하루를 빠져도 프로그램이 기다려 줘요."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "數字代表當天要做幾組。漏掉一天也沒關係，課表會等你。"
-          }
-        },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El número indica cuántas series tocan ese día. Si te saltas un día, el programa te espera."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الرقم هو عدد الجولات في ذلك اليوم. عند تفويت يوم، ينتظر البرنامج."
-          }
-        }
-      }
-    },
     "The purchase didn’t go through. Try again in a moment.": {
       "extractionState": "manual",
       "localizations": {
@@ -13955,67 +13955,67 @@
         }
       }
     },
-    "Time stops when you put the phone down.": {
+    "Time only runs down while you use a locked app.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "El tiempo se detiene cuando no usas una app bloqueada."
+            "value": "El tiempo solo corre mientras usas una app bloqueada."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O tempo para quando você não está usando um app bloqueado."
+            "value": "O tempo só diminui enquanto você usa um app bloqueado."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ロック対象のアプリを使っていない間は、時間が減りません。"
+            "value": "ロック対象のアプリを使っている間だけ時間が減ります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Zeit steht still, solange du keine gesperrte App benutzt."
+            "value": "Die Zeit läuft nur, während du eine gesperrte App benutzt."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le temps s’arrête quand tu n’utilises pas d’app bloquée."
+            "value": "Le temps ne s’écoule que pendant que tu utilises une app bloquée."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tempo si ferma quando non usi un’app bloccata."
+            "value": "Il tempo scorre solo mentre usi un’app bloccata."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "잠근 앱을 쓰지 않는 동안에는 시간이 줄지 않아요."
+            "value": "시간은 잠근 앱을 쓰는 동안에만 줄어듭니다."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有使用鎖定的 App 時，時間不會減少。"
+            "value": "只有在使用已鎖定的 App 時，時間才會減少。"
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "El tiempo se detiene cuando no usas una app bloqueada."
+            "value": "El tiempo solo corre mientras usas una app bloqueada."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتوقف الوقت عند ترك الهاتف."
+            "value": "لا ينقص الوقت إلا أثناء استخدام تطبيق مقفل."
           }
         }
       }

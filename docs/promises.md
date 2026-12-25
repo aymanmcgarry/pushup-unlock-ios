@@ -12,7 +12,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Losing sight of you keeps your count | `testLosingSightKeepsTheCount` |
 | Apps stay locked until you do a set | `testASetOpensTheAppsAndIsRemembered`, Phone 1 |
 | The lock's button goes straight to the camera | `testTheLocksButtonGoesStraightToCounting`, Phone 2 |
-| Time only runs down while you use a locked app | `testMinutesRunDownAndLock`, Phone 4 |
+| Time only runs down while you use a locked app | `testMinutesRunDownAndLock`, `testMinutesAreExplainedInOneWay`, Phone 4 |
 | The lock returns by itself | `testMinutesUsedWhileAwayAreSeenOnReturn`, Phone 4 |
 | Another set adds to what is left | `testAnotherSetAddsToWhatIsLeft`, Phone 6 |
 | Minutes stay right after a restart and over midnight | `testClosingTheAppKeepsMinutesSettingsAndHistory`, `testMinutesCarryOverMidnightAndTheSkipComesBack`, Phone 9 |
