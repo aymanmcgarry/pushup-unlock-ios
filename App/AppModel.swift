@@ -1,3 +1,4 @@
+import AVFoundation
 import FamilyControls
 import Observation
 import SwiftUI
@@ -6,11 +7,27 @@ import UserNotifications
 /// Why a set is being done, which decides what happens when it is finished.
 enum SetPurpose { case test, earn, changeApps, changeHours, pause }
 
+/// What Apple asks permission for. Our own words come first, once, and lead straight to Apple's question.
+enum Permission: Equatable { case screenTime, camera(SetPurpose), notifications }
+
+/// Apple's camera and notification questions. Tests use stand-ins.
+@MainActor
+struct Questions {
+    var isCameraNew: @MainActor () -> Bool
+    var areNotificationsNew: @MainActor () async -> Bool
+    var askForNotifications: @MainActor () async -> Bool
+
+    static let phone = Questions(
+        isCameraNew: { AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined },
+        areNotificationsNew: { await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined },
+        askForNotifications: { (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false })
+}
+
 /// What is happening in the app, and the only place that changes it.
 @MainActor
 @Observable
 final class AppModel {
-    enum Stage: Equatable { case opening, placing, counting(SetPurpose), counterWorks, setSize, home, done, refused }
+    enum Stage: Equatable { case opening, placing, counting(SetPurpose), counterWorks, setSize, home, done, refused, explaining(Permission) }
     enum Page: String, Identifiable { case moves, programs, week, settings, hours, price; var id: String { rawValue } }
 
     var stage: Stage
@@ -36,15 +53,17 @@ final class AppModel {
 
     @ObservationIgnored let screenTime: ScreenTime
     @ObservationIgnored let makeEyes: () -> PoseSource
+    @ObservationIgnored private let questions: Questions
     @ObservationIgnored private let store: SharedStore
     /// True while the phone's Screen Time is a stand-in, so sample apps are shown.
     @ObservationIgnored let isPretend: Bool
 
-    init(store: SharedStore, screenTime: ScreenTime, isPretend: Bool = false, makeEyes: @escaping () -> PoseSource) {
+    init(store: SharedStore, screenTime: ScreenTime, isPretend: Bool = false, questions: Questions = .phone, makeEyes: @escaping () -> PoseSource) {
         self.store = store
         self.screenTime = screenTime
         self.isPretend = isPretend
         self.makeEyes = makeEyes
+        self.questions = questions
         settings = store.settings
         bank = store.bank
         history = store.history
@@ -142,9 +161,23 @@ final class AppModel {
 
     // MARK: Setting up
 
-    func chooseApps() async {
+    /// `isExplained` when the screen before this one already said what Apple is about to ask.
+    func chooseApps(isExplained: Bool = false) async {
+        guard isExplained || !screenTime.isNew else { return stage = .explaining(.screenTime) }
         isAllowed = await screenTime.ask()
         isAllowed ? openPicker() : (stage = .refused)
+    }
+
+    /// The one button under our explanation. Apple's question comes next, whatever it was about.
+    func goOn(to permission: Permission) async {
+        switch permission {
+        case .screenTime: await chooseApps(isExplained: true)
+        case .camera(let purpose): stage = .counting(purpose)
+        case .notifications:
+            await askToWarn()
+            stage = .home
+            page = .settings
+        }
     }
 
     func openPicker() {
@@ -191,7 +224,9 @@ final class AppModel {
 
     func startSet(_ purpose: SetPurpose) {
         page = nil
-        stage = .counting(purpose)
+        // The first test set comes from a screen that explains the camera.
+        let isCameraNew = purpose != .test && !settings.countsWithoutCamera && questions.isCameraNew()
+        stage = isCameraNew ? .explaining(.camera(purpose)) : .counting(purpose)
     }
 
     /// Changing the apps or the hours, or pausing, costs one set, so a weak moment isn't enough. It's free when nothing is locked.
@@ -326,7 +361,15 @@ final class AppModel {
 
     func setWarning(_ isOn: Bool) async {
         guard isOn else { return change { $0.warnsAtOneMinute = false } }
-        let isAllowed = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        guard await !questions.areNotificationsNew() else {
+            page = nil
+            return stage = .explaining(.notifications)
+        }
+        await askToWarn()
+    }
+
+    private func askToWarn() async {
+        let isAllowed = await questions.askForNotifications()
         change { $0.warnsAtOneMinute = isAllowed }
         if !isAllowed { alert = String(localized: "Notifications are turned off for \(AppInfo.name). You can turn them on in iPhone Settings.") }
     }

@@ -25,6 +25,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Changing apps, changing the hours or pausing costs one set. Going back to "Always" is free | `testPausingCostsASetAndEarnsNothing`, `testNewHoursCostASetAndAlwaysIsFree` |
 | Count aloud, over music | Phone 10 |
 | Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
+| Our own words explain the camera, Screen Time and notifications before Apple asks | `testOurWordsComeBeforeEveryQuestionFromApple`, `testAWarningIsExplainedBeforeAppleAsks` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
 | A set left halfway, by a call or a closed app, goes on from there for 10 minutes | `testASetLeftHalfwayGoesOnFromThere`, `testASetGoesOnWhereItWasLeft`, Phone 17 |
 | Taking Screen Time access away loses nothing, and the timer starts again | `testAccessTakenAwayKeepsMinutesAndStartsTheTimerAgain`, Phone 18 |

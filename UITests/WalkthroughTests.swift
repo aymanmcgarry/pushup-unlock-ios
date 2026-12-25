@@ -66,6 +66,23 @@ final class WalkthroughTests: PretendAppCase {
         XCTAssertFalse(app.buttons["save-hours"].isEnabled)
     }
 
+    /// "Allow" is Apple's own button, so this shows that our words really lead to Apple's question.
+    func testAWarningIsExplainedBeforeAppleAsks() async throws {
+        try await open(20)
+        let warning = app.switches["Warn me at 1 minute"].firstMatch, apple = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        XCTAssertTrue(warning.waitForExistence(timeout: 5))
+        let knob = warning.switches.firstMatch
+        if knob.exists { knob.tap() } else { warning.tap() }
+        XCTAssertTrue(app.staticTexts["One minute left"].waitForExistence(timeout: 5))
+        XCTAssertFalse(apple.alerts.buttons["Allow"].exists, "ours comes first")
+        tap("Continue")
+        XCTAssertTrue(apple.alerts.buttons["Allow"].waitForExistence(timeout: 10))
+        keep("apple-asks")
+        apple.alerts.buttons["Allow"].tap()
+        XCTAssertTrue(warning.waitForExistence(timeout: 10))
+        XCTAssertEqual(warning.value as? String, "1")
+    }
+
     func testAPushUpThatDoesntCountSaysWhy() async throws {
         try await open(28)
         let miss = app.descendants(matching: .any)["miss"].firstMatch

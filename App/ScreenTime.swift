@@ -6,6 +6,8 @@ import Foundation
 @MainActor
 protocol ScreenTime {
     var isAllowed: Bool { get }
+    /// True while Apple has never asked this person.
+    var isNew: Bool { get }
     func ask() async -> Bool
     func refreshLocks()
     func startTimer() throws
@@ -18,6 +20,7 @@ protocol ScreenTime {
 
 struct PhoneScreenTime: ScreenTime {
     var isAllowed: Bool { AuthorizationCenter.shared.authorizationStatus == .approved }
+    var isNew: Bool { AuthorizationCenter.shared.authorizationStatus == .notDetermined }
 
     func ask() async -> Bool {
         do {

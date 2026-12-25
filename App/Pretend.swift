@@ -3,7 +3,7 @@ import AVFoundation
 import SwiftUI
 
 /// Stand-ins for the camera and Screen Time, which don't work in a simulator. Test builds only.
-/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 30 designed screens with sample numbers.
+/// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 33 designed screens with sample numbers.
 @MainActor
 enum Pretend {
     static func model() -> AppModel? {
@@ -14,7 +14,9 @@ enum Pretend {
         let store = SharedStore(UserDefaults(suiteName: name)!)
         let demo = words.firstIndex(of: "-demo").flatMap { words.indices.contains($0 + 1) ? Int(words[$0 + 1]) : nil }
         if let demo { fill(store, for: demo) }
-        let model = AppModel(store: store, screenTime: PretendScreenTime(isAllowed: ![nil, 23, 27].contains(demo)), isPretend: true) {
+        var questions = Questions.phone
+        questions.isCameraNew = { false } // the stand-in camera needs no permission
+        let model = AppModel(store: store, screenTime: PretendScreenTime(isAllowed: ![nil, 23, 27, 31].contains(demo)), isPretend: true, questions: questions) {
             PretendCamera(stopsAt: [4: 2, 11: 7, 22: 4, 28: 2][demo ?? 0], getsLost: demo == 22, goesHalfway: demo == 28)
         }
         if let demo { open(demo, in: model) }
@@ -73,6 +75,9 @@ enum Pretend {
         case 20: model.page = .settings
         case 29: model.page = .hours
         case 23: model.stage = .refused
+        case 31: model.stage = .explaining(.screenTime)
+        case 32: model.stage = .explaining(.camera(.earn))
+        case 33: model.stage = .explaining(.notifications)
         default: break
         }
     }
@@ -80,6 +85,7 @@ enum Pretend {
 
 private final class PretendScreenTime: ScreenTime {
     private(set) var isAllowed: Bool
+    var isNew: Bool { !isAllowed }
     init(isAllowed: Bool) { self.isAllowed = isAllowed }
     func ask() async -> Bool { isAllowed = true; return true }
     func refreshLocks() {}

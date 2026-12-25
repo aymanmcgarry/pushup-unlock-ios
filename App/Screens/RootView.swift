@@ -21,6 +21,7 @@ struct RootView: View {
             case .home: HomeScreen()
             case .done: DoneScreen()
             case .refused: RefusedScreen()
+            case .explaining(let permission): ExplainingScreen(permission: permission)
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fit = min(1, max(0.6, ($0 - 350) / 430)) }

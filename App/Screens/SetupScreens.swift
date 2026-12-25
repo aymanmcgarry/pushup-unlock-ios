@@ -65,9 +65,9 @@ struct CounterWorksScreen: View {
             Ring(lit: 3, pieces: 3).overlay { Image(systemName: "checkmark").font(.system(size: 76 * fit, weight: .semibold)) }
                 .frame(width: 298 * fit).frame(maxWidth: .infinity).padding(.vertical, 50 * fit)
             Title("It counted all three", size: 42)
-            Note("You’ll never be stuck. Now pick the apps to lock.").padding(.top, 16)
+            Note("Next, Apple asks for Screen Time access. That is how your apps get locked. We never see which ones you pick.").padding(.top, 16)
         } buttons: {
-            Button("Continue") { Task { await model.chooseApps() } }.buttonStyle(MainButton())
+            Button("Continue") { Task { await model.chooseApps(isExplained: true) } }.buttonStyle(MainButton())
         }
     }
 }
@@ -92,6 +92,32 @@ struct SetSizeScreen: View {
             Note("Knee push-ups count too.").frame(maxWidth: .infinity).padding(.top, 22)
         } buttons: {
             Button("Lock my apps") { model.lockApps() }.buttonStyle(MainButton())
+        }
+    }
+}
+
+/// Says in our own words what Apple is about to ask, and why. It has no way around Apple's question, as Apple wants it.
+struct ExplainingScreen: View {
+    let permission: Permission
+    @Environment(AppModel.self) private var model
+    @Environment(\.fit) private var fit
+
+    private var words: (icon: String, title: LocalizedStringKey, note: LocalizedStringKey) {
+        switch permission {
+        case .screenTime: ("hourglass", "Let it lock your apps", "Next, Apple asks for Screen Time access. That is how your apps get locked. We never see which ones you pick.")
+        case .camera: ("camera", "Let the camera count", "Next, Apple asks for camera access. The camera sees you move and counts. Pictures are never saved or sent.")
+        case .notifications: ("bell", "One minute left", "Next, Apple asks about notifications. You get one when your minutes are almost used up, and no others.")
+        }
+    }
+
+    var body: some View {
+        Page {
+            Ring(lit: 10).overlay { Image(systemName: words.icon).font(.system(size: 76 * fit, weight: .medium)) }
+                .frame(width: 298 * fit).frame(maxWidth: .infinity).padding(.vertical, 46 * fit)
+            Title(words.title)
+            Note(words.note).padding(.top, 14)
+        } buttons: {
+            Button("Continue") { Task { await model.goOn(to: permission) } }.buttonStyle(MainButton())
         }
     }
 }

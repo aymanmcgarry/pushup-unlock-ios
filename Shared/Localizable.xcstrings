@@ -6427,6 +6427,124 @@
         }
       }
     },
+    "Let it lock your apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que bloquee tus apps"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe bloquear seus apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのロックを許可"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass es deine Apps sperren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisse-la bloquer tes apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia che blocchi le tue app"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 잠글 수 있게 해 주세요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許鎖定你的 App"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que bloquee tus apps"
+          }
+        }
+      }
+    },
+    "Let the camera count": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja que la cámara cuente"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe a câmera contar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カメラで数える"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass die Kamera zählen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisse la caméra compter"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia contare la fotocamera"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라가 세게 해 주세요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓相機幫你計數"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja que la cámara cuente"
+          }
+        }
+      }
+    },
     "Lettering: Lexend, © 2018 The Lexend Project Authors, SIL Open Font License 1.1.": {
       "extractionState": "manual",
       "localizations": {
@@ -7191,6 +7309,183 @@
         }
       }
     },
+    "Next, Apple asks about notifications. You get one when your minutes are almost used up, and no others.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Apple te preguntará por las notificaciones. Recibirás una cuando casi se acaben tus minutos, y ninguna otra."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora a Apple vai perguntar sobre notificações. Você recebe uma quando seus minutos estiverem quase acabando, e nenhuma outra."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に、Appleが通知について確認します。残り時間がわずかになったときだけ通知します。ほかの通知は送りません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes fragt Apple nach Mitteilungen. Du bekommst eine, wenn deine Minuten fast aufgebraucht sind, und keine anderen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple va maintenant te demander l’autorisation d’envoyer des notifications. Tu en reçois une quand tes minutes sont presque épuisées, et aucune autre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora Apple ti chiederà delle notifiche. Ne ricevi una quando i tuoi minuti stanno per finire, e nessun’altra."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 Apple이 알림에 대해 물어봅니다. 시간이 거의 다 됐을 때만 알려 드리고, 다른 알림은 보내지 않습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接下來 Apple 會詢問通知權限。只有在分鐘數快用完時才會通知你，不會有其他通知。"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Apple te preguntará por las notificaciones. Recibirás una cuando casi se te acaben los minutos, y ninguna otra."
+          }
+        }
+      }
+    },
+    "Next, Apple asks for Screen Time access. That is how your apps get locked. We never see which ones you pick.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Apple te pedirá acceso a Tiempo en pantalla. Así se bloquean tus apps. Nunca vemos cuáles eliges."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora a Apple vai pedir acesso ao Tempo de Uso. É assim que seus apps são bloqueados. Nunca vemos quais você escolhe."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に、Appleがスクリーンタイムへのアクセスを確認します。アプリをロックするために使います。どのアプリを選んだかは、こちらにはわかりません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes fragt Apple nach Zugriff auf die Bildschirmzeit. Damit werden deine Apps gesperrt. Wir sehen nie, welche du auswählst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple va maintenant te demander l’accès à Temps d’écran. C’est ce qui permet de bloquer tes apps. Nous ne voyons jamais lesquelles tu choisis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora Apple ti chiederà l’accesso a Tempo di utilizzo. Serve a bloccare le tue app. Non vediamo mai quali scegli."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 Apple이 스크린 타임 접근 권한을 물어봅니다. 앱을 잠그는 데 필요해요. 어떤 앱을 골랐는지 저희는 알 수 없습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接下來 Apple 會詢問「螢幕使用時間」的取用權限，這是用來鎖定 App 的。我們永遠看不到你選了哪些 App。"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Apple te pedirá acceso a Tiempo de uso. Así se bloquean tus apps. Nunca vemos cuáles eliges."
+          }
+        }
+      }
+    },
+    "Next, Apple asks for camera access. The camera sees you move and counts. Pictures are never saved or sent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Apple te pedirá acceso a la cámara. La cámara ve tus movimientos y los cuenta. Las imágenes nunca se guardan ni se envían."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora a Apple vai pedir acesso à câmera. A câmera vê seus movimentos e conta. As imagens nunca são salvas nem enviadas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に、Appleがカメラへのアクセスを確認します。カメラが動きを見て回数を数えます。映像を保存したり送信したりすることはありません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes fragt Apple nach Zugriff auf die Kamera. Die Kamera sieht deine Bewegungen und zählt mit. Bilder werden nie gespeichert oder gesendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple va maintenant te demander l’accès à la caméra. Elle voit tes mouvements et les compte. Les images ne sont jamais enregistrées ni envoyées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora Apple ti chiederà l’accesso alla fotocamera. La fotocamera vede i tuoi movimenti e li conta. Le immagini non vengono mai salvate né inviate."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 Apple이 카메라 접근 권한을 물어봅니다. 카메라가 움직임을 보고 횟수를 셉니다. 영상은 저장하거나 전송하지 않습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接下來 Apple 會詢問相機的取用權限。相機會看著你的動作並計數。影像絕不會儲存或傳送。"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora Apple te pedirá acceso a la cámara. La cámara ve tus movimientos y los cuenta. Las imágenes nunca se guardan ni se envían."
+          }
+        }
+      }
+    },
     "No running plan was found for this Apple Account.": {
       "extractionState": "manual",
       "localizations": {
@@ -7600,6 +7895,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "One minute left": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda un minuto"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta um minuto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り1分"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch eine Minute"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus qu’une minute"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manca un minuto"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1분 남음"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩下一分鐘"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda un minuto"
           }
         }
       }
@@ -13314,65 +13668,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu próximo pase es mañana."
-          }
-        }
-      }
-    },
-    "You’ll never be stuck. Now pick the apps to lock.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ya sabes que funciona. Ahora elige las apps que quieres bloquear."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você já sabe que funciona. Agora escolha os apps para bloquear."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "動作を確認できました。次に、ロックするアプリを選びましょう。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jetzt weißt du, dass es klappt. Wähle nun die Apps zum Sperren aus."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu sais maintenant que ça marche. Choisis les apps à bloquer."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ora sai che funziona. Scegli le app da bloccare."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잘 작동하는 걸 확인했어요. 이제 잠글 앱을 고르세요."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "確認可以正常計數了。現在選擇要鎖定的 App。"
-          }
-        },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ya sabes que funciona. Ahora elige las apps que quieres bloquear."
           }
         }
       }

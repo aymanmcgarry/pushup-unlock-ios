@@ -6,7 +6,7 @@ import XCTest
 
 @MainActor
 private final class FakeScreenTime: ScreenTime {
-    var isAllowed = true, answers = true, failsToStart = false
+    var isAllowed = true, answers = true, failsToStart = false, isNew = false
     private(set) var refreshes = 0, timers = 0
     func ask() async -> Bool { isAllowed = answers; return answers }
     func refreshLocks() { refreshes += 1 }
@@ -21,6 +21,12 @@ final class FlowTests: XCTestCase {
     private let phone = FakeScreenTime()
     private var store: SharedStore!
 
+    private var isCameraNew = false, areNotificationsNew = false, allowsNotifications = true, timesAsked = 0
+    private var questions: Questions {
+        Questions(isCameraNew: { self.isCameraNew }, areNotificationsNew: { self.areNotificationsNew },
+                  askForNotifications: { self.timesAsked += 1; return self.allowsNotifications })
+    }
+
     private func model(_ edit: (inout Settings) -> Void = { _ in }) -> AppModel {
         let name = "test-\(UUID().uuidString)"
         store = SharedStore(UserDefaults(suiteName: name)!)
@@ -29,7 +35,7 @@ final class FlowTests: XCTestCase {
         settings.lockedCount = 3
         edit(&settings)
         store.settings = settings
-        return AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        return AppModel(store: store, screenTime: phone, isPretend: true, questions: questions) { fatalError("no camera in these tests") }
     }
 
     func testASetOpensTheAppsAndIsRemembered() {
@@ -162,6 +168,53 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(model.isLocked)
     }
 
+    func testOurWordsComeBeforeEveryQuestionFromApple() async {
+        phone.isNew = true
+        phone.isAllowed = false
+        let new = model { $0.isSetUp = false; $0.lockedCount = 0 }
+        await new.chooseApps()
+        XCTAssertEqual(new.stage, .explaining(.screenTime))
+        XCTAssertFalse(new.isAllowed, "Apple hasn't been asked yet")
+        await new.goOn(to: .screenTime)
+        XCTAssertEqual(new.stage, .setSize)
+
+        isCameraNew = true
+        let model = model()
+        model.startSet(.earn)
+        XCTAssertEqual(model.stage, .explaining(.camera(.earn)))
+        await model.goOn(to: .camera(.earn))
+        XCTAssertEqual(model.stage, .counting(.earn))
+        model.change { $0.countsWithoutCamera = true }
+        model.startSet(.earn)
+        XCTAssertEqual(model.stage, .counting(.earn), "counting by touch needs no camera")
+
+        areNotificationsNew = true
+        model.stage = .home
+        model.page = .settings
+        await model.setWarning(true)
+        XCTAssertEqual(model.stage, .explaining(.notifications))
+        XCTAssertNil(model.page)
+        XCTAssertEqual(timesAsked, 0)
+        XCTAssertFalse(model.settings.warnsAtOneMinute)
+        await model.goOn(to: .notifications)
+        XCTAssertEqual(timesAsked, 1)
+        XCTAssertTrue(model.settings.warnsAtOneMinute)
+        XCTAssertEqual(model.stage, .home)
+        XCTAssertEqual(model.page, .settings)
+    }
+
+    func testAKnownAnswerIsNotExplainedAgain() async {
+        allowsNotifications = false
+        let model = model()
+        model.page = .settings
+        await model.setWarning(true)
+        XCTAssertEqual(model.stage, .home)
+        XCTAssertFalse(model.settings.warnsAtOneMinute)
+        XCTAssertNotNil(model.alert, "says where to turn it on")
+        model.startSet(.earn)
+        XCTAssertEqual(model.stage, .counting(.earn))
+    }
+
     func testScreenTimeRefusedStillCounts() async {
         phone.answers = false
         let model = model { $0.isSetUp = false; $0.lockedCount = 0 }
@@ -250,7 +303,7 @@ final class FlowTests: XCTestCase {
     func testClosingTheAppKeepsMinutesSettingsAndHistory() {
         let model = model { $0.setSize = 15; $0.warnsAtOneMinute = true }
         model.finishSet(.earn, move: .pushUps, amount: 15)
-        let reopened = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        let reopened = AppModel(store: store, screenTime: phone, isPretend: true, questions: questions) { fatalError("no camera in these tests") }
         XCTAssertEqual(reopened.stage, .home)
         XCTAssertEqual(reopened.bank.minutesLeft, 15)
         XCTAssertEqual(reopened.settings, model.settings)
@@ -274,7 +327,7 @@ final class FlowTests: XCTestCase {
         store.settings = settings
         defaults.set(Data(name.utf8), forKey: "bank")
         defaults.set(Data("{\"days\":".utf8), forKey: "history")
-        let model = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        let model = AppModel(store: store, screenTime: phone, isPretend: true, questions: questions) { fatalError("no camera in these tests") }
         XCTAssertTrue(model.isLocked)
         XCTAssertEqual(model.settings.lockedCount, 2)
         model.finishSet(.earn, move: .pushUps, amount: 10)
@@ -316,7 +369,7 @@ final class FlowTests: XCTestCase {
         let model = model(), now = Date.now
         model.startSet(.earn)
         model.counted(.earn, move: .pushUps, count: 7, now: now)
-        let reopened = AppModel(store: store, screenTime: phone, isPretend: true) { fatalError("no camera in these tests") }
+        let reopened = AppModel(store: store, screenTime: phone, isPretend: true, questions: questions) { fatalError("no camera in these tests") }
         XCTAssertEqual(reopened.start(for: .earn, move: .pushUps, goal: 10, now: now.addingTimeInterval(120)), 7)
         XCTAssertEqual(reopened.start(for: .test, move: .pushUps, goal: 3, now: now), 0)
         XCTAssertEqual(reopened.start(for: .earn, move: .pushUps, goal: 10, now: now.addingTimeInterval(700)), 0, "ten minutes later it's a new set")
