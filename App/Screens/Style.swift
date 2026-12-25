@@ -151,6 +151,21 @@ struct TopBar<Side: View>: View {
     }
 }
 
+extension View {
+    /// On an iPad the app opens in a window, and Apple's three window buttons lie on top of its left corner.
+    func belowWindowButtons() -> some View { safeAreaPadding(.top, WindowButtons.height) }
+}
+
+enum WindowButtons {
+    static let height: CGFloat = {
+        // An iPhone app on an iPad is told that it runs on an iPhone, so ask for the machine itself.
+        var system = utsname()
+        uname(&system)
+        let machine = withUnsafeBytes(of: &system.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        return (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? machine).hasPrefix("iPad") ? 34 : 0
+    }()
+}
+
 /// A screen with its buttons fixed at the bottom. The rest scrolls only when it doesn't fit.
 struct Page<Content: View, Buttons: View>: View {
     @ViewBuilder var content: Content

@@ -17,7 +17,7 @@ struct MovesScreen: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .fullScreenCover(item: $wanted) { move in
-            PayScreen { model.choose(move) }.foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            PayScreen { model.choose(move) }.belowWindowButtons().foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         #if DEBUG
         .onAppear { if UserDefaults.standard.integer(forKey: "demo") == 17 { wanted = .squats } }

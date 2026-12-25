@@ -12,19 +12,21 @@ struct RootView: View {
         @Bindable var model = model
         ZStack {
             Style.dark.ignoresSafeArea()
-            switch model.stage {
-            case .opening: OpeningScreen()
-            case .placing: PlacingScreen()
-            case .counting(let purpose): CountingScreen(purpose: purpose, model: model)
-            case .counterWorks: CounterWorksScreen()
-            case .setSize: SetSizeScreen()
-            case .home: HomeScreen()
-            case .done: DoneScreen()
-            case .refused: RefusedScreen()
-            case .explaining(let permission): ExplainingScreen(permission: permission)
-            }
+            Group {
+                switch model.stage {
+                case .opening: OpeningScreen()
+                case .placing: PlacingScreen()
+                case .counting(let purpose): CountingScreen(purpose: purpose, model: model)
+                case .counterWorks: CounterWorksScreen()
+                case .setSize: SetSizeScreen()
+                case .home: HomeScreen()
+                case .done: DoneScreen()
+                case .refused: RefusedScreen()
+                case .explaining(let permission): ExplainingScreen(permission: permission)
+                }
+            }.belowWindowButtons()
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fit = min(1, max(0.6, ($0 - 350) / 430)) }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fit = min(1, max(0.6, ($0 - WindowButtons.height - 350) / 430)) }
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .fullScreenCover(item: $model.page) { page in
@@ -38,7 +40,7 @@ struct RootView: View {
                 case .price: PayScreen {}
                 }
             }
-            .foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .belowWindowButtons().foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .familyActivityPicker(isPresented: $model.isPicking, selection: $model.picked)
         .onChange(of: model.isPicking) { _, isOpen in if !isOpen { model.finishedPicking() } }

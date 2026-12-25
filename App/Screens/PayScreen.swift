@@ -54,7 +54,8 @@ struct PayScreen: View {
                 if move != locked.first { Spacer(minLength: 6) }
                 VStack(spacing: 6) {
                     Image("figure-\(move.rawValue)").resizable().renderingMode(.template).scaledToFit().foregroundStyle(move.color).frame(width: 50 * fit, height: 44 * fit)
-                    Text(move == .jumpingJacks ? String(localized: "Jacks") : move.title).font(.lexend(size, .medium)).lineLimit(1).minimumScaleFactor(mayShrink ? 0.5 : 1).fixedSize(horizontal: !mayShrink, vertical: false)
+                    // Arabic starts three of the names with "exercises", which is clear here and takes half the space.
+                    Text(move == .jumpingJacks ? String(localized: "Jacks") : move.title.replacing("تمارين ", with: "")).font(.lexend(size, .medium)).lineLimit(1).minimumScaleFactor(mayShrink ? 0.5 : 1).fixedSize(horizontal: !mayShrink, vertical: false)
                 }.accessibilityElement(children: .combine)
             }
         }

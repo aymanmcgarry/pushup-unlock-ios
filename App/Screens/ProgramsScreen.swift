@@ -33,7 +33,7 @@ struct ProgramsScreen: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .fullScreenCover(item: $shown) { program in
-            ProgramScreen(program: program).foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            ProgramScreen(program: program).belowWindowButtons().foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         #if DEBUG
         .onAppear { if UserDefaults.standard.integer(forKey: "demo") == 25 { shown = Program.newestFirst[0] } }
@@ -100,7 +100,7 @@ private struct ProgramScreen: View {
             }
         }
         .fullScreenCover(isPresented: $paying) {
-            PayScreen { start() }.foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            PayScreen { start() }.belowWindowButtons().foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
     }
 
