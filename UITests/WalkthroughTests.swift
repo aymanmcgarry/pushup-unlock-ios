@@ -67,6 +67,7 @@ final class WalkthroughTests: PretendAppCase {
     }
 
     /// "Allow" is Apple's own button, so this shows that our words really lead to Apple's question.
+    @MainActor
     func testAWarningIsExplainedBeforeAppleAsks() async throws {
         try await open(20)
         let warning = app.switches["Warn me at 1 minute"].firstMatch, apple = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -91,6 +92,7 @@ final class WalkthroughTests: PretendAppCase {
         keep("screen-28")
     }
 
+    @MainActor
     func testThePriceShowsItselfAndClosesBackToTheApp() async throws {
         try await open(26)
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15))

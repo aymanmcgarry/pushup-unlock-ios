@@ -70,6 +70,7 @@ final class LanguageTests: PretendAppCase {
     }
 
     /// The plan is bought in Arabic, then the pages behind the settings, with dates in the Islamic calendar.
+    @MainActor
     func testArabicPlanAndSettings() async throws {
         try await open(17, Self.saudi)
         let buy = app.buttons["buy"]
