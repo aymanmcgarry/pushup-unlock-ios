@@ -6,7 +6,7 @@
 - **What sets it apart, for Apple's spam check:** when a push-up doesn't count, the app says why ("Go lower", "Push all the way up"). None of the 10 closest apps we compared on Dec 24, 2026 states this. The first and third pictures, the description and the reviewer notes show it. Also: minutes only run while a locked app is used, and locking is free. Never write "the only app that"
 - **Category:** Productivity. Second: Health & Fitness
 - **Keywords (100 max):** pushup,block,apps,blocker,exercise,limit,focus,scroll,habit,fitness,phone,lock,squat,plank,counter
-- **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Check them again when the fresh-eyes review passes, before the first submission
+- **Searches to aim for:** earn screen time, workout to unlock apps, push ups to unlock apps. Checked again Dec 25, 2026 in the US store: "earn screen time" (7 of the first 10 apps have under 1,000 ratings) and "workout to unlock apps" (5 of 10) both pass, and the store suggests both. "push ups to unlock apps" (3 of 10) is crowded there, but open in the UK (6), Australia (9) and Canada (9). Fields stay as they are. An app called "PushUp Unlock:App Blocker" is new in the store: look at the name once more just before submitting
 - **Subscription:** All Moves, $4.99 a month, no trial. ID `app.palmsdown.allmoves.monthly`. Turn on the billing grace period (16 days) in App Store Connect
 - **Plan name (30 max):** All Moves
 - **Plan description (45 max):** 5 more moves and a new program every month
