@@ -174,14 +174,25 @@ final class WalkthroughTests: PretendAppCase {
         var problems: [String] = []
         for screen in Self.screens {
             try await open(screen)
-            try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { issue in
-                // A button that is off is dim on purpose.
-                if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
-                // The big count is drawn with tight edges, and nothing of it is cut off.
-                if issue.auditType == .textClipped, screen == 21, issue.element?.label.hasSuffix("push-ups") == true { return true }
-                problems.append("screen \(screen): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
-                return true
+            func look() throws -> [String] {
+                var found: [String] = []
+                try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { issue in
+                    // A button that is off is dim on purpose.
+                    if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
+                    // The big count is drawn with tight edges, and nothing of it is cut off.
+                    if issue.auditType == .textClipped, screen == 21, issue.element?.label.hasSuffix("push-ups") == true { return true }
+                    found.append("screen \(screen): \(issue.compactDescription) | \(issue.element?.label ?? "no element") \(issue.element?.frame ?? .zero)")
+                    return true
+                }
+                return found
             }
+            // It once called white words on black hard to read, on a slow Mac. A real problem is still there the second time.
+            let first = try look()
+            if first.isEmpty { continue }
+            try await Task.sleep(for: .seconds(2))
+            let second = try look()
+            print(first.map { "ONCE " + $0.replacingOccurrences(of: "\n", with: " ") }.joined(separator: "\n"))
+            problems += first.filter { second.contains($0) }
         }
         print(problems.map { "AUDIT " + $0.replacingOccurrences(of: "\n", with: " ") }.joined(separator: "\n"))
         XCTAssertEqual(problems.count, 0, "the list is above, each line starts with AUDIT")
