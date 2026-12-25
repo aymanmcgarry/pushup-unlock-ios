@@ -420,7 +420,6 @@ private final class RefusedCamera: PoseSource {
     func stop() {}
 }
 
-/// Every way a purchase can go, with Apple's test store.
 @MainActor
 final class ArabicTests: XCTestCase {
     /// Arabic has six word forms, picked by the number.
@@ -444,6 +443,8 @@ final class ArabicTests: XCTestCase {
     }
 }
 
+/// Every way a purchase can go, with Apple's test store.
+@MainActor
 final class PurchaseTests: XCTestCase {
     private var store: SKTestSession!
 
