@@ -117,7 +117,7 @@ final class WalkthroughTests: PretendAppCase {
         for move in ["squats", "lunges", "jumpingJacks", "sitUps", "plank"] {
             tap("move-\(move)")
             XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10), "\(move) opened without the plan")
-            app.buttons["Close"].firstMatch.tap()
+            closeFront()
             XCTAssertTrue(app.buttons["buy"].waitForNonExistence(timeout: 5))
             XCTAssertFalse(app.buttons["move-\(move)"].isSelected, move)
         }
@@ -127,7 +127,7 @@ final class WalkthroughTests: PretendAppCase {
         tap("follow")
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10), "the program started without the plan")
         for _ in 0..<3 {
-            app.buttons["Close"].firstMatch.tap()
+            closeFront()
             try await Task.sleep(for: .seconds(1))
         }
         tap("Moves")
@@ -215,13 +215,14 @@ final class WalkthroughTests: PretendAppCase {
     @MainActor
     func testThePlanOpensWithoutTheCamera() async throws {
         try await open(21)
-        app.buttons["Close"].firstMatch.tap()
+        closeFront()
         tap("Moves")
         tap("move-squats")
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["needs-camera"].exists)
+        XCTAssertLessThan(app.staticTexts["needs-camera"].frame.maxY, app.buttons["buy"].frame.minY, "seen before paying, without scrolling")
         keep("plan-without-camera")
-        app.buttons["Close"].firstMatch.tap()
+        closeFront()
         tap("programs")
         tap("program-legs-first")
         tap("follow")
