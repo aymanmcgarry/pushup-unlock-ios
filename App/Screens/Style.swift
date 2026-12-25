@@ -176,7 +176,7 @@ struct Page<Content: View, Buttons: View>: View {
             VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .overlay(alignment: .bottom) {
             VStack(spacing: 4) { buttons }.padding(.horizontal, 26).padding(.top, 8).padding(.bottom, 8).background(Style.dark)
         }
         .background(Style.dark)

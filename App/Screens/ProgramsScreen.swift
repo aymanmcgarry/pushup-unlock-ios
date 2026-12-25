@@ -94,7 +94,7 @@ private struct ProgramScreen: View {
                 Button("Stop following") { model.choose(.pushUps); dismiss() }.buttonStyle(MainButton(fill: .white))
             } else {
                 Button((run.isComplete(in: program) ? "Start again" : done > 0 ? "Go on" : "Start this program") as LocalizedStringKey) {
-                    if purchases.isPaid { start() } else { paying = true }
+                    start()
                 }.buttonStyle(MainButton()).disabled(model.settings.countsWithoutCamera).opacity(model.settings.countsWithoutCamera ? 0.45 : 1).accessibilityIdentifier("follow")
                 if model.settings.countsWithoutCamera { Text("Programs need the camera. Turn off “Count without the camera” in Settings.").font(.lexend(14)).foregroundStyle(Style.soft) }
             }

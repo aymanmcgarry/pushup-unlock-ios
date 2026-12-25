@@ -53,7 +53,7 @@ final class Purchases {
             if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil { paidUntil = transaction.expirationDate }
         }
         plan = await plan(paidUntil: paidUntil)
-        isPaid = paidUntil != nil
+        isPaid = isPaid || paidUntil != nil
         isChecking = false
     }
 

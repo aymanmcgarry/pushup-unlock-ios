@@ -16,7 +16,7 @@ struct LockHours: Codable, Equatable {
     func isLocking(at date: Date, calendar: Calendar = .current) -> Bool {
         guard isOn else { return true }
         let now = calendar.dateComponents([.weekday, .hour, .minute], from: date)
-        let today = now.weekday ?? 1, yesterday = today == 1 ? 7 : today - 1, minute = (now.hour ?? 0) * 60 + (now.minute ?? 0)
+        let today = now.weekday ?? 1, yesterday = today - 1, minute = (now.hour ?? 0) * 60 + (now.minute ?? 0)
         if end > start { return days.contains(today) && minute >= start && minute < end }
         return days.contains(today) && minute >= start || days.contains(yesterday) && minute < end
     }
