@@ -28,7 +28,7 @@ def literals(line):
 CATALOG = json.load(open("Shared/Localizable.xcstrings"))["strings"]
 LANGUAGES = sorted({language for entry in CATALOG.values() for language in entry["localizations"]})
 # Same in every language, or never read by people.
-NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|de|ar|legs-first|hold-steady|quick-feet|floor-work|all-six|long-days|buy|camera|bell|hourglass|demo|follow|hours|lock|save-hours|mark|miss|nose|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%(@|lld)|lock-icon|https://\S+|\S+@jobcatcherapp\.com|mailto|subject|CFBundle\w+|Palms Down\.csv|u\{FEFF\}|%@ %@ \(%@\), iOS %@|[a-z]+(\.[a-z0-9]+)+)$")
+NOT_SENTENCES = re.compile(r"^(Palms Down|Lexend-\w+|en|de|ar|ar-001|voice|legs-first|hold-steady|quick-feet|floor-work|all-six|long-days|buy|camera|bell|hourglass|demo|follow|hours|lock|save-hours|mark|miss|nose|oneMinute|programs|checkmark|xmark|figure-pushUps|\w+-%(@|lld)|lock-icon|https://\S+|\S+@jobcatcherapp\.com|mailto|subject|CFBundle\w+|Palms Down\.csv|u\{FEFF\}|%@ %@ \(%@\), iOS %@|[a-z]+(\.[a-z0-9]+)+)$")
 
 def blanks(text):
     found = re.findall(r"%(?:(\d)\$)?(lld|@)", text)
