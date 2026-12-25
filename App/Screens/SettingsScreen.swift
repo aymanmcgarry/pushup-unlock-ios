@@ -52,7 +52,9 @@ struct SettingsScreen: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .alert(AppInfo.name, isPresented: Binding { message != nil } set: { if !$0 { message = nil } }) { Button("OK") {} } message: { Text(message ?? "") }
-        .confirmationDialog("Delete my history?", isPresented: $isDeleting, titleVisibility: .visible) {
+        // An alert, because iOS 26 shows a confirmation dialog without its Cancel button.
+        .alert("Delete my history?", isPresented: $isDeleting) {
+            Button("Cancel", role: .cancel) {}
             Button("Delete", role: .destructive) { model.deleteHistory() }
         } message: { Text("Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes, locked apps and lock hours stay.") }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }

@@ -52,12 +52,7 @@ Terms: https://jobcatcherapp.com/terms
 The page leads with screen time, push-ups second. Pictures use Apple's own iPhone frames, screen time pictures first. The release build is made with Xcode Cloud, and the signing key never goes in this public repository.
 If the usage timer fails its test, remove "Time only runs down while you use a locked app."
 
-**Notes for the reviewer**
-
-Locking apps, lock hours, push-ups, the daily skip and the history are free with no limit. The All Moves plan adds five exercises the camera can count, and a 4-week program that picks the move for each day. Nothing from Screen Time is sold.
-The plan also shows itself once, when the app is opened after the first earned minutes were used. The X closes it, and nothing is held back.
-To see it any time: Moves, then Squats opens the plan. Moves, then 4-week programs shows the programs in this version. Each monthly update of the app adds one. Nothing is downloaded, hidden or opened by date.
-The recording shows the plan appearing by itself after the first earned minutes.
+**Notes for the reviewer** are kept in one place, outside this repository, with the rest of the reviewer packet.
 
 **Countries and languages**
 

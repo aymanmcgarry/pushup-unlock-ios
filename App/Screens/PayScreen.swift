@@ -29,6 +29,9 @@ struct PayScreen: View {
             }.padding(.top, 22 * fit).padding(.horizontal, -10)
             Title("Arms tired? Let your legs open your apps.", size: 31).padding(.top, 22 * fit)
             Note("Five more moves, and a 4-week program that picks the move for you. An app update brings a new program every month. Locking and push-ups stay free.").padding(.top, 10)
+            if model.settings.countsWithoutCamera || (PoseCamera.isRefused && !model.isPretend) {
+                Note("Without the camera, only push-ups can be counted.").padding(.top, 10).accessibilityIdentifier("needs-camera")
+            }
         } buttons: {
             Button(buttonText) { Task { await buy() } }.buttonStyle(MainButton(fill: .white)).disabled(isBusy || purchases.shelf == .loading).opacity(isBusy ? 0.6 : 1).accessibilityIdentifier("buy")
             Text("Renews automatically every month until you cancel").multilineTextAlignment(.center).font(.lexend(14)).foregroundStyle(Style.soft).padding(.top, 6)

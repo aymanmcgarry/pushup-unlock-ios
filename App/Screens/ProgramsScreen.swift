@@ -74,6 +74,7 @@ private struct ProgramScreen: View {
 
     var body: some View {
         let run = model.settings.run(of: program), done = run.finished(in: program), isFollowing = model.settings.program == program
+        let needsCamera = purchases.isPaid && model.settings.countsWithoutCamera
         Page {
             HStack { Spacer(); CloseButton { dismiss() } }.padding(.trailing, -8)
             HStack(spacing: 20) {
@@ -95,7 +96,7 @@ private struct ProgramScreen: View {
             } else {
                 Button((run.isComplete(in: program) ? "Start again" : done > 0 ? "Go on" : "Start this program") as LocalizedStringKey) {
                     if purchases.isPaid { start() } else { paying = true }
-                }.buttonStyle(MainButton()).disabled(model.settings.countsWithoutCamera).opacity(model.settings.countsWithoutCamera ? 0.45 : 1).accessibilityIdentifier("follow")
+                }.buttonStyle(MainButton()).disabled(needsCamera).opacity(needsCamera ? 0.45 : 1).accessibilityIdentifier("follow")
                 if model.settings.countsWithoutCamera { Text("Programs need the camera. Turn off “Count without the camera” in Settings.").font(.lexend(14)).foregroundStyle(Style.soft) }
             }
         }

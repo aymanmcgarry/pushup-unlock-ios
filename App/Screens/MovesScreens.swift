@@ -44,6 +44,7 @@ struct MovesScreen: View {
     private func row(_ move: Move) -> some View {
         let isChosen = model.settings.program == nil && model.settings.moveInUse == move, isOwned = move.isFree || purchases.isPaid
         let size = model.settings.setSize, amount = move.amount(forMinutes: size)
+        let needsCamera = model.settings.countsWithoutCamera && !move.isFree
         return Button { if isOwned { model.choose(move) } else { wanted = move } } label: {
             HStack(spacing: 16) {
                 MoveBadge(move: move, width: 82)
@@ -61,8 +62,8 @@ struct MovesScreen: View {
             .padding(.leading, 12).padding(.trailing, 18).frame(minHeight: 96).background(isChosen ? Style.panel : .clear, in: .rect(cornerRadius: 26)).contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .disabled(model.settings.countsWithoutCamera && !move.isFree)
-        .opacity(model.settings.countsWithoutCamera && !move.isFree ? 0.45 : 1)
+        // A locked move still opens the plan, which says that the camera is needed.
+        .disabled(isOwned && needsCamera).opacity(isOwned && needsCamera ? 0.45 : 1)
         .accessibilityLabel(isOwned ? "\(move.title), \(move.phrase(amount)) for \(size) minutes" : "\(move.title), \(move.phrase(amount)) for \(size) minutes, locked")
         .accessibilityAddTraits(isChosen ? .isSelected : [])
         .accessibilityIdentifier("move-\(move.rawValue)")

@@ -24,13 +24,13 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Minutes earned outside the lock hours wait | `testMinutesEarnedOutsideTheHoursWait`, Phone 21 |
 | Changing apps, changing the hours or pausing costs one set. Going back to "Always" is free | `testPausingCostsASetAndEarnsNothing`, `testNewHoursCostASetAndAlwaysIsFree` |
 | Count aloud, over music, without holding up the counting | `testSpeakingNeverHoldsUpTheScreen`, Phone 10 |
-| Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce` |
+| Works without the camera, by touch | `testRefusedCameraFallsBackToTouchAndPushUps`, `testTouchingTooFastCountsOnce`, `testThePlanOpensWithoutTheCamera` |
 | Our own words explain the camera, Screen Time and notifications before Apple asks | `testOurWordsComeBeforeEveryQuestionFromApple`, `testAWarningIsExplainedBeforeAppleAsks` |
 | Works when Screen Time is refused, and recovers | `testScreenTimeRefusedStillCounts`, `testAccessTakenAwayAndGivenBack`, Phone 8 |
 | A set left halfway, by a call or a closed app, goes on from there for 10 minutes | `testASetLeftHalfwayGoesOnFromThere`, `testASetGoesOnWhereItWasLeft`, Phone 17 |
 | Taking Screen Time access away loses nothing, and the timer starts again | `testAccessTakenAwayKeepsMinutesAndStartsTheTimerAgain`, Phone 18 |
 | Counting follows the clock on a slow or warm phone | `testPlankFollowsTheClockOnASlowPhone`, `testCountsWhatAppleSawFromEveryAngle` at 8 pictures a second, Phone 15 and 16 |
-| Your history can be exported and deleted, free, also after the plan ends | `testHistoryAsATable`, `testHistoryCanBeDeletedAndMinutesStay` |
+| Your history can be exported and deleted, free, also after the plan ends | `testHistoryAsATable`, `testHistoryCanBeDeletedAndMinutesStay`, `testDeletingTheHistoryCanBeCancelled` |
 | An update opens everything an older version saved | `testVersion1OpensWithNothingLost`, `testAMissingOrUnknownPieceNeverErasesTheRest`, `testTheShapeOfSavedDataHasNotChanged` |
 | Days in a row, and today never breaks it before it is over | `testDaysInARow` |
 | Your week at a glance | `testWeekEndsToday`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |

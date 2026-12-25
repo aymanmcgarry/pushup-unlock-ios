@@ -108,6 +108,36 @@ final class WalkthroughTests: PretendAppCase {
         XCTAssertFalse(app.buttons["buy"].exists, "once ever")
     }
 
+    /// Someone who counts by touch can still find the plan, and reads there that the other moves need the camera.
+    func testThePlanOpensWithoutTheCamera() async throws {
+        try await open(21)
+        app.buttons["Close"].firstMatch.tap()
+        tap("Moves")
+        tap("move-squats")
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["needs-camera"].exists)
+        keep("plan-without-camera")
+        app.buttons["Close"].firstMatch.tap()
+        tap("programs")
+        tap("program-legs-first")
+        tap("follow")
+        XCTAssertTrue(app.staticTexts["needs-camera"].waitForExistence(timeout: 10))
+    }
+
+    func testDeletingTheHistoryCanBeCancelled() async throws {
+        try await open(20)
+        let delete = app.buttons["Delete my history"].firstMatch, question = app.alerts["Delete my history?"]
+        for _ in 0..<4 where !(delete.exists && delete.isHittable) { app.swipeUp() }
+        delete.tap()
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        keep("delete-question")
+        question.buttons["Cancel"].tap()
+        XCTAssertTrue(delete.waitForExistence(timeout: 5), "the history is still there")
+        delete.tap()
+        question.buttons["Delete"].tap()
+        XCTAssertTrue(delete.waitForNonExistence(timeout: 5), "nothing left to delete")
+    }
+
     /// The page after a set and the main page once told two different stories about when minutes run down.
     func testMinutesAreExplainedInOneWay() async throws {
         for screen in [12, 13] {
