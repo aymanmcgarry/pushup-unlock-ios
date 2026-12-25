@@ -524,6 +524,18 @@ final class PurchaseTests: XCTestCase {
         try await Task.sleep(for: .seconds(1))
         await shop.refresh()
         XCTAssertFalse(shop.isPaid)
+        let reopened = Purchases()
+        await reopened.load()
+        XCTAssertFalse(reopened.isPaid, "also after opening the app again")
+    }
+
+    /// Nobody asks the app to look: it must notice by itself.
+    func testAPlanThatRunsOutWhileTheAppIsOpenCloses() async throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        let (shop, id) = try await buy()
+        try store.disableAutoRenewForTransaction(identifier: id)
+        for _ in 0..<90 where shop.isPaid { try await Task.sleep(for: .seconds(1)) }
+        XCTAssertFalse(shop.isPaid)
     }
 
     func testInterruptedPurchaseFinishesLaterAndIsPaidOnce() async throws {

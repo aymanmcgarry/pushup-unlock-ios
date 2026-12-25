@@ -35,14 +35,14 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | Days in a row, and today never breaks it before it is over | `testDaysInARow` |
 | Your week at a glance | `testWeekEndsToday`, `testTheWeekHasTheRightNamesOverTheNewYear`, `testTheWeekSurvivesAnotherCalendarAndClockChanges` |
 | $4.99 a month, no trial, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
-| It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds` |
+| It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds`, `testAPlanThatRunsOutWhileTheAppIsOpenCloses` |
 | A failed card is explained, and nothing closes during Apple's grace period | `testFailedCardClosesTheMovesAndSaysWhy`, `testFailedCardKeepsTheMovesOpenInApplesGracePeriod` |
 | When the plan ends, push-ups still open the apps and progress stays | `testWhenThePlanEndsPushUpsStillOpenTheApps` |
 | An ended plan can be started again | `testEndedPlanCanBeStartedAgain` |
 | A 4-week program from day one, and a new one with an update each month | `testEachProgramIsFourFullWeeksAndNew`, and `tools/programs.py` fails when fewer than two are waiting |
 | The program chooses the move and waits when you miss a day | `testFollowingAProgramChoosesTheMoveAndEverySetCounts`, `testOneSessionADayAndMissedDaysWait` |
 | Paying opens five moves at once and chooses the one you tapped | `testFirstOpenToOpenAppsToPaidMove` |
-| Ask to Buy, interrupted, cancelled and failed payments are safe | The other tests in `PurchaseTests` |
+| Ask to Buy, interrupted, cancelled and failed payments are safe. A refused one never opens the moves, also on iOS 27 | `testAskToBuyRefusedChangesNothing`. The other tests in `PurchaseTests` |
 | Restore works, and says kindly when there is nothing | `testRestoreFindsAnOldPurchaseAndSaysWhenThereIsNone` |
 | Paid people stay paid without internet | `testStoreOutOfReachKeepsPaidPeoplePaid` |
 | A refund keeps your data and puts you back on push-ups | `testRefundPutsPeopleBackOnPushUps` |
