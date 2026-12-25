@@ -110,6 +110,7 @@ final class WalkthroughTests: PretendAppCase {
     }
 
     /// Someone who hasn't paid can look at everything, but each paid move and each program leads to the plan.
+    @MainActor
     func testEveryPaidMoveAndProgramAsksForThePlan() async throws {
         try await open(9)
         tap("Moves")
@@ -134,12 +135,15 @@ final class WalkthroughTests: PretendAppCase {
         XCTAssertTrue(app.buttons["move-pushUps"].isSelected, "still on push-ups")
     }
 
+    @MainActor
     func testTheEndOfEveryPageIsAboveTheButtons() async throws { try await lookAtEveryEnd([]) }
+    @MainActor
     func testTheEndOfEveryPageWithTheLargestText() async throws {
         try await lookAtEveryEnd(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
     }
 
     /// Scrolls each page to its end. Nothing may be behind the buttons, off the screen or on top of something else.
+    @MainActor
     private func lookAtEveryEnd(_ words: [String]) async throws {
         executionTimeAllowance = 900
         var problems: [String] = []
@@ -147,19 +151,21 @@ final class WalkthroughTests: PretendAppCase {
         for screen in Self.screens.filter({ ![4, 11, 21, 22, 28].contains($0) }) + [26] {
             try await open(screen, words)
             if screen == 26 { XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15)) }
-            problems += try await end(of: "screen \(screen)", hasButtons: ![16, 19, 20, 24].contains(screen))
+            let found = try await end(of: "screen \(screen)", hasButtons: ![16, 19, 20, 24].contains(screen))
+            for problem in found { print("END \(problem)") }
+            problems += found
         }
         try await open(20, words)
         for _ in 0..<5 where !app.buttons["Privacy and terms"].firstMatch.isHittable { app.swipeUp() }
         tap("Privacy and terms")
         try await Task.sleep(for: .seconds(1))
         problems += try await end(of: "privacy", hasButtons: false)
-        print(problems.map { "END " + $0 }.joined(separator: "\n"))
-        XCTAssertEqual(problems.count, 0, "the list is above, each line starts with END")
+        XCTAssertEqual(problems, [])
     }
 
     private struct Piece { let path: [Int], name: String, kind: XCUIElement.ElementType, frame: CGRect, scrolls: Bool }
 
+    @MainActor
     private func pieces() throws -> [Piece] {
         var found: [Piece] = []
         func look(_ element: any XCUIElementSnapshot, _ path: [Int], _ scrolls: Bool) {
@@ -173,6 +179,7 @@ final class WalkthroughTests: PretendAppCase {
         return found.filter { !$0.name.contains("scroll bar") }
     }
 
+    @MainActor
     private func end(of page: String, hasButtons: Bool) async throws -> [String] {
         var all = try pieces()
         func last(_ pieces: [Piece]) -> CGFloat { pieces.filter(\.scrolls).map(\.frame.maxY).max() ?? 0 }
@@ -205,6 +212,7 @@ final class WalkthroughTests: PretendAppCase {
     }
 
     /// Someone who counts by touch can still find the plan, and reads there that the other moves need the camera.
+    @MainActor
     func testThePlanOpensWithoutTheCamera() async throws {
         try await open(21)
         app.buttons["Close"].firstMatch.tap()
@@ -220,6 +228,7 @@ final class WalkthroughTests: PretendAppCase {
         XCTAssertTrue(app.staticTexts["needs-camera"].waitForExistence(timeout: 10))
     }
 
+    @MainActor
     func testDeletingTheHistoryCanBeCancelled() async throws {
         try await open(20)
         let delete = app.buttons["Delete my history"].firstMatch, question = app.alerts["Delete my history?"]
