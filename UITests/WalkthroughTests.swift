@@ -21,6 +21,8 @@ final class WalkthroughTests: PretendAppCase {
 
         tap("Moves")
         tap("move-squats")
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        guard canBuy else { return }
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 10))
         tap("buy")
         // On a phone that was just made, Apple's test store sometimes can't sign its first sale. The app must say so, and buying again must work.
@@ -119,6 +121,7 @@ final class WalkthroughTests: PretendAppCase {
             try await open(screen)
             keep(String(format: "screen-%02d", screen))
         }
+        guard canBuy else { return }
         try await store.buyProduct(identifier: "app.palmsdown.allmoves.monthly")
         for screen in [18, 20, 24, 25] {
             try await open(screen)

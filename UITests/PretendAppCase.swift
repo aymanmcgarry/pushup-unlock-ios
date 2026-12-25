@@ -16,6 +16,9 @@ class PretendAppCase: XCTestCase {
         app.launchArguments = ["-pretend"]
     }
 
+    /// Apple's test store sells nothing in simulators from iOS 26.3 on. There the tests stop before paying.
+    var canBuy: Bool { if #available(iOS 26.3, *) { false } else { true } }
+
     func keep(_ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name
