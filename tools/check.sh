@@ -11,6 +11,7 @@ python3 tools/words.py --built build || failed=1 # is every sentence translated,
 for plan in "$@"; do
   IFS='|' read -r phone version tests <<< "$plan"
   name=$(echo "$phone-$version" | tr -c 'A-Za-z0-9\n' '-')
+  [ -e "$name.xcresult" ] && name="$name-again" # the same phone twice keeps both results
   sim=$(xcrun simctl create "$name" "$phone" "com.apple.CoreSimulator.SimRuntime.iOS-$version") || { echo "NO PHONE $name"; failed=1; continue; }
   xcrun simctl bootstatus "$sim" -b > /dev/null 2>&1 # wait until the phone has really started
   xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 2>/dev/null # as in store pictures
