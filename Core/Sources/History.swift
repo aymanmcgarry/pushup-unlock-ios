@@ -3,7 +3,8 @@ import Foundation
 /// What was done each day. Kept on the phone only.
 struct History: Codable, Equatable {
     struct Entry: Codable, Equatable { var minutes = 0; var done: [Move: Int] = [:] }
-    struct Bar: Equatable, Identifiable { var id: String; var label: String; var minutes: Int; var isToday: Bool }
+    /// The label is short, for under the bar. The name is for a sentence.
+    struct Bar: Equatable, Identifiable { var id: String; var label: String; var name: String; var minutes: Int; var isToday: Bool }
 
     private(set) var days: [String: Entry] = [:]
 
@@ -16,9 +17,14 @@ struct History: Codable, Equatable {
         (0..<7).reversed().compactMap { back in
             guard let date = calendar.date(byAdding: .day, value: -back, to: today) else { return nil }
             let key = Day.key(date, calendar: calendar)
-            let name = calendar.shortWeekdaySymbols[calendar.component(.weekday, from: date) - 1]
-            return Bar(id: key, label: back == 0 ? String(localized: "Today") : name, minutes: days[key]?.minutes ?? 0, isToday: back == 0)
+            let weekday = calendar.component(.weekday, from: date) - 1, today = String(localized: "Today")
+            return Bar(id: key, label: back == 0 ? today : calendar.shortWeekdaySymbols[weekday], name: back == 0 ? today.lowercased() : calendar.weekdaySymbols[weekday], minutes: days[key]?.minutes ?? 0, isToday: back == 0)
         }
+    }
+
+    /// The day with the most minutes. Nothing in an empty week.
+    func bestDay(endingOn today: Date, calendar: Calendar = .current) -> Bar? {
+        week(endingOn: today, calendar: calendar).filter { $0.minutes > 0 }.max { $0.minutes < $1.minutes }
     }
 
     /// Totals for the same seven days, largest first.

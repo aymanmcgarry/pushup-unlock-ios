@@ -5,7 +5,7 @@ struct WeekScreen: View {
 
     var body: some View {
         let week = model.history.week(endingOn: .now), totals = model.history.weekTotals(endingOn: .now)
-        let minutes = week.reduce(0) { $0 + $1.minutes }, best = week.max { $0.minutes < $1.minutes }
+        let minutes = week.reduce(0) { $0 + $1.minutes }, best = model.history.bestDay(endingOn: .now)
         let inARow = model.history.daysInARow(endingOn: .now)
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -16,8 +16,8 @@ struct WeekScreen: View {
                     Note(summary(totals, minutes))
                 }.accessibilityElement(children: .combine) // the sentence starts with the number
                 HStack(alignment: .bottom, spacing: 9) { ForEach(week) { column($0, most: best?.minutes ?? 0) } }.frame(height: 372, alignment: .bottom).padding(.top, 34)
-                if let best, best.minutes > 0 {
-                    Text("Best day: \(dayName(best)), \(best.minutes) min").font(.lexend(17, .medium)).frame(maxWidth: .infinity).padding(.top, 34)
+                if let best {
+                    Text("Best day: \(best.name), \(best.minutes) min").font(.lexend(17, .medium)).frame(maxWidth: .infinity).padding(.top, 34)
                 }
                 if inARow > 1 { Text("Days in a row: \(inARow)").font(.lexend(17)).foregroundStyle(Style.soft).frame(maxWidth: .infinity).padding(.top, 6) }
             }.scrollingContent().padding(.horizontal, 26).padding(.vertical, 8)
@@ -31,11 +31,6 @@ struct WeekScreen: View {
         case 1: String(localized: "seconds of plank, \(minutes) minutes earned")
         default: String(localized: "minutes earned") + "\n" + totals.map { $0.move.phrase($0.amount) }.formatted(.list(type: .and, width: .narrow))
         }
-    }
-
-    private func dayName(_ bar: History.Bar) -> String {
-        guard !bar.isToday, let index = Calendar.current.shortWeekdaySymbols.firstIndex(of: bar.label) else { return bar.label.lowercased() }
-        return Calendar.current.weekdaySymbols[index]
     }
 
     /// One block for every five minutes, or more on a week with very long days so that it still fits.

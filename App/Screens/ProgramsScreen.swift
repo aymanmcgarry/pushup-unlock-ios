@@ -36,7 +36,7 @@ struct ProgramsScreen: View {
             ProgramScreen(program: program).belowWindowButtons().foregroundStyle(.white).background(Style.dark).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         #if DEBUG
-        .onAppear { if UserDefaults.standard.integer(forKey: "demo") == 25 { shown = Program.newestFirst[0] } }
+        .onAppear { if [25, 34].contains(UserDefaults.standard.integer(forKey: "demo")) { shown = Program.newestFirst[0] } }
         #endif
     }
 

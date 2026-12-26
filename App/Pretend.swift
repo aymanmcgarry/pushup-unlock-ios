@@ -4,6 +4,7 @@ import SwiftUI
 
 /// Stand-ins for the camera and Screen Time, which don't work in a simulator. Test builds only.
 /// `-pretend` starts fresh, `-pretend -demo 13` opens one of the 33 designed screens with sample numbers.
+/// 34 is for a test: a finished program without the plan.
 @MainActor
 enum Pretend {
     static func model() -> AppModel? {
@@ -37,6 +38,11 @@ enum Pretend {
                 settings.hours = LockHours(isOn: true, days: Set(1...7), start: (hour + 2) % 24 * 60, end: (hour + 10) % 24 * 60)
             }
             if demo == 18 { settings.move = .squats }
+            if demo == 34, let program = Program.all.first {
+                var run = ProgramRun()
+                for (day, session) in program.sessions.enumerated() { for _ in 0..<session.sets { run.addSet(on: "day \(day)", in: program) } }
+                settings.runs[program.id] = run
+            }
             if demo == 24 || demo == 25, let program = Program.all.first {
                 var run = ProgramRun()
                 for back in (1...9).reversed() { for _ in 0..<2 { run.addSet(on: Day.key(.now.addingTimeInterval(Double(-back) * 86_400)), in: program) } }
@@ -70,7 +76,7 @@ enum Pretend {
         case 11, 21, 22, 28: model.stage = .counting(.earn)
         case 12: model.stage = .done
         case 16, 17, 18: model.page = .moves
-        case 24, 25: model.page = .programs
+        case 24, 25, 34: model.page = .programs
         case 19: model.page = .week
         case 20: model.page = .settings
         case 29: model.page = .hours

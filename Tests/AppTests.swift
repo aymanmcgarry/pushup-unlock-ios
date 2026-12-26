@@ -476,9 +476,16 @@ final class PurchaseTests: XCTestCase {
         store.disableDialogs = true
     }
 
+    override func tearDown() async throws { store.clearTransactions() }
+
     private func openShop() async -> Purchases {
         let shop = Purchases()
         await shop.load()
+        // On iOS 27 the first question can come before the test store has started.
+        for _ in 0..<20 where shop.shelf == .failed {
+            try? await Task.sleep(for: .milliseconds(500))
+            await shop.load()
+        }
         XCTAssertEqual(shop.shelf, .ready)
         XCTAssertFalse(shop.isPaid)
         return shop
