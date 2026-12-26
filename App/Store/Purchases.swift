@@ -22,6 +22,7 @@ final class Purchases {
 
     @ObservationIgnored private var updates: [Task<Void, Never>] = []
     @ObservationIgnored private var ending: Task<Void, Never>?
+    @ObservationIgnored private var secondLook: Task<Void, Never>?
     @ObservationIgnored private var looking: Task<Void, Never>?
 
     init() {
@@ -29,17 +30,17 @@ final class Purchases {
             Task { [weak self] in
                 for await result in Transaction.updates {
                     if case .verified(let transaction) = result { await transaction.finish() }
-                    await self?.refresh()
+                    await self?.heardNews()
                 }
             },
             // A second way to hear about a plan that starts, ends or is approved later, in case the first one is late.
             Task { [weak self] in
-                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
+                for await _ in Product.SubscriptionInfo.Status.updates { await self?.heardNews() }
             },
         ]
     }
 
-    deinit { updates.forEach { $0.cancel() }; ending?.cancel() }
+    deinit { updates.forEach { $0.cancel() }; ending?.cancel(); secondLook?.cancel() }
 
     func load() async {
         await refresh()
@@ -47,6 +48,16 @@ final class Purchases {
         product = try? await Product.products(for: [Self.monthlyID]).first
         await refresh()
         shelf = product == nil ? .failed : .ready
+    }
+
+    /// Apple's list can be a moment behind its news, for example when a parent has just said yes. So look now, and once more a little later.
+    private func heardNews() async {
+        await refresh()
+        secondLook?.cancel()
+        secondLook = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { await self?.refresh() }
+        }
     }
 
     /// Several pieces of news can arrive at once. One look after another, so that an older answer never replaces a newer one.

@@ -26,6 +26,7 @@ Needs iOS 26.5 or later. These can't be tested in a simulator, so nothing here i
 | 20 | Settings, Lock hours, Set times: start in 5 minutes, end 10 minutes later. Close Palms Down and wait with the phone locked | Lock and open by itself within a minute or two of each time. Write down how late it was |
 | 21 | Outside the hours, earn 10 minutes. Use a locked app for 5 minutes, then wait for the hours to start | Keep 10 minutes until the hours start, then count down and lock |
 | 22 | Hours from 10 PM to 7 AM: look at 9:59 PM, 10:01 PM, the next morning, and after a restart during the night | Follow the clock each time. Change the time zone by hand once and open Palms Down: the locks follow the new clock |
+| 23 | TestFlight, a child's account with Ask to Buy: ask for the plan and have a parent refuse. Ask again and have the parent approve, with Palms Down open | Keep the moves closed after the no, also after closing and reopening the app. Open them after the yes |
 
 Goal: 95 of 100 real push-ups counted, and no more than 2 false ones. `testers.md` in the project files says who tried it.
 If 4 fails, change to clock time and change the words "Time only runs down while you use a locked app."
