@@ -1,0 +1,94 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination id=C4E97092-6756-4312-A303-FC8A4D012286 "-only-testing:PalmsDownTests/PurchaseTests/testEndedPlanCanBeStartedAgain" -retry-tests-on-failure -test-iterations 3 -test-repetition-relaunch-enabled YES -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath iPhone-17-27-2.xcresult
+
+Retrying tests on failure. Running tests repeatedly up to 3 times.
+
+Writing result bundle at path:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-27-2.xcresult
+
+2026-12-26 13:20:15.694 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:20:28.572431+0000 PalmsDown[7798:28637] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 13:20:28.573565+0000 PalmsDown[7798:28637] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-26 13:20:29.074960+0000 PalmsDown[7798:28637] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 13:20:29.851425+0000 PalmsDown[7798:28637] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 13:20:29.888501+0000 PalmsDown[7798:28637] [error] building pipeline mask_color-la11ca4feba4 took 0.814234 seconds
+2026-12-26 13:20:29.914171+0000 PalmsDown[7798:29562] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 13:20:29.961569+0000 PalmsDown[7798:28637] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-26 13:20:30.095398+0000 PalmsDown[7798:29550] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-26 13:20:31.612.
+Test Suite 'PalmsDownTests.xctest' started at 2026-12-26 13:20:31.613.
+Test Suite 'PurchaseTests' started at 2026-12-26 13:20:31.614.
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' started.
+/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/Tests/AppTests.swift:489: error: -[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain] : XCTAssertEqual failed: ("failed") is not equal to ("ready")
+/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/Tests/AppTests.swift:591: error: -[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain] : XCTAssertEqual failed: ("failed("The App Store can’t be reached right now. Try again in a moment.")") is not equal to ("bought")
+/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/Tests/AppTests.swift:592: error: -[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain] : XCTUnwrap failed: expected non-nil value of type "SKTestTransaction"
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' failed (13.567 seconds).
+Test Suite 'PurchaseTests' failed at 2026-12-26 13:20:45.187.
+	 Executed 1 test, with 3 failures (0 unexpected) in 13.567 (13.573) seconds
+Test Suite 'PalmsDownTests.xctest' failed at 2026-12-26 13:20:45.188.
+	 Executed 1 test, with 3 failures (0 unexpected) in 13.567 (13.574) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 13:20:45.188.
+	 Executed 1 test, with 3 failures (0 unexpected) in 13.567 (13.576) seconds
+2026-12-26 13:20:45.416 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:20:45.418 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:20:45.430 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:20:46.146 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:20:54.215850+0000 PalmsDown[8420:30361] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 13:20:54.217414+0000 PalmsDown[8420:30361] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-26 13:20:54.618126+0000 PalmsDown[8420:31411] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 13:20:54.626972+0000 PalmsDown[8420:30361] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-26 13:20:54.762712+0000 PalmsDown[8420:31418] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-26 13:20:54.930.
+Test Suite 'PalmsDownTests.xctest' started at 2026-12-26 13:20:54.931.
+Test Suite 'PurchaseTests' started at 2026-12-26 13:20:54.931.
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' started.
+/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/Tests/AppTests.swift:637: error: -[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain] : XCTAssertTrue failed - now 2026-12-26 13:21:38 +0000 | ever: 0 bought 2026-12-26 13:20:55 +0000 ends 2026-12-26 13:21:25 +0000 revoked no | state 2: 0 bought 2026-12-26 13:20:55 +0000 ends 2026-12-26 13:21:25 +0000 revoked no | test store: 0 bought 2026-12-26 13:20:55 +0000 ends 2026-12-26 13:21:25 +0000 | after reopening paid: false
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' failed (43.597 seconds).
+Test Suite 'PurchaseTests' failed at 2026-12-26 13:21:38.537.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.597 (43.606) seconds
+Test Suite 'PalmsDownTests.xctest' failed at 2026-12-26 13:21:38.538.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.597 (43.608) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 13:21:38.539.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.597 (43.609) seconds
+2026-12-26 13:21:39.646 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:21:39.647 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:21:39.652 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:21:40.060 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:21:47.108819+0000 PalmsDown[10681:35894] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 13:21:47.109837+0000 PalmsDown[10681:35894] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-26 13:21:47.496166+0000 PalmsDown[10681:35894] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+Test Suite 'Selected tests' started at 2026-12-26 13:21:47.715.
+Test Suite 'PalmsDownTests.xctest' started at 2026-12-26 13:21:47.716.
+Test Suite 'PurchaseTests' started at 2026-12-26 13:21:47.717.
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' started.
+/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/Tests/AppTests.swift:637: error: -[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain] : XCTAssertTrue failed - now 2026-12-26 13:22:30 +0000 | ever: 0 bought 2026-12-26 13:21:47 +0000 ends 2026-12-26 13:22:17 +0000 revoked no | state 2: 0 bought 2026-12-26 13:21:47 +0000 ends 2026-12-26 13:22:17 +0000 revoked no | test store: 0 bought 2026-12-26 13:21:47 +0000 ends 2026-12-26 13:22:17 +0000 | after reopening paid: false
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' failed (43.277 seconds).
+Test Suite 'PurchaseTests' failed at 2026-12-26 13:22:31.003.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.277 (43.286) seconds
+Test Suite 'PalmsDownTests.xctest' failed at 2026-12-26 13:22:31.003.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.277 (43.287) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 13:22:31.005.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.277 (43.290) seconds
+2026-12-26 13:22:31.170 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:22:31.171 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:22:31.174 xcodebuild[7094:26840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 13:27:06.347 xcodebuild[7094:26840] [MT] IDETestOperationsObserverDebug: 412.343 elapsed -- Testing started completed.
+2026-12-26 13:27:06.349 xcodebuild[7094:26840] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 13:27:06.349 xcodebuild[7094:26840] [MT] IDETestOperationsObserverDebug: 412.344 sec, +412.344 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-27-2.xcresult
+
+Failing tests:
+	PurchaseTests.testEndedPlanCanBeStartedAgain()
+	PurchaseTests.testEndedPlanCanBeStartedAgain()
+	PurchaseTests.testEndedPlanCanBeStartedAgain()
+	PurchaseTests.testEndedPlanCanBeStartedAgain()
+	PurchaseTests.testEndedPlanCanBeStartedAgain()
+
+** TEST EXECUTE FAILED **
+
+Testing started

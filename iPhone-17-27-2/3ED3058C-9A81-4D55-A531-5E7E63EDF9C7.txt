@@ -1,0 +1,1 @@
+XCTAssertTrue failed - now 2026-12-26 13:21:38 +0000 | ever: 0 bought 2026-12-26 13:20:55 +0000 ends 2026-12-26 13:21:25 +0000 revoked no | state 2: 0 bought 2026-12-26 13:20:55 +0000 ends 2026-12-26 13:21:25 +0000 revoked no | test store: 0 bought 2026-12-26 13:20:55 +0000 ends 2026-12-26 13:21:25 +0000 | after reopening paid: false

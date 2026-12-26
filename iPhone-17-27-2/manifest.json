@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C4E97092-6756-4312-A303-FC8A4D012286",
+        "deviceName" : "iPhone-17-27-2",
+        "exportedFileName" : "3ED3058C-9A81-4D55-A531-5E7E63EDF9C7.txt",
+        "isAssociatedWithFailure" : true,
+        "repetitionNumber" : 2,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C4E97092-6756-4312-A303-FC8A4D012286",
+        "deviceName" : "iPhone-17-27-2",
+        "exportedFileName" : "B056C839-6F96-440D-A3F6-745316E0152C.txt",
+        "isAssociatedWithFailure" : true,
+        "repetitionNumber" : 3,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "PurchaseTests/testEndedPlanCanBeStartedAgain()",
+    "testIdentifierURL" : "test://com.apple.xcode/PalmsDown/PalmsDownTests/PurchaseTests/testEndedPlanCanBeStartedAgain"
+  }
+]
