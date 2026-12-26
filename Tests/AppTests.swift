@@ -623,13 +623,16 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(shop.plan, .none)
     }
 
+    /// The month ends by itself here: on iOS 27 the test store's forced end leaves the old month in the list.
     func testEndedPlanCanBeStartedAgain() async throws {
-        let (shop, _) = try await buy()
-        try store.expireSubscription(productIdentifier: Purchases.monthlyID)
-        await refresh(shop) { !shop.isPaid }
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        let (shop, id) = try await buy()
+        try store.disableAutoRenewForTransaction(identifier: id)
+        for _ in 0..<90 where shop.isPaid { try await Task.sleep(for: .seconds(1)) }
         XCTAssertFalse(shop.isPaid)
         let again = await shop.buy()
         XCTAssertEqual(again, .bought)
+        await wait { shop.isPaid }
         XCTAssertTrue(shop.isPaid)
     }
 

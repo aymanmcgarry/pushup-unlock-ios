@@ -71,7 +71,7 @@ final class Purchases {
     private func look() async {
         var paidUntil: Date?
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil, await !wasRefused(transaction) {
+            if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil, await !isUnpaid(transaction) {
                 paidUntil = transaction.expirationDate
             }
         }
@@ -83,11 +83,11 @@ final class Purchases {
         lookAgain(at: paidUntil)
     }
 
-    /// On iOS 27 a purchase that a parent refused stays in Apple's list as if it were paid. Only its state shows it: 0, while real ones start at 1.
-    /// Without an answer from Apple, for example offline, paid people stay paid.
-    private func wasRefused(_ transaction: Transaction) async -> Bool {
+    /// On iOS 27 Apple's list also holds months nobody paid for. Only their state shows it: 0 when a parent refused (real states start at 1),
+    /// and billing retry when the card failed and no days to fix it are left. Without an answer from Apple, for example offline, paid people stay paid.
+    private func isUnpaid(_ transaction: Transaction) async -> Bool {
         guard let group = transaction.subscriptionGroupID, let state = try? await Product.SubscriptionInfo.status(for: group).first?.state else { return false }
-        return state.rawValue == 0
+        return state.rawValue == 0 || state == .inBillingRetryPeriod
     }
 
     /// Apple sends nothing at the moment a plan runs out, so an open app looks for itself.
@@ -117,7 +117,7 @@ final class Purchases {
             switch try await product.purchase() {
             case .success(.verified(let transaction)):
                 await transaction.finish()
-                await refresh()
+                await heardNews()
                 return .bought
             case .success(.unverified):
                 return .failed(String(localized: "Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute."))
