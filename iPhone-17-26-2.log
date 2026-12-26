@@ -1,0 +1,89 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination id=0FE475B6-96FE-4321-9E2D-F86DD9E2F05A "-only-testing:PalmsDownTests/PurchaseTests" -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath iPhone-17-26-2.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-26-2.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0FE475B6-96FE-4321-9E2D-F86DD9E2F05A, OS:26.2, name:iPhone-17-26-2 }
+{ platform:iOS Simulator, arch:x86_64, id:0FE475B6-96FE-4321-9E2D-F86DD9E2F05A, OS:26.2, name:iPhone-17-26-2 }
+2026-12-26 15:23:21.890421+0000 PalmsDown[15402:48040] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-12-26 15:23:21.891752+0000 PalmsDown[15402:48040] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-26 15:23:22.637072+0000 PalmsDown[15402:48040] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 15:23:22.637333+0000 PalmsDown[15402:48040] Errors found! Invalidating cache...
+2026-12-26 15:23:23.075460+0000 PalmsDown[15402:48040] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 15:23:23.075663+0000 PalmsDown[15402:48040] Errors found! Invalidating cache...
+Test Suite 'Selected tests' started at 2026-12-26 15:23:24.646.
+Test Suite 'PalmsDownTests.xctest' started at 2026-12-26 15:23:24.648.
+Test Suite 'PurchaseTests' started at 2026-12-26 15:23:24.649.
+Test Case '-[PalmsDownTests.PurchaseTests testAPlanThatRunsOutWhileTheAppIsOpenCloses]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testAPlanThatRunsOutWhileTheAppIsOpenCloses]' passed (33.319 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testAskToBuyRefusedChangesNothing]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testAskToBuyRefusedChangesNothing]' passed (28.812 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testAskToBuyWaitsAndOpensWhenApproved]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testAskToBuyWaitsAndOpensWhenApproved]' passed (6.664 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testCancelledAndFailedPaymentsChangeNothing]' started.
+2026-12-26 15:24:36.794289+0000 PalmsDown[15402:55771] [Default] Purchase did not return a transaction: Error Domain=ASDErrorDomain Code=511 "Received failure in response from Xcode" UserInfo={NSDebugDescription=Received failure in response from Xcode, NSUnderlyingError=0x600000c26a90 {Error Domain=AMSErrorDomain Code=305 "Server Error The server encountered an error" UserInfo={AMSURL=http://localhost:52157/WebObjects/MZBuy.woa/wa/inAppBuy, AMSDescription=Server Error, NSDebugDescription=Server Error The server encountered an error, AMSServerErrorCode=511, AMSStatusCode=200, AMSServerPayload={
+    "app-list" =     (
+                {
+            "app-item-id" = 0;
+            bid = "app.palmsdown.ios";
+            environment = Xcode;
+            "offer-name" = "app.palmsdown.allmoves.monthly";
+            "original-purchase-date" = "2026-12-26 15:24:36 +0000";
+            "purchase-date" = "2026-12-26 15:24:36 +0000";
+            quantity = 1;
+            "transaction-id" = 1;
+            "transaction-receipt" = "eyJraWQiOiJBcHBsZV9YY29kZV9LZXkiLCJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiIsIng1YyI6WyJNSUlCeXpDQ0FYR2dBd0lCQWdJQkFUQUtCZ2dxaGtqT1BRUURBakJJTVNJd0lBWURWUVFERXhsVGRHOXlaVXRwZENCVVpYTjBhVzVuSUdsdUlGaGpiMlJsTVNJd0lBWURWUVFLRXhsVGRHOXlaVXRwZENCVVpYTjBhVzVuSUdsdUlGaGpiMlJsTUI0WERUSTJNVEl5TmpFMU1qTXlOVm9YRFRJM01USXlOakUxTWpNeU5Wb3dTREVpTUNBR0ExVUVBeE1aVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEVpTUNBR0ExVUVDaE1aVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCTjdcL0Y2V1wvQUkzaHJHS3FxQmdlclVyTjZNSSsrTVc4RzRoNXhySEJhM29qSyt3dlAraEJYTmJTRGtOR2U2VXBQNFkxb1N1QVp0VHpzRFhubW5DUlFBK2pUREJLTUJJR0ExVWRFd0VCXC93UUlNQVlCQWY4Q0FRQXdKQVlEVlIwUkJCMHdHNEVaVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEFPQmdOVkhROEJBZjhFQkFNQ0I0QXdDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWdKd0tvRHdXdUtRTVY1WjdqY0pJRmZza2kyRXl3WUkyZjhcL2oyeXBnS0Mxb0NJUURqYXlOWGdvWGZUT3I2NTVLRkZOeDYxSWwrVU5TV0trU1V4ZndwdGN4N3R3PT0iXX0.eyJxdWFudGl0eSI6MSwib3JpZ2luYWxUcmFuc2FjdGlvbklkIjoiMSIsIndlYk9yZGVyTGluZUl0ZW1JZCI6IjEiLCJhcHBUcmFuc2FjdGlvbklkIjoiMCIsImRldmljZVZlcmlmaWNhdGlvbk5vbmNlIjoiYjBjYjY5OTctZjdmNS00MDcxLWI0NDEtYzNkYTI1NWI3ZTlhIiwic3Vic2NyaXB0aW9uR3JvdXBJZGVudGlmaWVyIjoiMjE2MDAwMDEiLCJidW5kbGVJZCI6ImFwcC5wYWxtc2Rvd24uaW9zIiwic2lnbmVkRGF0ZSI6MTc5ODI5ODY3NjUxNiwiY3VycmVuY3kiOiJVU0QiLCJ0cmFuc2FjdGlvblJlYXNvbiI6IlBVUkNIQVNFIiwiZW52aXJvbm1lbnQiOiJYY29kZSIsImlzVXBncmFkZWQiOmZhbHNlLCJwcmljZSI6NDk5MCwib3JpZ2luYWxQdXJjaGFzZURhdGUiOjE3OTgyOTg2NzY1MTEsImRldmljZVZlcmlmaWNhdGlvbiI6IlpQcU0xWkZjdGtRV0ErdzNGMmpUbHZqRStOY1BVU0dnazFSeU4yUWVJODFZUTViTjJmbTVWVVRhVlc3K2pweDEiLCJwcm9kdWN0SWQiOiJhcHAucGFsbXNkb3duLmFsbG1vdmVzLm1vbnRobHkiLCJzdG9yZWZyb250SWQiOiIxNDM0NDEiLCJpbkFwcE93bmVyc2hpcFR5cGUiOiJQVVJDSEFTRUQiLCJzdG9yZWZyb250IjoiVVNBIiwidHJhbnNhY3Rpb25JZCI6IjEiLCJ0eXBlIjoiQXV0by1SZW5ld2FibGUgU3Vic2NyaXB0aW9uIiwiZXhwaXJlc0RhdGUiOjE4MDA5NzcwNzY1MTEsInB1cmNoYXNlRGF0ZSI6MTc5ODI5ODY3NjUxMX0.FCWCyxqgWnOtzc6JCFPv7SUUS7RCorP7CIswspu7eSLcddWGGamquncq80hvSruHEj4pdX77G9tRDkMcBW3G6Q";
+        }
+    );
+    "cancel-purchase-batch" = 1;
+    "download-queue-item-count" = 1;
+    dsid = 17322632127;
+    failureType = 511;
+    jingleAction = inAppBuy;
+    jingleDocType = inAppSuccess;
+    pings =     (
+    );
+}, AMSFailureReason=The server encountered an error}}}
+Test Case '-[PalmsDownTests.PurchaseTests testCancelledAndFailedPaymentsChangeNothing]' passed (3.906 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testCancelledStaysOpenUntilThePaidMonthEnds]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testCancelledStaysOpenUntilThePaidMonthEnds]' passed (1.588 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' started.
+2026-12-26 15:24:39.086792+0000 PalmsDown[15402:55772] [Default] [4048e49b_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 15:24:39.104136+0000 PalmsDown[15402:55771] [Default] [a7e1221a_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+Test Case '-[PalmsDownTests.PurchaseTests testEndedPlanCanBeStartedAgain]' passed (35.210 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testFailedCardClosesTheMovesAndSaysWhy]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testFailedCardClosesTheMovesAndSaysWhy]' passed (1.048 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testFailedCardKeepsTheMovesOpenInApplesGracePeriod]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testFailedCardKeepsTheMovesOpenInApplesGracePeriod]' passed (1.087 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testInterruptedPurchaseFinishesLaterAndIsPaidOnce]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testInterruptedPurchaseFinishesLaterAndIsPaidOnce]' passed (0.867 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack]' passed (0.959 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testRenewingKeepsTheMovesOpen]' started.
+Test Case '-[PalmsDownTests.PurchaseTests testRenewingKeepsTheMovesOpen]' passed (1.318 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testRestoreFindsAnOldPurchaseAndSaysWhenThereIsNone]' started.
+2026-12-26 15:25:19.588177+0000 PalmsDown[15402:59209] [Default] [6aaaf38e_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 15:25:19.589201+0000 PalmsDown[15402:59209] [Default] [b590f9fd_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+Test Case '-[PalmsDownTests.PurchaseTests testRestoreFindsAnOldPurchaseAndSaysWhenThereIsNone]' passed (0.691 seconds).
+Test Case '-[PalmsDownTests.PurchaseTests testStoreOutOfReachKeepsPaidPeoplePaid]' started.
+2026-12-26 15:25:20.830958+0000 PalmsDown[15402:55771] [Default] Error in products service call: Error Domain=ASDErrorDomain Code=511 "(null)"
+Test Case '-[PalmsDownTests.PurchaseTests testStoreOutOfReachKeepsPaidPeoplePaid]' passed (0.764 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-26 15:25:20.898.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 116.234 (116.249) seconds
+Test Suite 'PalmsDownTests.xctest' passed at 2026-12-26 15:25:20.898.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 116.234 (116.250) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 15:25:20.898.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 116.234 (116.253) seconds
+2026-12-26 15:25:23.116 xcodebuild[7136:25823] [MT] IDETestOperationsObserverDebug: 352.911 elapsed -- Testing started completed.
+2026-12-26 15:25:23.117 xcodebuild[7136:25823] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 15:25:23.117 xcodebuild[7136:25823] [MT] IDETestOperationsObserverDebug: 352.911 sec, +352.911 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-26-2.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
