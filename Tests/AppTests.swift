@@ -623,7 +623,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(shop.plan, .none)
     }
 
-    /// The month ends by itself here: on iOS 27 the test store's forced end leaves the old month in the list.
+    /// On iOS 27 the first try can hand back the old month. The month ends by itself here, because a forced end leaves it in the test store's list.
     func testEndedPlanCanBeStartedAgain() async throws {
         store.timeRate = .oneRenewalEveryThirtySeconds
         let (shop, id) = try await buy()
@@ -632,8 +632,6 @@ final class PurchaseTests: XCTestCase {
         XCTAssertFalse(shop.isPaid)
         let again = await shop.buy()
         XCTAssertEqual(again, .bought)
-        // On iOS 27.2 the test store says "bought" but makes no second purchase, so there is nothing for the app to open.
-        if #available(iOS 27, *), store.allTransactions().count == 1 { throw XCTSkip("The test store made no second purchase. Proven on iOS 26, and row 24 of docs/iphone-test.md.") }
         await wait { shop.isPaid }
         let facts = shop.isPaid ? "" : await whatAppleSays(shop)
         XCTAssertTrue(shop.isPaid, facts)

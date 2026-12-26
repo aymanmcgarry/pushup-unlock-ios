@@ -113,19 +113,26 @@ final class Purchases {
 
     func buy() async -> Outcome {
         guard let product else { return .failed(String(localized: "The App Store can’t be reached right now. Try again in a moment.")) }
+        let didNotGoThrough = Outcome.failed(String(localized: "The purchase didn’t go through. Try again in a moment."))
         do {
-            switch try await product.purchase() {
-            case .success(.verified(let transaction)):
-                await transaction.finish()
-                await heardNews()
-                return .bought
-            case .success(.unverified):
-                return .failed(String(localized: "Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute."))
-            case .userCancelled: return .cancelled
-            case .pending: return .waiting
-            @unknown default: return .cancelled
+            // To someone whose plan ended, iOS 27 can hand back the old month instead of selling a new one. Nothing was paid then, so ask once more.
+            for _ in 0..<2 {
+                switch try await product.purchase() {
+                case .success(.verified(let transaction)):
+                    await transaction.finish()
+                    if let end = transaction.expirationDate, end <= .now { continue }
+                    await heardNews()
+                    return .bought
+                case .success(.unverified):
+                    return .failed(String(localized: "Apple couldn’t confirm this purchase, so the moves aren’t open yet. Try Restore in a minute."))
+                case .userCancelled: return .cancelled
+                case .pending: return .waiting
+                @unknown default: return .cancelled
+                }
             }
-        } catch StoreKitError.userCancelled { return .cancelled } catch { return .failed(String(localized: "The purchase didn’t go through. Try again in a moment.")) }
+            await heardNews()
+            return didNotGoThrough
+        } catch StoreKitError.userCancelled { return .cancelled } catch { return didNotGoThrough }
     }
 
     /// Returns true when the purchase was found.
