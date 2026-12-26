@@ -109,7 +109,7 @@ struct Note: View {
     let text: Text
     init(_ words: LocalizedStringKey) { text = Text(words) }
     @_disfavoredOverload init(_ words: String) { text = Text(verbatim: words) }
-    var body: some View { text.font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).lineLimit(2) }
+    var body: some View { text.font(.lexend(17)).foregroundStyle(Style.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true) }
 }
 
 struct MainButton: ButtonStyle {

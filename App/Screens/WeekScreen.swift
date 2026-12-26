@@ -35,7 +35,7 @@ struct WeekScreen: View {
 
     private func dayName(_ bar: History.Bar) -> String {
         guard !bar.isToday, let index = Calendar.current.shortWeekdaySymbols.firstIndex(of: bar.label) else { return bar.label.lowercased() }
-        return Calendar.current.weekdaySymbols[(index + 1) % 7]
+        return Calendar.current.weekdaySymbols[index]
     }
 
     /// One block for every five minutes, or more on a week with very long days so that it still fits.
