@@ -136,6 +136,30 @@ final class WalkthroughTests: PretendAppCase {
     }
 
     @MainActor
+    func testAProgramThatWasBegunOrFinishedAsksForThePlanToo() async throws {
+        for (screen, words) in [(25, "Go on"), (34, "Start again")] {
+            try await open(screen)
+            XCTAssertTrue(app.buttons["follow"].waitForExistence(timeout: 10))
+            XCTAssertEqual(app.buttons["follow"].label, words)
+            tap("follow")
+            XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10), "\(words) started the program without the plan")
+            closeFront()
+            XCTAssertTrue(app.buttons["buy"].waitForNonExistence(timeout: 5))
+            XCTAssertEqual(app.buttons["follow"].label, words, "still not following")
+        }
+    }
+
+    /// The sample week has 55 minutes yesterday, more than on any other day.
+    func testTheWeekNamesTheRightBestDay() async throws {
+        try await open(19)
+        let name = DateFormatter()
+        name.locale = Locale(identifier: "en_US")
+        name.dateFormat = "EEEE"
+        let yesterday = name.string(from: .now.addingTimeInterval(-86_400))
+        XCTAssertTrue(app.staticTexts["Best day: \(yesterday), 55 min"].waitForExistence(timeout: 5), yesterday)
+    }
+
+    @MainActor
     func testTheEndOfEveryPageIsAboveTheButtons() async throws { try await lookAtEveryEnd([]) }
     @MainActor
     func testTheEndOfEveryPageWithTheLargestText() async throws {

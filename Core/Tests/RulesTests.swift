@@ -127,6 +127,27 @@ final class RulesTests: XCTestCase {
         }
     }
 
+    /// Each day of the week is the best one once, on phones whose week starts on Sunday and on Monday.
+    func testTheBestDayHasItsOwnName() {
+        for (number, name) in ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].enumerated() {
+            for firstWeekday in [1, 2] {
+                var calendar = utc
+                calendar.firstWeekday = firstWeekday
+                // January 3, 2027 is a Sunday.
+                func day(_ later: Int) -> Date { calendar.date(from: DateComponents(year: 2027, month: 1, day: 3 + number + later, hour: 18))! }
+                var history = History()
+                XCTAssertNil(history.bestDay(endingOn: day(0), calendar: calendar))
+                for (later, minutes) in [(-7, 90), (-1, 20), (0, 40), (1, 25), (3, 5)] { history.add(.pushUps, amount: minutes, minutes: minutes, on: Day.key(day(later), calendar: calendar)) }
+                XCTAssertEqual(history.bestDay(endingOn: day(0), calendar: calendar)?.name, "today")
+                for later in 1...6 {
+                    let best = history.bestDay(endingOn: day(later), calendar: calendar)
+                    XCTAssertEqual(best?.name, name, "\(later) days later")
+                    XCTAssertEqual(best?.minutes, 40)
+                }
+            }
+        }
+    }
+
     func testEverythingSurvivesBeingSaved() throws {
         var bank = TimeBank(), history = History()
         bank.add(minutes: 10, now: noon)

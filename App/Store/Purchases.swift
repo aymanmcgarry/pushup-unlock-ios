@@ -22,6 +22,7 @@ final class Purchases {
 
     @ObservationIgnored private var updates: [Task<Void, Never>] = []
     @ObservationIgnored private var ending: Task<Void, Never>?
+    @ObservationIgnored private var looking: Task<Void, Never>?
 
     init() {
         updates = [
@@ -48,15 +49,25 @@ final class Purchases {
         shelf = product == nil ? .failed : .ready
     }
 
+    /// Several pieces of news can arrive at once. One look after another, so that an older answer never replaces a newer one.
     func refresh() async {
+        let before = looking
+        let look = Task { await before?.value; await self.look() }
+        looking = look
+        await look.value
+    }
+
+    private func look() async {
         var paidUntil: Date?
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result, transaction.productID == Self.monthlyID, transaction.revocationDate == nil, await !wasRefused(transaction) {
                 paidUntil = transaction.expirationDate
             }
         }
-        plan = await plan(paidUntil: paidUntil)
-        isPaid = paidUntil != nil
+        let status = try? await product?.subscription?.status.first
+        plan = plan(paidUntil: paidUntil, status)
+        // In the days Apple gives to fix a card, its list can be empty for a moment.
+        isPaid = paidUntil != nil || status?.state == .inGracePeriod
         isChecking = false
         lookAgain(at: paidUntil)
     }
@@ -78,8 +89,7 @@ final class Purchases {
         }
     }
 
-    private func plan(paidUntil: Date?) async -> Plan {
-        let status = try? await product?.subscription?.status.first
+    private func plan(paidUntil: Date?, _ status: Product.SubscriptionInfo.Status?) -> Plan {
         if let state = status?.state, [.inGracePeriod, .inBillingRetryPeriod].contains(state) { return .paymentProblem }
         guard let paidUntil else { return .none }
         if case .verified(let renewal)? = status?.renewalInfo, !renewal.willAutoRenew { return .ends(paidUntil) }
