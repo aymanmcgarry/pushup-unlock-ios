@@ -21,6 +21,8 @@ for r in json.load(sys.stdin)["runtimes"]:
   [ -n "$sim" ] || { echo "NO PHONE $name"; failed=1; continue; }
   xcrun simctl bootstatus "$sim" -b > /dev/null 2>&1 # wait until the phone has really started
   xcrun simctl status_bar "$sim" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 2>/dev/null # as in store pictures
+  # With the app already on the phone, Apple's test store is there from the first start. Without it, iOS 27 sells nothing.
+  xcrun simctl install "$sim" build/Build/Products/Debug-iphonesimulator/PalmsDown.app || { echo "NOT INSTALLED $name"; failed=1; }
   only=(); for t in $tests; do only+=("-only-testing:$t"); done
   # On iOS 27 Apple's test store often isn't there for the app's first start, and is after a restart. So a failed purchase test gets a fresh start, twice at most.
   again=(); [[ "$version" == 27* && "$tests" == *PurchaseTests* ]] && again=(-retry-tests-on-failure -test-iterations 3 -test-repetition-relaunch-enabled YES)
