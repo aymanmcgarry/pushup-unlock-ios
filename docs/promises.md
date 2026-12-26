@@ -37,7 +37,7 @@ Every claim in the plan, the App Store page, the paid screen and the settings. A
 | $4.99 a month, no trial, and the price comes from Apple | `testPriceLoadsPurchaseOpensMovesAndRefundTakesThemBack` |
 | It renews until you cancel, and a cancelled plan stays open until the paid month ends | `testRenewingKeepsTheMovesOpen`, `testCancelledStaysOpenUntilThePaidMonthEnds`, `testAPlanThatRunsOutWhileTheAppIsOpenCloses` |
 | A failed card is explained, and nothing closes during Apple's grace period | `testFailedCardClosesTheMovesAndSaysWhy`, `testFailedCardKeepsTheMovesOpenInApplesGracePeriod` |
-| When the plan ends, push-ups still open the apps and progress stays | `testWhenThePlanEndsPushUpsStillOpenTheApps` |
+| When the plan ends, push-ups still open the apps and progress stays | `testWhenThePlanEndsPushUpsStillOpenTheApps`, `testAPaidMoveGoesBackToPushUpsWhenThePlanHasEnded` |
 | An ended plan can be started again | `testEndedPlanCanBeStartedAgain` |
 | A 4-week program from day one, and a new one with an update each month | `testEachProgramIsFourFullWeeksAndNew`, and `tools/programs.py` fails when fewer than two are waiting |
 | The program chooses the move and waits when you miss a day | `testFollowingAProgramChoosesTheMoveAndEverySetCounts`, `testOneSessionADayAndMissedDaysWait` |

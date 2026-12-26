@@ -149,6 +149,14 @@ final class WalkthroughTests: PretendAppCase {
         }
     }
 
+    /// Squats were chosen, and the plan ended while the app was closed.
+    func testAPaidMoveGoesBackToPushUpsWhenThePlanHasEnded() async throws {
+        try await open(18)
+        XCTAssertTrue(app.buttons["move-pushUps"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["move-pushUps"].isSelected)
+        XCTAssertFalse(app.buttons["move-squats"].isSelected)
+    }
+
     /// The sample week has 55 minutes yesterday, more than on any other day.
     func testTheWeekNamesTheRightBestDay() async throws {
         try await open(19)
