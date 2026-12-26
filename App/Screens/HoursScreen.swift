@@ -45,10 +45,10 @@ struct HoursScreen: View {
         return Button {
             if !isOn { hours.days.insert(day) } else if hours.days.count > 1 { hours.days.remove(day) }
         } label: {
-            Text(Calendar.current.veryShortStandaloneWeekdaySymbols[day - 1]).font(.fixedLexend(17, .semibold)).foregroundStyle(isOn ? Style.dark : .white)
+            Text(Calendar.current.veryShortStandaloneWeekdaySymbols[day % 7]).font(.fixedLexend(17, .semibold)).foregroundStyle(isOn ? Style.dark : .white)
                 .frame(maxWidth: .infinity, minHeight: 46).background(isOn ? .white : Style.panel, in: .circle)
         }
-        .accessibilityLabel(Calendar.current.standaloneWeekdaySymbols[day - 1]).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("day-\(day)")
+        .accessibilityLabel(Calendar.current.standaloneWeekdaySymbols[day % 7]).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("day-\(day)")
     }
 
     private func time(_ title: LocalizedStringKey, _ minutes: Binding<Int>, isNextDay: Bool = false) -> some View {

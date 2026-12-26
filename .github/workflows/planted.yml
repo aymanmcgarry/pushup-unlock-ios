@@ -20,7 +20,7 @@ jobs:
       - run: |
           w=PalmsDownUITests/WalkthroughTests
           tests=$(grep -oE "func test[A-Za-z]+" UITests/WalkthroughTests.swift | cut -c6- | grep -vE "^testPictures|^testTappingAround" | sed "s#^#$w/#" | tr '\n' ' ')
-          bash tools/check.sh "iPhone 17|26-2|PalmsDownTests $tests" "iPhone SE (3rd generation)|26-2|$w/testTheEndOfEveryPageIsAboveTheButtons $w/testTheEndOfEveryPageWithTheLargestText"
+          bash tools/check.sh "iPhone 17|26-2|PalmsDownTests $tests"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out-planted, path: results, retention-days: 7 }

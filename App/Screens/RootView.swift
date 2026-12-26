@@ -59,6 +59,5 @@ struct RootView: View {
         }
         .onChange(of: purchases.shelf) { _, shelf in model.showPriceOnce(canBuy: !purchases.isPaid && !purchases.isChecking && shelf == .ready) }
         .onChange(of: purchases.isPaid) { _, isPaid in model.ownershipChanged(isPaid: isPaid) }
-        .onChange(of: purchases.isChecking) { _, isChecking in if !isChecking { model.ownershipChanged(isPaid: purchases.isPaid) } }
     }
 }
