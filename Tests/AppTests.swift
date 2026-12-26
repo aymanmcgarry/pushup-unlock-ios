@@ -633,7 +633,25 @@ final class PurchaseTests: XCTestCase {
         let again = await shop.buy()
         XCTAssertEqual(again, .bought)
         await wait { shop.isPaid }
-        XCTAssertTrue(shop.isPaid)
+        let facts = shop.isPaid ? "" : await whatAppleSays(shop)
+        XCTAssertTrue(shop.isPaid, facts)
+    }
+
+    /// For a failure that could be Apple's test store or our own fault: everything Apple knows about the plan.
+    private func whatAppleSays(_ shop: Purchases) async -> String {
+        func line(_ result: VerificationResult<Transaction>) -> String {
+            guard case .verified(let one) = result else { return "unverified" }
+            return "\(one.id) bought \(one.purchaseDate) ends \(one.expirationDate?.description ?? "never") revoked \(one.revocationDate?.description ?? "no")"
+        }
+        var facts = ["now \(Date.now)"]
+        for await one in Transaction.currentEntitlements { facts.append("owned: " + line(one)) }
+        for await one in Transaction.all { facts.append("ever: " + line(one)) }
+        for one in (try? await shop.product?.subscription?.status) ?? [] { facts.append("state \(one.state.rawValue): " + line(one.transaction)) }
+        facts += store.allTransactions().map { "test store: \($0.identifier) bought \($0.purchaseDate) ends \($0.expirationDate?.description ?? "never")" }
+        let reopened = Purchases()
+        await reopened.load()
+        facts.append("after reopening paid: \(reopened.isPaid)")
+        return facts.joined(separator: " | ")
     }
 
     func testFailedCardClosesTheMovesAndSaysWhy() async throws {
