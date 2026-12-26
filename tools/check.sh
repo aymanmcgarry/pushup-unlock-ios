@@ -11,7 +11,7 @@ python3 tools/words.py --built build || failed=1 # is every sentence translated,
 for plan in "$@"; do
   IFS='|' read -r phone version tests <<< "$plan"
   name=$(echo "$phone-$version" | tr -c 'A-Za-z0-9\n' '-')
-  [ -e "$name.xcresult" ] && name="$name-again" # the same phone twice keeps both results
+  while [ -e "$name.xcresult" ]; do name="$name-again"; done # the same phone more than once keeps every result
   sim="" # Xcode 27 lists one iOS version several times, one of them only for the iPhone Duo, so each is tried
   for runtime in $(xcrun simctl list runtimes --json | python3 -c 'import json, sys
 for r in json.load(sys.stdin)["runtimes"]:
