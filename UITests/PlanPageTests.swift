@@ -46,13 +46,18 @@ final class PlanPageTests: PretendAppCase {
         return squares
     }
 
+    /// The same screen gives 0, Apple's dark page 10 and its light one far more.
+    @MainActor
+    private func isCovered(_ settings: [UInt8]) throws -> Bool {
+        zip(settings, try look()).map { abs(Int($0) - Int($1)) }.reduce(0, +) / settings.count >= 4
+    }
+
     /// Apple draws its page outside the app, so the app's own buttons still count as visible under it. Only the picture tells. It is light on iOS 27 and dark on iOS 26.
     @MainActor
     private func planPageComes(over settings: [UInt8]) async throws -> Bool {
         for _ in 0..<20 {
             try await Task.sleep(for: .seconds(1))
-            let change = zip(settings, try look()).map { abs(Int($0) - Int($1)) }.reduce(0, +) / settings.count
-            if change >= 4 { return true } // the same screen gives 0, the dark page 10
+            if try isCovered(settings) { return true }
         }
         return false
     }
@@ -73,8 +78,12 @@ final class PlanPageTests: PretendAppCase {
                 return XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60))
             }
             print("PLAN PAGE: Apple's page came at press \(time)")
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.12)).tap() // its close button
-            try await Task.sleep(for: .seconds(3))
+            // Its close button does nothing while the page is loading. Settings has its own in the same place, so press only while the page is there.
+            for _ in 0..<10 where try isCovered(settings) {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.12)).tap()
+                try await Task.sleep(for: .seconds(4))
+            }
+            XCTAssertFalse(try isCovered(settings), "Settings is back")
         }
     }
 }
