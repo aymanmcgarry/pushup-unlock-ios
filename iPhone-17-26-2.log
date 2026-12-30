@@ -1,0 +1,80 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination id=D9A4C3AD-3032-4D44-B850-5E393DEFF982 "-only-testing:PalmsDownUITests/PlanPageTests/testApplesPlanPageOrTheBrowserAlwaysOpens" -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath iPhone-17-26-2.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-26-2.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:D9A4C3AD-3032-4D44-B850-5E393DEFF982, OS:26.2, name:iPhone-17-26-2 }
+{ platform:iOS Simulator, arch:x86_64, id:D9A4C3AD-3032-4D44-B850-5E393DEFF982, OS:26.2, name:iPhone-17-26-2 }
+2026-12-30 17:05:26.826945+0000 PalmsDownUITests-Runner[7508:28283] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-30 17:05:33.959.
+Test Suite 'PalmsDownUITests.xctest' started at 2026-12-30 17:05:33.961.
+Test Suite 'PlanPageTests' started at 2026-12-30 17:05:33.962.
+Test Case '-[PalmsDownUITests.PlanPageTests testApplesPlanPageOrTheBrowserAlwaysOpens]' started.
+    t =     0.00s Start Test at 2026-12-30 17:05:33.963
+    t =     1.05s Set Up
+    t =     2.80s Terminate com.apple.mobilesafari:0
+    t =     2.80s Open app.palmsdown.ios
+    t =     2.80s     Launch app.palmsdown.ios
+2026-12-30 17:05:42.584 xcodebuild[6885:26474] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-30 17:05:42.584 xcodebuild[6885:26474] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    24.98s         Setting up automation session
+    t =    26.70s         Wait for app.palmsdown.ios to idle
+    t =    30.53s Wait for app.palmsdown.ios to become Running Foreground
+    t =    31.80s Waiting 15.0s for Button (First Match) to exist
+    t =    32.81s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    32.82s         Checking existence of `Button (First Match)`
+    t =    34.34s Tap Button (First Match)
+    t =    34.34s     Wait for app.palmsdown.ios to idle
+    t =    34.34s     Find the Button (First Match)
+    t =    34.66s     Check for interrupting elements affecting "Manage subscription, Renews Jan 30, 2027" Button
+    t =    34.77s     Synthesize event
+    t =    35.24s     Wait for app.palmsdown.ios to idle
+    t =    38.40s Added attachment named 'plan-page-1'
+PLAN PAGE: Apple's page came at press 1
+    t =    38.62s Tap Target Application 'app.palmsdown.ios'[0.90, 0.12]
+    t =    38.63s     Wait for app.palmsdown.ios to idle
+    t =    38.64s     Find the Target Application 'app.palmsdown.ios'
+    t =    42.55s     Check for interrupting elements affecting "Palms Down" Application
+    t =    43.01s     Synthesize event
+    t =    43.02s         Find the Target Application 'app.palmsdown.ios'
+    t =    43.16s         Find the Target Application 'app.palmsdown.ios'
+    t =    43.29s         Find the Target Application 'app.palmsdown.ios'
+    t =    43.73s     Wait for app.palmsdown.ios to idle
+    t =    49.63s Tap Button (First Match)
+    t =    49.63s     Wait for app.palmsdown.ios to idle
+    t =    49.63s     Find the Button (First Match)
+    t =    49.80s     Check for interrupting elements affecting "Manage subscription, Renews Jan 30, 2027" Button
+    t =    49.85s     Synthesize event
+    t =    50.26s     Wait for app.palmsdown.ios to idle
+    t =    51.76s Added attachment named 'plan-page-2'
+PLAN PAGE: Apple's page came at press 2
+    t =    51.99s Tap Target Application 'app.palmsdown.ios'[0.90, 0.12]
+    t =    51.99s     Wait for app.palmsdown.ios to idle
+    t =    51.99s     Find the Target Application 'app.palmsdown.ios'
+    t =    52.05s     Check for interrupting elements affecting "Palms Down" Application
+    t =    52.11s     Synthesize event
+    t =    52.14s         Find the Target Application 'app.palmsdown.ios'
+    t =    52.19s         Find the Target Application 'app.palmsdown.ios'
+    t =    52.33s         Find the Target Application 'app.palmsdown.ios'
+    t =    52.91s     Wait for app.palmsdown.ios to idle
+    t =    58.47s Tear Down
+Test Case '-[PalmsDownUITests.PlanPageTests testApplesPlanPageOrTheBrowserAlwaysOpens]' passed (58.930 seconds).
+Test Suite 'PlanPageTests' passed at 2026-12-30 17:06:32.894.
+	 Executed 1 test, with 0 failures (0 unexpected) in 58.930 (58.932) seconds
+Test Suite 'PalmsDownUITests.xctest' passed at 2026-12-30 17:06:32.895.
+	 Executed 1 test, with 0 failures (0 unexpected) in 58.930 (58.933) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 17:06:32.895.
+	 Executed 1 test, with 0 failures (0 unexpected) in 58.930 (58.936) seconds
+2026-12-30 17:06:33.999 xcodebuild[6885:26474] [MT] IDETestOperationsObserverDebug: 76.615 elapsed -- Testing started completed.
+2026-12-30 17:06:34.000 xcodebuild[6885:26474] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 17:06:34.000 xcodebuild[6885:26474] [MT] IDETestOperationsObserverDebug: 76.615 sec, +76.615 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-26-2.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
