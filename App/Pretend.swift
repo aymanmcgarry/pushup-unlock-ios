@@ -24,6 +24,13 @@ enum Pretend {
         return model
     }
 
+    /// For the tests: Apple's plan page never comes, or iOS says that it can't show it.
+    static func planPage() async throws {
+        let words = ProcessInfo.processInfo.arguments
+        if words.contains("-planPageNeverComes") { try await Task.sleep(for: .seconds(600)) }
+        if words.contains("-planPageFails") { throw CancellationError() }
+    }
+
     private static func fill(_ store: SharedStore, for demo: Int) {
         guard demo > 7 else { return }
         store.settings = {

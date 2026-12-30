@@ -72,9 +72,7 @@ struct SettingsScreen: View {
             defer { planPageAsked = nil }
             do {
                 #if DEBUG
-                let words = ProcessInfo.processInfo.arguments
-                if words.contains("-planPageNeverComes") { try await Task.sleep(for: .seconds(600)) }
-                if words.contains("-planPageFails") { throw CancellationError() }
+                try await Pretend.planPage()
                 #endif
                 let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
                 guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else { throw CancellationError() }
