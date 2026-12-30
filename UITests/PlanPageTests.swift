@@ -33,16 +33,26 @@ final class PlanPageTests: PretendAppCase {
         XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60))
     }
 
-    /// Apple draws its page outside the app, so the app's own buttons still count as visible under it. Settings is dark and Apple's page is light.
+    /// The screen as 8 by 16 gray squares.
     @MainActor
-    private func planPageComes() async throws -> Bool {
+    private func look() throws -> [UInt8] {
+        var squares = [UInt8](repeating: 0, count: 8 * 16)
+        let picture = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
+        squares.withUnsafeMutableBytes { bytes in
+            let small = CGContext(data: bytes.baseAddress, width: 8, height: 16, bitsPerComponent: 8, bytesPerRow: 8, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)
+            small?.interpolationQuality = .medium
+            small?.draw(picture, in: CGRect(x: 0, y: 0, width: 8, height: 16))
+        }
+        return squares
+    }
+
+    /// Apple draws its page outside the app, so the app's own buttons still count as visible under it. Only the picture tells. It is light on iOS 27 and dark on iOS 26.
+    @MainActor
+    private func planPageComes(over settings: [UInt8]) async throws -> Bool {
         for _ in 0..<20 {
             try await Task.sleep(for: .seconds(1))
-            var gray: UInt8 = 0
-            let dot = CGContext(data: &gray, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)
-            dot?.interpolationQuality = .medium
-            dot?.draw(try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
-            if gray > 128 { return true }
+            let change = zip(settings, try look()).map { abs(Int($0) - Int($1)) }.reduce(0, +) / settings.count
+            if change >= 4 { return true } // the same screen gives 0, the dark page 10
         }
         return false
     }
@@ -53,8 +63,9 @@ final class PlanPageTests: PretendAppCase {
         try await store.buyProduct(identifier: "app.palmsdown.allmoves.monthly")
         try await openSettings()
         for time in 1...2 {
+            let settings = try look()
             manage.tap()
-            let came = try await planPageComes()
+            let came = try await planPageComes(over: settings)
             keep("plan-page-\(time)")
             guard came else {
                 print("PLAN PAGE: nothing came at press \(time), pressing again")
