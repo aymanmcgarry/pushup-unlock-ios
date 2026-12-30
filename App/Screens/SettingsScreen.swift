@@ -9,7 +9,7 @@ struct SettingsScreen: View {
     @State private var showsPrivacy = false
     @Environment(\.openURL) private var openURL
     @State private var isDeleting = false
-    @State private var managesPlan = false
+    @State private var planPageAsked: Date?
 
     var body: some View {
         let settings = model.settings, costsASet = model.hasLocks && !settings.isPaused
@@ -37,7 +37,7 @@ struct SettingsScreen: View {
                 } else if model.hasLocks {
                     button("Pause all locks", "Also costs one set") { model.startGuarded(.pause) } side: { arrow }
                 }
-                if purchases.plan != .none { button("Manage subscription", planLine) { managesPlan = true } side: { arrow } }
+                if purchases.plan != .none { button("Manage subscription", planLine) { managePlan() } side: { arrow } }
                 button("Restore purchase") { Task { message = await purchases.restore() ? String(localized: "All your moves are open.") : purchases.nothingFound } } side: { arrow }
                 if !model.history.isEmpty {
                     ShareLink(item: HistoryFile(table: model.history.table(hours: settings.hours)), preview: SharePreview("\(AppInfo.name)")) { row("Export my history", "A table for Numbers or Excel") { arrow } }.buttonStyle(.plain)
@@ -58,7 +58,30 @@ struct SettingsScreen: View {
             Button("Delete", role: .destructive) { model.deleteHistory() }
         } message: { Text("Every day and your program progress will be gone from this iPhone. This can’t be undone. Your minutes, locked apps and lock hours stay.") }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen().foregroundStyle(.white) }
-        .manageSubscriptionsSheet(isPresented: $managesPlan)
+    }
+
+    /// Apple's page over this one. If iOS can't show it, the same page opens in the browser, so that nobody is kept from cancelling.
+    /// On iOS 27 Apple's page sometimes doesn't come, without an error. Then a second press opens it in the browser.
+    private func managePlan() {
+        if let planPageAsked {
+            if Date.now.timeIntervalSince(planPageAsked) > 3 { openURL(AppInfo.plansURL) }
+            return
+        }
+        planPageAsked = .now
+        Task {
+            defer { planPageAsked = nil }
+            do {
+                #if DEBUG
+                let words = ProcessInfo.processInfo.arguments
+                if words.contains("-planPageNeverComes") { try await Task.sleep(for: .seconds(600)) }
+                if words.contains("-planPageFails") { throw CancellationError() }
+                #endif
+                let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else { throw CancellationError() }
+                try await AppStore.showManageSubscriptions(in: scene)
+            } catch StoreKitError.userCancelled {} catch { openURL(AppInfo.plansURL) }
+            await purchases.refresh()
+        }
     }
 
     private var planLine: LocalizedStringKey {

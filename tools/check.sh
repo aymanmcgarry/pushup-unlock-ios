@@ -25,10 +25,10 @@ for r in json.load(sys.stdin)["runtimes"]:
   xcrun simctl install "$sim" build/Build/Products/Debug-iphonesimulator/PalmsDown.app || { echo "NOT INSTALLED $name"; failed=1; }
   only=(); for t in $tests; do only+=("-only-testing:$t"); done
   # On iOS 27 Apple's test store often isn't there for the app's first start, and is after a restart. So a failed purchase test gets a fresh start, twice at most.
-  again=(); [[ "$version" == 27* && "$tests" == *PurchaseTests* ]] && again=(-retry-tests-on-failure -test-iterations 3 -test-repetition-relaunch-enabled YES)
+  again=(); [[ "$version" == 27* && ( "$tests" == *PurchaseTests* || "$tests" == *PlanPageTests* ) ]] && again=(-retry-tests-on-failure -test-iterations 3 -test-repetition-relaunch-enabled YES)
   xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination "id=$sim" ${only[@]+"${only[@]}"} ${again[@]+"${again[@]}"} \
     -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || failed=1
-  echo "== $name"; grep -E "error:|^AUDIT|^FIRST USE|Test Case.*(passed|failed)|^\*\*" "results/$name.log" | sort -u | cut -c1-300
+  echo "== $name"; grep -E "error:|^AUDIT|^FIRST USE|^PLAN PAGE|idle notification not received|Test Case.*(passed|failed)|^\*\*" "results/$name.log" | sort -u | cut -c1-300
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name" > /dev/null 2>&1
   xcrun simctl shutdown "$sim" 2>/dev/null; xcrun simctl delete "$sim"
 done

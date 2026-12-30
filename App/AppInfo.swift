@@ -8,6 +8,9 @@ enum AppInfo {
     static let email = "inquiries@jobcatcherapp.com"
     static let termsURL = URL(string: "https://jobcatcherapp.com/terms")!
 
+    /// Apple's own page to change or cancel a plan.
+    static let plansURL = URL(string: "https://apps.apple.com/account/subscriptions")!
+
     /// Opens Mail with the version filled in, so nobody has to look it up. The person sees all of it before sending.
     static var feedbackURL: URL {
         let info = Bundle.main.infoDictionary ?? [:], version = info["CFBundleShortVersionString"] as? String ?? "", build = info["CFBundleVersion"] as? String ?? ""
