@@ -1,0 +1,28 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E532B550-154E-4861-8CDC-4E9D67DD2303",
+        "deviceName" : "iPhone-17-27-2",
+        "exportedFileName" : "8C6AF3D0-B7CA-4F09-BE4D-4F4067728B08.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "plan-page-2_0_E6FCB3F5-103B-4D76-9051-0B3FC53A4E46.png",
+        "timestamp" : 1798624060.043
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E532B550-154E-4861-8CDC-4E9D67DD2303",
+        "deviceName" : "iPhone-17-27-2",
+        "exportedFileName" : "EF87121E-8591-4D5A-A13D-2AC678401FF8.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "plan-page-1_0_77ECF5E1-ADFD-46B4-97D3-CFD0F884A1D6.png",
+        "timestamp" : 1798624053.644
+      }
+    ],
+    "testIdentifier" : "PlanPageTests/testApplesPlanPageOrTheBrowserAlwaysOpens()",
+    "testIdentifierURL" : "test://com.apple.xcode/PalmsDown/PalmsDownUITests/PlanPageTests/testApplesPlanPageOrTheBrowserAlwaysOpens"
+  }
+]

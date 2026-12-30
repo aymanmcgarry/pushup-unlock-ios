@@ -1,0 +1,91 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project PalmsDown.xcodeproj -scheme PalmsDown -derivedDataPath build -destination id=E532B550-154E-4861-8CDC-4E9D67DD2303 "-only-testing:PalmsDownUITests/PlanPageTests/testApplesPlanPageOrTheBrowserAlwaysOpens" -retry-tests-on-failure -test-iterations 3 -test-repetition-relaunch-enabled YES -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -resultBundlePath iPhone-17-27-2.xcresult
+
+Retrying tests on failure. Running tests repeatedly up to 3 times.
+
+Writing result bundle at path:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-27-2.xcresult
+
+2026-12-30 09:46:44.826 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:46:49.208638+0000 PalmsDownUITests-Runner[6400:24856] [Default] Running tests...
+objc[6400]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.aE5IA1/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108478310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.aE5IA1/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1084ac398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-30 09:47:02.898.
+Test Suite 'PalmsDownUITests.xctest' started at 2026-12-30 09:47:02.899.
+Test Suite 'PlanPageTests' started at 2026-12-30 09:47:02.900.
+Test Case '-[PalmsDownUITests.PlanPageTests testApplesPlanPageOrTheBrowserAlwaysOpens]' started.
+    t =     0.01s Start Test at 2026-12-30 09:47:02.908
+    t =     1.29s Set Up
+    t =     2.56s Terminate com.apple.mobilesafari:0
+    t =     2.56s Open app.palmsdown.ios
+    t =     2.57s     Launch app.palmsdown.ios
+2026-12-30 09:47:08.251 xcodebuild[5515:22542] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 09:47:08.251 xcodebuild[5515:22542] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 09:47:06.643669+0000 PalmsDownUITests-Runner[6400:25172] [Default] [cf777a4e_SK1] Error updating Storefront: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("Sandbox"), storefront: Optional("USA"))
+2026-12-30 09:47:08.538 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     8.66s         Setting up automation session
+    t =    15.06s         Wait for app.palmsdown.ios to idle
+    t =    19.22s Wait for app.palmsdown.ios to become Running Foreground
+    t =    20.47s Waiting 15.0s for Button (First Match) to exist
+    t =    21.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    21.50s         Checking existence of `Button (First Match)`
+    t =    22.73s Tap Button (First Match)
+    t =    22.73s     Wait for app.palmsdown.ios to idle
+    t =    22.73s     Find the Button (First Match)
+    t =    22.83s     Check for interrupting elements affecting "Manage subscription, Renews Jan 30, 2027" Button
+    t =    22.96s     Synthesize event
+    t =    23.49s     Wait for app.palmsdown.ios to idle
+    t =    30.74s Added attachment named 'plan-page-1'
+PLAN PAGE: Apple's page came at press 1
+    t =    30.75s Tap Target Application 'app.palmsdown.ios'[0.90, 0.12]
+    t =    30.75s     Wait for app.palmsdown.ios to idle
+    t =    30.75s     Find the Target Application 'app.palmsdown.ios'
+    t =    30.87s     Check for interrupting elements affecting "Palms Down" Application
+    t =    30.88s         Wait for com.apple.springboard to idle
+    t =    31.30s     Synthesize event
+    t =    31.31s         Find the Target Application 'app.palmsdown.ios'
+    t =    31.36s         Find the Target Application 'app.palmsdown.ios'
+    t =    31.43s         Find the Target Application 'app.palmsdown.ios'
+    t =    31.78s     Wait for app.palmsdown.ios to idle
+    t =    34.86s Tap Button (First Match)
+    t =    34.86s     Wait for app.palmsdown.ios to idle
+    t =    34.87s     Find the Button (First Match)
+    t =    34.99s     Check for interrupting elements affecting "Manage subscription, Renews Jan 30, 2027" Button
+    t =    35.05s     Synthesize event
+    t =    35.51s     Wait for app.palmsdown.ios to idle
+    t =    37.14s Added attachment named 'plan-page-2'
+PLAN PAGE: Apple's page came at press 2
+    t =    37.14s Tap Target Application 'app.palmsdown.ios'[0.90, 0.12]
+    t =    37.14s     Wait for app.palmsdown.ios to idle
+    t =    37.15s     Find the Target Application 'app.palmsdown.ios'
+    t =    37.21s     Check for interrupting elements affecting "Palms Down" Application
+    t =    37.22s         Wait for com.apple.springboard to idle
+    t =    37.33s     Synthesize event
+    t =    37.35s         Find the Target Application 'app.palmsdown.ios'
+    t =    37.39s         Find the Target Application 'app.palmsdown.ios'
+    t =    37.47s         Find the Target Application 'app.palmsdown.ios'
+    t =    37.82s     Wait for app.palmsdown.ios to idle
+    t =    40.86s Tear Down
+Test Case '-[PalmsDownUITests.PlanPageTests testApplesPlanPageOrTheBrowserAlwaysOpens]' passed (42.392 seconds).
+Test Suite 'PlanPageTests' passed at 2026-12-30 09:47:45.300.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.392 (42.400) seconds
+Test Suite 'PalmsDownUITests.xctest' passed at 2026-12-30 09:47:45.301.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.392 (42.401) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 09:47:45.301.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.392 (42.404) seconds
+2026-12-30 09:47:45.399 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:47:45.400 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:47:45.402 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:47:45.534 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:47:45.535 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:47:45.537 xcodebuild[5515:22542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 09:47:45.861 xcodebuild[5515:22542] [MT] IDETestOperationsObserverDebug: 62.635 elapsed -- Testing started completed.
+2026-12-30 09:47:45.861 xcodebuild[5515:22542] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 09:47:45.861 xcodebuild[5515:22542] [MT] IDETestOperationsObserverDebug: 62.635 sec, +62.635 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/pushup-unlock-ios/pushup-unlock-ios/iPhone-17-27-2.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
